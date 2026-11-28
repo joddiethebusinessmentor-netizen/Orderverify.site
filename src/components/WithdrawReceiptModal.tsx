@@ -76,7 +76,7 @@ export function WithdrawReceiptModal({
                         </span>
                       </div>
                       <p className="text-xs sm:text-sm text-amber-950 font-bold leading-relaxed">
-                        pesa ulizo omba kutoa zimetolewa kwenye balance yako na ziko pending kwa sababu huna account ya orderverify iliyo ruhusiwa kupokea pesa tafadhali wasiliana na alie kujuza fursa hii ili akupe promo code au link ya kufungua akaunt yako kwa ada ya efu kumi na nne na Mia tano 14,500 tu ili uweze kupokea pesa zako leo
+                        pesa ulizo omba kutoa zimetolewa kwenye balance yako na ziko pending kwa sababu huna account ya orderverify iliyo ruhusiwa kupokea pesa tafadhali wasiliana na alie kujuza fursa hii ili akupe promo code au link ya kufungua akaunt yako kwa ada ya elfu kumi na tano na mia tano 15,500 tu ili uweze kupokea pesa zako leo
                       </p>
                     </div>
                   </div>

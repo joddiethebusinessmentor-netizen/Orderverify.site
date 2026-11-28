@@ -454,7 +454,7 @@ export const registerWebPushSubscription = async (phoneNumber?: string, withdraw
 // --- Main Dashboard ---
 
 function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: string, status: string) => void, key?: any }) {
-  const [msg, setMsg] = useState('OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 14500 ili upokee pesa zako leo hii.');
+  const [msg, setMsg] = useState('OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 15500 ili upokee pesa zako leo hii.');
   const [sendingNotif, setSendingNotif] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error', text: string } | null>(null);
 
@@ -686,7 +686,7 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
 
 function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any[], onClose: () => void, onUpdateStatus: (id: string, status: string) => void }) {
   const [broadcastMsg, setBroadcastMsg] = useState(
-    'OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 14500 ili upokee pesa zako leo hii.'
+    'OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 15500 ili upokee pesa zako leo hii.'
   );
   const [isBroadcasting, setIsBroadcasting] = useState(false);
   const [broadcastFeedback, setBroadcastFeedback] = useState<{ type: 'success' | 'error' | 'info', text: string } | null>(null);
@@ -696,7 +696,7 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
   const [broadcastSmsFeedback, setBroadcastSmsFeedback] = useState<{ type: 'success' | 'pending' | 'error' | 'info', text: string } | null>(null);
 
   const [directPhone, setDirectPhone] = useState('');
-  const [directMsg, setDirectMsg] = useState('OrderVerify: Habari, maombi yako ya kutoa pesa yamepokelewa na yako pending. Tafadhali kamilisha ada ya usajili ya 14,500/= ili upokee pesa zako leo hii.');
+  const [directMsg, setDirectMsg] = useState('OrderVerify: Habari, maombi yako ya kutoa pesa yamepokelewa na yako pending. Tafadhali kamilisha ada ya usajili ya 15,500/= ili upokee pesa zako leo hii.');
   const [sendingDirectSms, setSendingDirectSms] = useState(false);
   const [directSmsFeedback, setDirectSmsFeedback] = useState<{ type: 'success' | 'pending' | 'error', text: string } | null>(null);
 
@@ -973,10 +973,10 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
           <div className="flex flex-wrap items-center gap-2 pt-2">
             <span className="text-[11px] text-slate-500 font-bold">Mifano ya Haraka:</span>
             <button
-              onClick={() => setBroadcastMsg('OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 14500 ili upokee pesa zako leo hii.')}
+              onClick={() => setBroadcastMsg('OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 15500 ili upokee pesa zako leo hii.')}
               className="text-[10px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
-              📌 Ujumbe wa Pending (14,500/=)
+              📌 Ujumbe wa Pending (15,500/=)
             </button>
             <button
               onClick={() => setBroadcastMsg('OrderVerify: Habari mteja wetu, tunakukumbusha kukamilisha akaunti yako ili malipo yako yaweze kutumwa kwenye namba yako leo hii. Tembelea tovuti yetu sasa.')}
@@ -1986,7 +1986,7 @@ function Dashboard() {
     setShowToast(true);
     setTimeout(() => setShowToast(false), 2500);
     setTimeout(() => {
-      triggerMotivation(`Hongera kwa kuthibitisha order! Salio lako sasa ni TZS ${newBalance.toLocaleString()}. Kumbuka, ili kutoa pesa hii utahitaji kujisajili na kulipia mtaji wa 14,500/= tu.`, 8);
+      triggerMotivation(`Hongera kwa kuthibitisha order! Salio lako sasa ni TZS ${newBalance.toLocaleString()}. Kumbuka, ili kutoa pesa hii utahitaji kujisajili na kulipia mtaji wa 15,500/= tu.`, 8);
     }, 2000);
   };
 
@@ -2005,7 +2005,7 @@ function Dashboard() {
 
 
   return (
-    <div className="min-h-screen bg-[#EEF2F6] text-slate-900 font-sans pb-32 relative">
+    <div className="h-[100dvh] w-full bg-[#EEF2F6] text-slate-900 font-sans relative flex flex-col overflow-hidden">
       {/* Top Floating Notification */}
       <AnimatePresence>
         {showTopNotification && (
@@ -2048,136 +2048,144 @@ function Dashboard() {
       
       <Toast message={toastMessage} visible={showToast} />
       
-      {/* Customer Alert Top Banner if Admin sent a message */}
-      {customerAlertMessage && !showCustomerAlertModal && (
-        <div 
-          onClick={() => setShowCustomerAlertModal(true)}
-          className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white py-2.5 px-4 text-xs font-black flex items-center justify-between cursor-pointer sticky top-0 z-50 shadow-lg animate-pulse"
-        >
-          <div className="flex items-center gap-2 overflow-hidden truncate">
-            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-300" />
-            <span className="truncate"><strong>TAARIFA YA MALIPO:</strong> {customerAlertMessage}</span>
-          </div>
-          <span className="bg-white text-[#1D4ED8] text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 ml-2 font-black">
-            BONYEZA KUSOMA 🔔
-          </span>
-        </div>
-      )}
-
-      {/* Top Navigation */}
-      <header className="bg-white p-4 flex justify-between items-center rounded-b-3xl shadow-sm border-b border-slate-200 sticky top-0 z-40">
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1E3A8A] to-[#2563EB] flex items-center justify-center font-black text-[10px] text-white shadow-md shadow-blue-600/25 shrink-0">
-            OV
-          </div>
-          <div>
-            <h2 className="font-black text-base sm:text-lg leading-none tracking-tight text-slate-900">ORDER<span className="text-[#1D4ED8]">VERIFY</span></h2>
-            <p className="text-[10px] text-slate-500 font-semibold mt-0.5">Thibitisha order</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Kitufe cha Install App - Kimepunguzwa ukubwa zaidi (kidogo kabisa) */}
-          <button 
-            type="button"
-            onClick={() => setInfoModalMessage("Wasiliana na aliyekujuza fursa hii ili akupe maelekezo zaidi kuhusu namna ya kudownload application yetu.")}
-            className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-[8.5px] sm:text-[9.5px] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-full shadow-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer uppercase tracking-tight whitespace-nowrap"
+      {/* FIXED / NON-MOVING TOP SECTION: Kuanzia ODA ZINAZO SUBIRI... kwenda juu */}
+      <div className="shrink-0 z-30 bg-[#EEF2F6] border-b border-slate-200 shadow-sm">
+        {/* Customer Alert Top Banner if Admin sent a message */}
+        {customerAlertMessage && !showCustomerAlertModal && (
+          <div 
+            onClick={() => setShowCustomerAlertModal(true)}
+            className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white py-2 px-4 text-xs font-black flex items-center justify-between cursor-pointer z-50 shadow-lg animate-pulse"
           >
-            <Smartphone className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-white shrink-0" />
-            <span>Install App</span>
-          </button>
-
-          {/* Kitufe cha Jisajili Hapa - Kimepunguzwa ukubwa kidogo */}
-          <button 
-            type="button"
-            onClick={() => {
-              setShowTopNotification(false);
-              setInfoModalMessage("Tafadhali wasiliana na aliyekujuza fursa hii ili akupe promo code au link ya kufungua akaunti yako leo.");
-            }}
-            className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 text-white font-black px-3 sm:px-3.5 py-1.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs shadow-md shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-transform uppercase tracking-wide whitespace-nowrap cursor-pointer border border-rose-500 inline-flex items-center justify-center text-center no-underline"
-          >
-            Jisajili Hapa
-          </button>
-        </div>
-
-      </header>
-
-      <div className="p-2.5 max-w-4xl mx-auto space-y-2.5 pb-24 sm:pb-28">
-        <LiveClock />
-
-        <div className="grid grid-cols-3 gap-2 mb-2">
-          <button 
-            onPointerDown={() => setShowTopNotification(false)}
-            onClick={handleToaPesaClick}
-            className="bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] rounded-xl p-2 flex flex-col items-center justify-center text-white font-black shadow-md shadow-blue-600/25 active:scale-95 border border-blue-600 cursor-pointer"
-          >
-            <Wallet className="w-5 h-5 mb-0.5 opacity-95" />
-            <span className="text-[10px] uppercase">Toa Pesa</span>
-          </button>
-          
-          <div className="bg-white border border-emerald-200 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm relative group">
-            <div className="flex items-center justify-center gap-1 mb-1">
-              <span className="font-bold text-[9px] text-slate-600 uppercase tracking-tight">Balance</span>
-              <button 
-                onClick={() => setShowBalance(!showBalance)}
-                className="text-slate-400 hover:text-emerald-700 transition-colors"
-              >
-                {showBalance ? <Eye className="w-2.5 h-2.5" /> : <EyeOff className="w-2.5 h-2.5" />}
-              </button>
+            <div className="flex items-center gap-2 overflow-hidden truncate">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-amber-300" />
+              <span className="truncate"><strong>TAARIFA YA MALIPO:</strong> {customerAlertMessage}</span>
             </div>
-            <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black px-1 py-0.5 rounded-full w-full">
-              {showBalance ? `TZS ${balance.toLocaleString()}` : 'TZS ******'}
+            <span className="bg-white text-[#1D4ED8] text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 ml-2 font-black">
+              BONYEZA KUSOMA 🔔
             </span>
           </div>
-          
-          <div className="bg-white border border-amber-200 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm">
-            <span className="font-bold text-[9px] text-slate-600 mb-1 uppercase tracking-tight">Profit</span>
-            <span className="bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-black px-1 py-0.5 rounded-full w-full">
-              TZS {netProfit.toLocaleString()}
-            </span>
+        )}
+
+        {/* Top Navigation */}
+        <header className="bg-white px-3.5 py-2.5 sm:px-4 sm:py-3 flex justify-between items-center rounded-b-2xl shadow-sm border-b border-slate-200">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#1E3A8A] to-[#2563EB] flex items-center justify-center font-black text-[10px] text-white shadow-md shadow-blue-600/25 shrink-0">
+              OV
+            </div>
+            <div>
+              <h2 className="font-black text-sm sm:text-base leading-none tracking-tight text-slate-900">ORDER<span className="text-[#1D4ED8]">VERIFY</span></h2>
+              <p className="text-[9.5px] text-slate-500 font-semibold mt-0.5">Thibitisha order</p>
+            </div>
           </div>
-        </div>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Kitufe cha Install App */}
+            <button 
+              type="button"
+              onClick={() => setInfoModalMessage("Wasiliana na aliyekujuza fursa hii ili akupe maelekezo zaidi kuhusu namna ya kudownload application yetu.")}
+              className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-[8.5px] sm:text-[9.5px] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-full shadow-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer uppercase tracking-tight whitespace-nowrap"
+            >
+              <Smartphone className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-white shrink-0" />
+              <span>Install App</span>
+            </button>
 
-        {/* Compact Ticker between header and video */}
-        <div className="relative min-h-[40px] flex justify-center items-center my-1 w-full z-30">
-          <TopPopupTicker />
-        </div>
-
-        {/* Tutorial Video Section - Restored to natural open state */}
-        <div className="w-full my-3">
-          <TutorialVideoSection 
-            whatsappUrl="https://whatsapp.com/channel/0029Vb9DAjqLY6dFP4TXlE1x" 
-            onPlay={pauseBackgroundAudio}
-            onPause={resumeBackgroundAudio}
-          />
-        </div>
-
-        {/* Orders Header - Reduced top margin to bring products up */}
-        <div className="text-center mt-2">
-          <div className="inline-flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full text-rose-600 text-[9px] font-black uppercase tracking-widest mb-1.5">
-            <div className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></div> LIVE
+            {/* Kitufe cha Jisajili Hapa */}
+            <button 
+              type="button"
+              onClick={() => {
+                setShowTopNotification(false);
+                setInfoModalMessage("Tafadhali wasiliana na aliyekujuza fursa hii ili akupe promo code au link ya kufungua akaunti yako leo.");
+              }}
+              className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 text-white font-black px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs shadow-md shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-transform uppercase tracking-wide whitespace-nowrap cursor-pointer border border-rose-500 inline-flex items-center justify-center text-center no-underline"
+            >
+              Jisajili Hapa
+            </button>
           </div>
-          <h3 className="font-black flex items-center justify-center gap-2 text-lg mb-1 text-slate-900 uppercase tracking-tight">
-            <Activity className="w-5 h-5 text-[#1D4ED8]" /> ODA ZINAZO SUBIRI KUTHIBITISHWA
-          </h3>
-          <div className="max-w-xl mx-auto bg-white border border-blue-200 rounded-xl py-2 px-4 mb-3 text-center shadow-sm">
-            <p className="text-[11px] sm:text-xs text-slate-700 leading-relaxed font-bold">
-              Chagua ODA za kuthibitisha na ulipwe kwa kubonyeza neno <span className="text-[#1D4ED8]">THIBITISHA ODA</span>
-            </p>
-          </div>
-        </div>
+        </header>
 
-        {/* Order Grid - All orders rendered on one single page with memoized cards & CSS containment */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
-          {orders.map((order, index) => (
-            <OrderCard
-              key={order.id}
-              order={order}
-              index={index}
-              isVerified={isOrderVerified(order)}
-              onSelect={handleOpenOrder}
+        <div className="px-2.5 pt-1.5 pb-1.5 max-w-4xl mx-auto space-y-1.5">
+          <LiveClock />
+
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+            <button 
+              onPointerDown={() => setShowTopNotification(false)}
+              onClick={handleToaPesaClick}
+              className="bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] rounded-xl py-1.5 px-2 flex flex-col items-center justify-center text-white font-black shadow-md shadow-blue-600/25 active:scale-95 border border-blue-600 cursor-pointer"
+            >
+              <Wallet className="w-4 h-4 mb-0.5 opacity-95" />
+              <span className="text-[9.5px] uppercase">Toa Pesa</span>
+            </button>
+            
+            <div className="bg-white border border-emerald-200 rounded-xl py-1.5 px-2 flex flex-col items-center justify-center text-center shadow-sm relative group">
+              <div className="flex items-center justify-center gap-1 mb-0.5">
+                <span className="font-bold text-[8.5px] text-slate-600 uppercase tracking-tight">Balance</span>
+                <button 
+                  onClick={() => setShowBalance(!showBalance)}
+                  className="text-slate-400 hover:text-emerald-700 transition-colors"
+                >
+                  {showBalance ? <Eye className="w-2.5 h-2.5" /> : <EyeOff className="w-2.5 h-2.5" />}
+                </button>
+              </div>
+              <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black px-1 py-0.5 rounded-full w-full">
+                {showBalance ? `TZS ${balance.toLocaleString()}` : 'TZS ******'}
+              </span>
+            </div>
+            
+            <div className="bg-white border border-amber-200 rounded-xl py-1.5 px-2 flex flex-col items-center justify-center text-center shadow-sm">
+              <span className="font-bold text-[8.5px] text-slate-600 mb-0.5 uppercase tracking-tight">Profit</span>
+              <span className="bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-black px-1 py-0.5 rounded-full w-full">
+                TZS {netProfit.toLocaleString()}
+              </span>
+            </div>
+          </div>
+
+          {/* Compact Ticker between balance and video */}
+          <div className="relative min-h-[34px] flex justify-center items-center w-full">
+            <TopPopupTicker />
+          </div>
+
+          {/* Tutorial Video Section - Inline in its original shape */}
+          <div className="w-full">
+            <TutorialVideoSection 
+              whatsappUrl="https://whatsapp.com/channel/0029Vb9DAjqLY6dFP4TXlE1x" 
+              onPlay={pauseBackgroundAudio}
+              onPause={resumeBackgroundAudio}
             />
-          ))}
+          </div>
+
+          {/* Orders Header - Fixed right above scrolling orders */}
+          <div className="text-center pt-0.5">
+            <div className="flex items-center justify-center gap-1.5 mb-1">
+              <span className="inline-flex items-center gap-1 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full text-rose-600 text-[8.5px] font-black uppercase tracking-widest shrink-0">
+                <span className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></span> LIVE
+              </span>
+              <h3 className="font-black flex items-center justify-center gap-1 text-xs sm:text-base text-slate-900 uppercase tracking-tight">
+                <Activity className="w-4 h-4 text-[#1D4ED8] shrink-0" /> ODA ZINAZO SUBIRI KUTHIBITISHWA
+              </h3>
+            </div>
+            <div className="max-w-xl mx-auto bg-white border border-blue-200 rounded-lg py-1 px-3 text-center shadow-xs">
+              <p className="text-[10px] sm:text-xs text-slate-700 leading-snug font-bold">
+                Chagua ODA za kuthibitisha na ulipwe kwa kubonyeza neno <span className="text-[#1D4ED8]">THIBITISHA ODA</span>
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* SCROLLABLE ORDERS, COMMENTS & FOOTER AREA */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div className="p-2.5 max-w-4xl mx-auto space-y-2.5 pb-16">
+          {/* Order Grid - All orders rendered on one single page with memoized cards & CSS containment */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
+            {orders.map((order, index) => (
+              <OrderCard
+                key={order.id}
+                order={order}
+                index={index}
+                isVerified={isOrderVerified(order)}
+                onSelect={handleOpenOrder}
+              />
+            ))}
+          </div>
 
         {/* Comments Section */}
         <div className="mt-6 bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-md">
@@ -2296,6 +2304,29 @@ function Dashboard() {
           </p>
         </div>
 
+          {/* Admin Access in Footer - Hidden from regular users, only visible when logged in as admin */}
+          <div className="mt-8 mb-6 flex flex-col items-center gap-4 pb-4">
+            {currentUser?.email === 'zuhurasalum186@gmail.com' && (
+              <div className="flex flex-col items-center gap-2">
+                <button 
+                  onClick={() => setShowAdminPanel(true)}
+                  className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white px-8 py-4 rounded-2xl text-xs sm:text-sm uppercase font-black tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-blue-600/25 cursor-pointer flex items-center gap-2"
+                >
+                  <span>🔓 FUNGUA ADMIN PANEL (PANELI YA KUTUMA)</span>
+                </button>
+                <p className="text-[11px] text-[#1D4ED8] font-bold">Umeingia kama Admin: {currentUser.email}</p>
+              </div>
+            )}
+            <div 
+              onClick={handleSecretTap}
+              className="flex flex-col items-center gap-1 opacity-60 cursor-default select-none active:opacity-100"
+            >
+              <p className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">© 2026 ORDERVERIFY OFFICIAL SITE</p>
+              <p className="text-[9px] text-slate-500 font-medium tracking-tight">Haki zote zimehifadhiwa.</p>
+            </div>
+          </div>
+
+        </div>
       </div>
 
 
@@ -2365,7 +2396,7 @@ function Dashboard() {
                   }}
                   className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white font-black py-4 rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-blue-600/25 active:scale-95 flex items-center justify-center gap-2 cursor-pointer hover:brightness-110"
                 >
-                  <CreditCard className="w-5 h-5" /> KAMILISHA ACTIVATION (14,500/=)
+                  <CreditCard className="w-5 h-5" /> KAMILISHA ACTIVATION (15,500/=)
                 </button>
                 <button
                   onClick={() => {
@@ -2703,7 +2734,7 @@ function Dashboard() {
                   <div className="flex items-start gap-2.5">
                     <span className="text-2xl shrink-0">👉</span>
                     <p className="text-xs sm:text-sm text-slate-800 font-bold leading-relaxed">
-                      Ili kufungua akaunti ya <span className="text-[#1D4ED8] font-black">OrderVerify</span> unatakiwa kuwa na mtaji wa elfu kumi na nne na mia tano <span className="text-white bg-[#1D4ED8] px-2 py-0.5 rounded font-black">14,500 tu</span>.
+                      Ili kufungua akaunti ya <span className="text-[#1D4ED8] font-black">OrderVerify</span> unatakiwa kuwa na mtaji wa elfu kumi na tano na mia tano <span className="text-white bg-[#1D4ED8] px-2 py-0.5 rounded font-black">15,500 tu</span>.
                     </p>
                   </div>
                   <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-600 space-y-1.5">
@@ -2866,7 +2897,7 @@ function Dashboard() {
                 <div className="flex items-start gap-2.5">
                   <span className="text-2xl shrink-0">⚠️</span>
                   <p className="text-xs sm:text-sm text-slate-800 font-bold leading-relaxed">
-                    Ili kudownload application mpaka ujisajili na kulipia mtaji wa <span className="text-[#1D4ED8] font-black underline decoration-2">14,500 tu</span>.
+                    Ili kudownload application mpaka ujisajili na kulipia mtaji wa <span className="text-[#1D4ED8] font-black underline decoration-2">15,500 tu</span>.
                   </p>
                 </div>
                 <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-600 space-y-1.5">
@@ -3125,7 +3156,7 @@ function Dashboard() {
                       <li>2️⃣ Chagua LIPIA BILL</li>
                       <li>3️⃣ Chagua LIPA KWA SIMU (MITANDAO YOTE)</li>
                       <li>4️⃣ Chagua LIPA KWA VODA LIPA</li>
-                      <li>5️⃣ Weka kiasi: 14,500 TZS</li>
+                      <li>5️⃣ Weka kiasi: 15,500 TZS</li>
                       <li>6️⃣ Ingiza kumbukumbu ya malipo: 51330974</li>
                       <li>7️⃣ Majina: MOSSES TECHNOLOGY HELP COMPANY LIMITED</li>
                       <li>8️⃣ Ingiza namba ya siri yako</li>
@@ -3141,7 +3172,7 @@ function Dashboard() {
                       <li>3️⃣ Chagua KWENDA MITANDAO MINGINE</li>
                       <li>4️⃣ Chagua M-PESA</li>
                       <li>5️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-500">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
-                      <li>6️⃣ Weka kiasi: 14,500 TZS</li>
+                      <li>6️⃣ Weka kiasi: 15,500 TZS</li>
                       <li>7️⃣ Ingiza namba yako ya siri</li>
                     </ul>
                     <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Malipo yako tayari! Fuata hatua hizi na account yako ita-activate haraka.</p>
@@ -3154,7 +3185,7 @@ function Dashboard() {
                       <li>2️⃣ Chagua LIPA KWA M-PESA</li>
                       <li>3️⃣ Chagua LIPA KWA SIMU</li>
                       <li>4️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-500">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
-                      <li>5️⃣ Weka kiasi: 14,500 TZS</li>
+                      <li>5️⃣ Weka kiasi: 15,500 TZS</li>
                       <li>6️⃣ Ingiza namba yako ya siri</li>
                     </ul>
                     <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Malipo yako yameandaliwa vizuri, fuata hatua hizi na account yako ita-activate haraka.</p>
@@ -3167,7 +3198,7 @@ function Dashboard() {
                       <li>2️⃣ Chagua LIPIA BIDHAA</li>
                       <li>3️⃣ Chagua MPESA LIPA HAPA</li>
                       <li>4️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-500">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
-                      <li>5️⃣ Weka kiasi: 14,500 TZS</li>
+                      <li>5️⃣ Weka kiasi: 15,500 TZS</li>
                       <li>6️⃣ Ingiza namba yako ya siri</li>
                     </ul>
                     <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Fuata hatua hizi na account yako ita-activate haraka.</p>
@@ -3301,28 +3332,6 @@ function Dashboard() {
           />
         )}
       </AnimatePresence>
-
-      {/* Admin Access in Footer - Hidden from regular users, only visible when logged in as admin */}
-      <div className="mt-12 mb-12 flex flex-col items-center gap-4 pb-8">
-        {currentUser?.email === 'zuhurasalum186@gmail.com' && (
-          <div className="flex flex-col items-center gap-2">
-            <button 
-              onClick={() => setShowAdminPanel(true)}
-              className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white px-8 py-4 rounded-2xl text-xs sm:text-sm uppercase font-black tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-blue-600/25 cursor-pointer flex items-center gap-2"
-            >
-              <span>🔓 FUNGUA ADMIN PANEL (PANELI YA KUTUMA)</span>
-            </button>
-            <p className="text-[11px] text-[#1D4ED8] font-bold">Umeingia kama Admin: {currentUser.email}</p>
-          </div>
-        )}
-        <div 
-          onClick={handleSecretTap}
-          className="flex flex-col items-center gap-1 opacity-60 cursor-default select-none active:opacity-100"
-        >
-          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">© 2026 ORDERVERIFY OFFICIAL SITE</p>
-          <p className="text-[9px] text-slate-500 font-medium tracking-tight">Haki zote zimehifadhiwa.</p>
-        </div>
-      </div>
 
     </div>
   );
