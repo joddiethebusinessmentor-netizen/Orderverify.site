@@ -29,7 +29,7 @@ function Toast({ message, visible }: { message: string, visible: boolean }) {
           exit={{ opacity: 0, scale: 0.9, y: "-50%", x: "-50%" }}
           className="fixed top-1/2 left-1/2 z-[100] flex justify-center pointer-events-none w-max max-w-[90vw]"
         >
-          <div className="bg-[#00E676] text-black px-6 py-4 rounded-3xl font-bold shadow-2xl flex flex-col items-center gap-2 text-center border-4 border-[#1C1D24]">
+          <div className="bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] text-white px-6 py-4 rounded-3xl font-bold shadow-2xl flex flex-col items-center gap-2 text-center border-4 border-white">
             <CheckCircle2 className="w-8 h-8 mb-1" />
             <p className="text-sm">{message}</p>
           </div>
@@ -76,19 +76,19 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0B10] flex flex-col items-center justify-center p-4 sm:p-6 text-center relative overflow-hidden">
-      {/* Ambient soft glow background effects */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#00E676]/15 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-[#EEF2F6] flex flex-col items-center justify-center p-4 sm:p-6 text-center relative overflow-hidden">
+      {/* Ambient soft daylight accents */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <motion.div 
         initial={{ opacity: 0, y: 20, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.5 }}
-        className="bg-[#141520] p-4 sm:p-6 rounded-3xl max-w-lg w-full border-2 border-emerald-500/40 shadow-[0_20px_60px_rgba(0,0,0,0.9)] text-slate-100 relative z-10"
+        className="bg-white p-4 sm:p-6 rounded-3xl max-w-lg w-full border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.12)] text-slate-900 relative z-10"
       >
         {/* HERO CARD: Picha yenye maneno yote rasmi ndani yake ili kuzuia ukurasa kuwa mrefu */}
-        <div className="relative w-full rounded-2xl overflow-hidden border-2 border-emerald-500/50 shadow-2xl bg-slate-900 mb-3">
+        <div className="relative w-full rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-slate-900 mb-3">
           <img 
             src={imgHeroCeremony} 
             alt="Uzinduzi Rasmi wa Mradi wa OrderVerify Tanzania - ORDERVERIFY CONTRACT" 
@@ -97,35 +97,35 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
           />
 
           {/* Maneno Rasmi Yaliyowekwa Ndani ya Picha */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/40 to-black/90 flex flex-col justify-between p-3 sm:p-4 text-center">
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-900/35 to-slate-950/85 flex flex-col justify-between p-3 sm:p-4 text-center">
             {/* Sehemu ya Juu Ndani ya Picha */}
             <div className="flex flex-col items-center">
               {/* ORDERVERIFY - Thibitisha order pata kipato */}
-              <div className="bg-white px-3.5 py-1 rounded-xl border border-emerald-400/60 shadow-lg flex flex-col items-center mb-1.5">
-                <span className="text-black font-black text-lg sm:text-xl tracking-tight leading-none">
-                  ORDER<span className="text-emerald-500">VERIFY</span>
+              <div className="bg-white px-3.5 py-1 rounded-xl border border-blue-200 shadow-lg flex flex-col items-center mb-1.5">
+                <span className="text-slate-900 font-black text-lg sm:text-xl tracking-tight leading-none">
+                  ORDER<span className="text-[#1D4ED8]">VERIFY</span>
                 </span>
-                <div className="h-0.5 w-full bg-emerald-500/30 my-0.5" />
-                <span className="text-slate-700 text-[9px] font-black uppercase tracking-[0.12em] leading-none">
+                <div className="h-0.5 w-full bg-blue-600/25 my-0.5" />
+                <span className="text-slate-600 text-[9px] font-black uppercase tracking-[0.12em] leading-none">
                   Thibitisha order pata kipato
                 </span>
               </div>
 
               {/* ✨ WELCOME TO ORDERVERIFY SITE ✨ */}
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 backdrop-blur-sm border border-emerald-400/40 text-[#00E676] text-[10px] font-black tracking-wider uppercase mb-1">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1D4ED8]/85 backdrop-blur-sm border border-blue-300/60 text-white text-[10px] font-black tracking-wider uppercase mb-1">
                 <span>✨</span> WELCOME TO ORDERVERIFY SITE <span>✨</span>
               </div>
 
               {/* JIINGIZIE KIPATO KUPITIA ORDERVERIFY */}
-              <h1 className="text-xs sm:text-sm font-black tracking-tight text-white uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] leading-tight">
-                JIINGIZIE KIPATO KUPITIA <span className="text-[#00E676]">ORDERVERIFY</span>
+              <h1 className="text-xs sm:text-sm font-black tracking-tight text-white uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] leading-tight">
+                JIINGIZIE KIPATO KUPITIA <span className="text-sky-300">ORDERVERIFY</span>
               </h1>
             </div>
 
             {/* Sehemu ya Chini Ndani ya Picha: Uzinduzi rasmi na makabidhiano */}
-            <div className="flex items-center justify-center gap-2 bg-black/70 backdrop-blur-md py-1 px-2.5 rounded-xl border border-white/10 mx-auto max-w-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00E676] animate-pulse shrink-0"></span>
-              <p className="text-[9px] sm:text-[11px] font-bold text-slate-200 truncate">
+            <div className="flex items-center justify-center gap-2 bg-slate-950/75 backdrop-blur-md py-1 px-2.5 rounded-xl border border-white/20 mx-auto max-w-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+              <p className="text-[9px] sm:text-[11px] font-bold text-white truncate">
                 Uzinduzi rasmi na makabidhiano ya mradi wa OrderVerify nchini Tanzania 🇹🇿
               </p>
             </div>
@@ -133,17 +133,17 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
         </div>
 
         {/* Maneno aliyoagiza mtumiaji na style nzuri ya kuvutia */}
-        <div className="bg-[#181A26] border border-emerald-500/30 rounded-2xl p-3 sm:p-4 mb-3 text-left shadow-inner">
-          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
-            <span className="text-[#00E676] font-bold">OrderVerify</span> inakupa fursa ya kujiingizia kipato kwa kuthibitisha order za wateja kwa kuwatumia message za uthibitisho na kuzungumza nao, na kuisaidia kampuni yetu kutokupoteza wateja walio request hizo order kwa kupitia mawasiliano ya moja kwa moja ndani ya site ya <span className="text-[#00E676] font-bold">OrderVerify</span>.
+        <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-3 sm:p-4 mb-3 text-left">
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">
+            <span className="text-[#1D4ED8] font-black">OrderVerify</span> inakupa fursa ya kujiingizia kipato kwa kuthibitisha order za wateja kwa kuwatumia message za uthibitisho na kuzungumza nao, na kuisaidia kampuni yetu kutokupoteza wateja walio request hizo order kwa kupitia mawasiliano ya moja kwa moja ndani ya site ya <span className="text-[#1D4ED8] font-black">OrderVerify</span>.
           </p>
         </div>
 
         {/* Emoji ya mkono inayomwelekeza mteja kubonyeza kibox na kitufe */}
-        <div className="bg-[#121420] border border-amber-400/40 rounded-2xl p-2.5 sm:p-3 mb-3 text-left flex items-center gap-2.5 shadow-md">
+        <div className="bg-amber-50 border border-amber-300 rounded-2xl p-2.5 sm:p-3 mb-3 text-left flex items-center gap-2.5 shadow-sm">
           <span className="text-2xl shrink-0 animate-bounce">👇</span>
-          <p className="text-xs sm:text-sm text-amber-200 font-bold leading-snug">
-            Tafadhali weka tiki kwenye kibox hapa chini kisha bonyeza <span className="text-white bg-slate-800 px-1.5 py-0.5 rounded font-black border border-slate-700">INGIA NDANI YA SITE</span>.
+          <p className="text-xs sm:text-sm text-amber-950 font-bold leading-snug">
+            Tafadhali weka tiki kwenye kibox hapa chini kisha bonyeza <span className="text-white bg-[#1D4ED8] px-1.5 py-0.5 rounded font-black">INGIA NDANI YA SITE</span>.
           </p>
         </div>
 
@@ -156,35 +156,35 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
             }}
             className={`flex items-center gap-3 p-4 rounded-2xl border-2 transition-all cursor-pointer select-none ${
               isChecked 
-                ? 'bg-[#00E676]/15 border-[#00E676] shadow-[0_0_20px_rgba(0,230,118,0.3)]' 
-                : 'bg-[#0B0C12] border-slate-700 hover:border-slate-500'
+                ? 'bg-blue-50 border-[#1D4ED8] shadow-[0_4px_16px_rgba(29,78,216,0.16)]' 
+                : 'bg-slate-50 border-slate-300 hover:border-blue-400'
             }`}
           >
             <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all shrink-0 ${
               isChecked 
-                ? 'bg-[#00E676] border-[#00E676] text-black shadow-sm' 
-                : 'border-slate-500 bg-slate-900'
+                ? 'bg-[#1D4ED8] border-[#1D4ED8] text-white shadow-sm' 
+                : 'border-slate-400 bg-white'
             }`}>
               {isChecked && <CheckCircle2 className="w-4 h-4 stroke-[3]" />}
             </div>
-            <label className="text-xs sm:text-sm text-white font-bold cursor-pointer leading-snug">
+            <label className="text-xs sm:text-sm text-slate-900 font-bold cursor-pointer leading-snug">
               Nina umri wa zaidi ya miaka 18+
             </label>
           </div>
 
           {errorMsg && (
-            <p className="text-xs text-amber-400 font-bold flex items-center gap-1.5 px-1 animate-pulse">
-              <AlertCircle className="w-4 h-4 shrink-0 text-amber-400" />
+            <p className="text-xs text-rose-600 font-bold flex items-center gap-1.5 px-1 animate-pulse">
+              <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
               <span>{errorMsg}</span>
             </p>
           )}
 
           <button 
             onClick={handleEnter}
-            className={`w-full font-black py-4 px-5 rounded-2xl transition-all shadow-xl text-sm sm:text-base uppercase tracking-wider cursor-pointer active:scale-95 flex items-center justify-center gap-2 ${
+            className={`w-full font-black py-4 px-5 rounded-2xl transition-all shadow-lg text-sm sm:text-base uppercase tracking-wider cursor-pointer active:scale-95 flex items-center justify-center gap-2 ${
               isChecked
-                ? 'bg-gradient-to-r from-[#00E676] via-[#00D069] to-[#00B259] hover:brightness-110 text-black shadow-[#00E676]/35'
-                : 'bg-slate-800 hover:bg-slate-750 text-slate-400 border border-slate-700'
+                ? 'bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 text-white shadow-blue-600/30'
+                : 'bg-slate-200 hover:bg-slate-300 text-slate-600 border border-slate-300 shadow-none'
             }`}
           >
             <span>INGIA NDANI YA SITE</span>
@@ -193,17 +193,40 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
         </div>
 
         {/* Trust Note chini */}
-        <div className="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[11px] text-slate-400 font-medium">
+        <div className="mt-5 pt-3.5 border-t border-slate-200 flex items-center justify-center gap-2 text-[11px] text-slate-500 font-semibold">
           <span>🔒 Tovuti Salama</span>
         </div>
       </motion.div>
-      
-
-
-      
-
     </div>
   );
+}
+
+function playPayoutChimeSound() {
+  if (typeof window === 'undefined') return;
+  if ((window as any).__isMediaVideoPlaying) return;
+  try {
+    const audio = new Audio('/Chord.mp3');
+    audio.volume = 0.65;
+    audio.play().catch(() => {
+      try {
+        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+        if (!AudioContextClass) return;
+        const ctx = new AudioContextClass();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(659.25, now);
+        osc.frequency.setValueAtTime(880, now + 0.12);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.008, now + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      } catch (e) {}
+    });
+  } catch (e) {}
 }
 
 function TopPopupTicker() {
@@ -212,6 +235,10 @@ function TopPopupTicker() {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    const initialSoundTimer = setTimeout(() => {
+      playPayoutChimeSound();
+    }, 500);
+
     // Taarifa hubadilika kila baada ya dakika moja (60000ms) as requested
     const interval = setInterval(() => {
       setIsVisible(false);
@@ -227,9 +254,13 @@ function TopPopupTicker() {
 
         setDisplayCount((c) => c + 1);
         setIsVisible(true);
+        playPayoutChimeSound();
       }, 400);
     }, 60000);
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(initialSoundTimer);
+      clearInterval(interval);
+    };
   }, []);
 
   const currentPayout = livePayouts[currentMemberIndex] || livePayouts[0];
@@ -246,11 +277,11 @@ function TopPopupTicker() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.35 }}
-            className="bg-slate-900/95 backdrop-blur-md border border-slate-700/80 rounded-2xl sm:rounded-full py-2.5 px-4 sm:px-6 shadow-2xl flex items-center justify-center gap-2.5 text-xs sm:text-sm text-white max-w-xl w-auto text-center pointer-events-auto"
+            className="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl sm:rounded-full py-2.5 px-4 sm:px-6 shadow-md flex items-center justify-center gap-2.5 text-xs sm:text-sm text-slate-800 max-w-xl w-auto text-center pointer-events-auto"
           >
-            <div className="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse bg-[#00E676] shadow-[0_0_8px_#00E676]" />
-            <p className="leading-snug text-slate-200 text-center font-medium">
-              🎉 Hongera <strong className="font-black text-white">{cleanName}</strong> kwa kutoa <span className="font-black text-[#00E676]">{currentPayout.amountStr}</span>💸
+            <div className="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]" />
+            <p className="leading-snug text-slate-700 text-center font-medium">
+              🎉 Hongera <strong className="font-black text-slate-900">{cleanName}</strong> kwa kutoa <span className="font-black text-emerald-700">{currentPayout.amountStr}</span>💸
             </p>
           </motion.div>
         )}
@@ -272,15 +303,15 @@ function LiveClock() {
   const timeString = time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
 
   return (
-    <div className="bg-[#1C1D24] border border-amber-500/20 rounded-lg p-1.5 shadow-md flex flex-row items-center justify-center gap-2 relative z-0 max-w-[280px] mx-auto">
+    <div className="bg-white border border-slate-200 rounded-lg p-1.5 shadow-sm flex flex-row items-center justify-center gap-2 relative z-0 max-w-[280px] mx-auto">
       <div className="flex gap-2 w-full justify-center">
-        <div className="bg-slate-800/40 px-2 py-0.5 rounded border border-slate-700/40 whitespace-nowrap min-w-0">
+        <div className="bg-slate-50 px-2 py-0.5 rounded border border-slate-200 whitespace-nowrap min-w-0">
           <span className="text-[7px] text-slate-500 font-bold block leading-none uppercase mb-0.5">Tarehe</span>
-          <span className="text-[9px] text-white font-black block leading-none">{dateString}</span>
+          <span className="text-[9px] text-slate-900 font-black block leading-none">{dateString}</span>
         </div>
-        <div className="bg-slate-800/40 px-2 py-0.5 rounded border border-slate-700/40 whitespace-nowrap min-w-0">
+        <div className="bg-slate-50 px-2 py-0.5 rounded border border-slate-200 whitespace-nowrap min-w-0">
           <span className="text-[7px] text-slate-500 font-bold block leading-none uppercase mb-0.5">Saa (Live)</span>
-          <span className="text-[9px] text-[#00E676] font-black block leading-none">{timeString}</span>
+          <span className="text-[9px] text-[#1D4ED8] font-black block leading-none">{timeString}</span>
         </div>
       </div>
     </div>
@@ -455,13 +486,13 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
   };
 
   return (
-    <div className="bg-[#141520] border-2 border-slate-800 p-5 rounded-3xl flex flex-col gap-5 shadow-2xl">
+    <div className="bg-white border border-slate-200 p-5 rounded-3xl flex flex-col gap-5 shadow-md">
       <div className="flex justify-between items-start">
         <div className="space-y-1">
-          <p className="text-[#00E676] font-black text-2xl tracking-tighter">TZS {w.amount?.toLocaleString()}</p>
+          <p className="text-[#1D4ED8] font-black text-2xl tracking-tighter">TZS {w.amount?.toLocaleString()}</p>
           <div className="flex items-center gap-2">
-            <p className="text-white font-extrabold text-lg">{w.phoneNumber}</p>
-            <span className="text-[10px] text-white font-black px-2 py-0.5 bg-blue-600 rounded-md uppercase">{w.network}</span>
+            <p className="text-slate-900 font-extrabold text-lg">{w.phoneNumber}</p>
+            <span className="text-[10px] text-white font-black px-2 py-0.5 bg-[#1D4ED8] rounded-md uppercase">{w.network}</span>
           </div>
           <p className="text-slate-500 text-xs flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" />
@@ -469,26 +500,26 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           </p>
         </div>
         <div className="flex flex-col items-end gap-2">
-          <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black uppercase border-2 ${w.status === 'completed' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border-amber-500/20'}`}>
+          <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black uppercase border ${w.status === 'completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'}`}>
             {w.status === 'completed' ? 'KIMESHAFANYIKA ✅' : 'PENDING ⏳'}
           </span>
           {w.hasNotificationPermission ? (
-            <span className="flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 shadow-sm">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <span className="flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
               CHROME: IMERUHUSIWA ✅
             </span>
           ) : (
-            <span className="flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase bg-amber-500/10 text-amber-300 border border-amber-500/30">
-              <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
+            <span className="flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-black uppercase bg-amber-50 text-amber-700 border border-amber-200">
+              <AlertCircle className="w-3.5 h-3.5 text-amber-600" />
               CHROME: HAJARUHUSU ❌
             </span>
           )}
         </div>
       </div>
 
-      <div className="space-y-4 pt-4 border-t border-slate-800">
+      <div className="space-y-4 pt-4 border-t border-slate-100">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-black text-[#00E676] uppercase tracking-[0.15em] flex items-center gap-2">
+          <label className="text-[11px] font-black text-[#1D4ED8] uppercase tracking-[0.15em] flex items-center gap-2">
             <MessageSquare className="w-4 h-4" /> ANDIKA UJUMBE WA CHROME NOTIFICATION
           </label>
           <span className="text-[10px] text-slate-500 font-bold">{msg.length} / 500</span>
@@ -498,7 +529,7 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           <textarea 
             value={msg}
             onChange={(e) => setMsg(e.target.value)}
-            className="w-full bg-[#0A0B10] border-2 border-slate-800 rounded-2xl p-4 text-sm text-slate-200 focus:border-[#00E676] focus:ring-4 focus:ring-[#00E676]/10 outline-none h-28 transition-all resize-none shadow-inner"
+            className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-4 text-sm text-slate-900 focus:border-[#1D4ED8] focus:ring-4 focus:ring-blue-500/10 outline-none h-28 transition-all resize-none"
             placeholder="Andika ujumbe utakaoingia kama taarifa ya Chrome kwenye simu ya mteja huyu..."
           />
         </div>
@@ -509,7 +540,7 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           <button 
             onClick={sendChromeNotif}
             disabled={sendingNotif}
-            className="w-full bg-gradient-to-r from-emerald-500 via-[#00E676] to-teal-500 hover:brightness-110 active:scale-98 text-black text-xs sm:text-sm font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-emerald-500/25 cursor-pointer disabled:opacity-50"
+            className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-98 text-white text-xs sm:text-sm font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-blue-600/20 cursor-pointer disabled:opacity-50"
           >
             {sendingNotif ? (
               <>
@@ -527,8 +558,8 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           {feedback && (
             <div className={`p-3 rounded-xl text-xs font-bold ${
               feedback.type === 'success' 
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
+                : 'bg-rose-50 text-rose-700 border border-rose-200'
             }`}>
               {feedback.text}
             </div>
@@ -538,7 +569,7 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           <button 
             onClick={sendNormalSms}
             disabled={sendingSms}
-            className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:brightness-110 active:scale-98 text-white text-xs sm:text-sm font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-blue-600/25 cursor-pointer disabled:opacity-50 border border-blue-400/30"
+            className="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:brightness-110 active:scale-98 text-white text-xs sm:text-sm font-black py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-emerald-600/20 cursor-pointer disabled:opacity-50"
           >
             {sendingSms ? (
               <>
@@ -556,10 +587,10 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           {smsFeedback && (
             <div className={`p-3 rounded-xl text-xs font-bold ${
               smsFeedback.type === 'success' 
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
+                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
                 : smsFeedback.type === 'pending'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                : 'bg-rose-50 text-rose-700 border border-rose-200'
             }`}>
               {smsFeedback.text}
             </div>
@@ -568,7 +599,7 @@ function WithdrawalItem({ w, onUpdateStatus }: { w: any, onUpdateStatus: (id: st
           {w.status !== 'completed' && (
             <button 
               onClick={() => onUpdateStatus(w.id, 'completed')}
-              className="w-full bg-white hover:bg-slate-100 text-black text-xs font-black py-3 rounded-2xl flex items-center justify-center gap-2 shadow-2xl transition-all active:scale-95 border-b-4 border-slate-300 cursor-pointer"
+              className="w-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-black py-3 rounded-2xl flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
             >
               WEKA COMPLETED (MALIPO TAYARI) ✅
             </button>
@@ -785,18 +816,18 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
   const allowedChromeCount = withdrawals.filter(w => w.hasNotificationPermission).length;
 
   return (
-    <div className="fixed inset-0 z-[200] bg-[#0A0B10] overflow-y-auto p-4 sm:p-6 pb-20">
+    <div className="fixed inset-0 z-[200] bg-[#EEF2F6] overflow-y-auto p-4 sm:p-6 pb-20 text-slate-900">
       <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-6 sticky top-0 bg-[#0A0B10]/95 backdrop-blur-md py-4 z-10 border-b border-slate-800/50">
+        <div className="flex justify-between items-center mb-6 sticky top-0 bg-[#EEF2F6]/95 backdrop-blur-md py-4 z-10 border-b border-slate-200">
           <div className="flex flex-col">
-            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight uppercase">ADMIN PANEL</h2>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight uppercase">ADMIN PANEL</h2>
             <div className="flex flex-wrap items-center gap-2 mt-1">
               <p className="text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">Dhibiti Malipo</p>
-              <span className="text-[10px] font-black text-blue-400 bg-blue-500/10 border border-blue-500/30 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
-                <Smartphone className="w-3 h-3 text-blue-400" />
-                SMS SALIO (BEEM): <strong className="text-white">{beemBalance !== null ? `${beemBalance} Credits` : '260 Credits'}</strong>
+              <span className="text-[10px] font-black text-[#1D4ED8] bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-lg flex items-center gap-1">
+                <Smartphone className="w-3 h-3 text-[#1D4ED8]" />
+                SMS SALIO (BEEM): <strong className="text-slate-900">{beemBalance !== null ? `${beemBalance} Credits` : '260 Credits'}</strong>
               </span>
-              <span className="text-[10px] font-black text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-lg">
+              <span className="text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-lg">
                 SENDER: ORDERVERIFY
               </span>
               <button 
@@ -834,54 +865,54 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
                     }
                   }
                 }}
-                className="bg-[#00E676] text-black text-[9px] px-3 py-1.5 rounded-lg font-black uppercase shadow-lg active:scale-90 cursor-pointer"
+                className="bg-[#1D4ED8] text-white text-[9px] px-3 py-1.5 rounded-lg font-black uppercase shadow-sm active:scale-90 cursor-pointer"
               >
                 🔔 TEST CHROME
               </button>
             </div>
           </div>
-          <button onClick={onClose} className="bg-slate-800 hover:bg-slate-700 text-white p-2.5 rounded-2xl transition-all active:scale-90 shadow-lg cursor-pointer">
+          <button onClick={onClose} className="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 p-2.5 rounded-2xl transition-all active:scale-90 shadow-sm cursor-pointer">
             <X className="w-6 h-6" />
           </button>
         </div>
 
         {/* Broadcast & Custom Message Section */}
-        <div className="bg-[#141520] border-2 border-emerald-500/40 p-5 sm:p-6 rounded-3xl mb-8 shadow-[0_0_40px_rgba(16,185,129,0.15)] flex flex-col gap-4">
+        <div className="bg-white border border-slate-200 p-5 sm:p-6 rounded-3xl mb-8 shadow-md flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <span className="text-[10px] font-black uppercase tracking-widest bg-emerald-500 text-black px-2.5 py-1 rounded-md">
+              <span className="text-[10px] font-black uppercase tracking-widest bg-[#1D4ED8] text-white px-2.5 py-1 rounded-md">
                 ✍️ SEHEMU YA KUANDIKA UJUMBE
               </span>
-              <h3 className="text-white font-black text-lg sm:text-xl mt-1.5 flex items-center gap-2">
+              <h3 className="text-slate-900 font-black text-lg sm:text-xl mt-1.5 flex items-center gap-2">
                 Andika Ujumbe Unaoutaka Kuwatumia Wateja Wote
               </h3>
-              <p className="text-slate-400 text-xs mt-0.5">Unaweza kufuta na kuandika maneno yako yoyote unayotaka wateja wayasome.</p>
+              <p className="text-slate-500 text-xs mt-0.5">Unaweza kufuta na kuandika maneno yako yoyote unayotaka wateja wayasome.</p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1.5 rounded-xl">
-                Wateja: <strong className="text-white">{withdrawals.length}</strong>
+              <span className="text-xs font-bold text-[#1D4ED8] bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
+                Wateja: <strong className="text-slate-900">{withdrawals.length}</strong>
               </span>
             </div>
           </div>
 
           {/* Quick Template Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
-            <span className="text-[11px] text-slate-400 font-bold">Mifano ya Haraka:</span>
+            <span className="text-[11px] text-slate-500 font-bold">Mifano ya Haraka:</span>
             <button
               onClick={() => setBroadcastMsg('OrderVerify - Malipo Yako Yapo Pending! Pesa ulizoomba kutoa kwenye akaunti yetu zimetolewa kwenye balance yako na ziko pending kwa sababu huna akaunti iliyowashwa. Tafadhali lipa activation fee ya 14500 ili upokee pesa zako leo hii.')}
-              className="text-[10px] font-bold bg-[#0A0B10] hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+              className="text-[10px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               📌 Ujumbe wa Pending (14,500/=)
             </button>
             <button
               onClick={() => setBroadcastMsg('OrderVerify: Habari mteja wetu, tunakukumbusha kukamilisha akaunti yako ili malipo yako yaweze kutumwa kwenye namba yako leo hii. Tembelea tovuti yetu sasa.')}
-              className="text-[10px] font-bold bg-[#0A0B10] hover:bg-slate-800 text-blue-400 border border-blue-500/30 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+              className="text-[10px] font-bold bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] border border-blue-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               💬 Ujumbe Mfupi wa Kikumbusho
             </button>
             <button
               onClick={() => setBroadcastMsg('')}
-              className="text-[10px] font-bold bg-[#0A0B10] hover:bg-rose-950/40 text-rose-400 border border-rose-500/30 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+              className="text-[10px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
             >
               🗑️ Futa Sanduku Uandike Wako
             </button>
@@ -895,7 +926,7 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
                 if (broadcastFeedback) setBroadcastFeedback(null);
                 if (broadcastSmsFeedback) setBroadcastSmsFeedback(null);
               }}
-              className="w-full bg-[#0A0B10] border-2 border-slate-800 rounded-2xl p-4 text-sm text-slate-200 focus:border-[#00E676] focus:ring-4 focus:ring-[#00E676]/10 outline-none h-32 transition-all resize-none shadow-inner"
+              className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-4 text-sm text-slate-900 focus:border-[#1D4ED8] focus:ring-4 focus:ring-blue-500/10 outline-none h-32 transition-all resize-none"
               placeholder="Andika ujumbe wako maalum hapa..."
             />
             <div className="flex justify-between items-center text-[11px] text-slate-500 font-bold px-1 mt-1">
@@ -909,7 +940,7 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
             <button
               onClick={handleBroadcast}
               disabled={isBroadcasting}
-              className="w-full bg-gradient-to-r from-[#00E676] via-[#00D069] to-[#00B259] hover:brightness-110 active:scale-98 text-black text-xs sm:text-sm font-black py-4 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl shadow-[#00E676]/30 cursor-pointer disabled:opacity-50"
+              className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-98 text-white text-xs sm:text-sm font-black py-4 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-blue-600/25 cursor-pointer disabled:opacity-50"
             >
               {isBroadcasting ? (
                 <>
@@ -927,7 +958,7 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
             <button
               onClick={handleBroadcastSms}
               disabled={isBroadcastingSms}
-              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:brightness-110 active:scale-98 text-white text-xs sm:text-sm font-black py-4 px-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-xl shadow-blue-600/30 cursor-pointer disabled:opacity-50 border border-blue-400/30"
+              className="w-full bg-gradient-to-r from-teal-600 to-emerald-600 hover:brightness-110 active:scale-98 text-white text-xs sm:text-sm font-black py-4 px-4 rounded-2xl flex items-center justify-center gap-2.5 transition-all shadow-lg shadow-emerald-600/25 cursor-pointer disabled:opacity-50"
             >
               {isBroadcastingSms ? (
                 <>
@@ -947,17 +978,17 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
             <motion.div 
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 border-2 ${
+              className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 border ${
                 broadcastFeedback.type === 'success' 
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
                   : broadcastFeedback.type === 'info'
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                  : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                  ? 'bg-amber-50 text-amber-800 border-amber-200'
+                  : 'bg-rose-50 text-rose-800 border-rose-200'
               }`}
             >
-              {broadcastFeedback.type === 'success' && <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-400" />}
-              {broadcastFeedback.type === 'info' && <AlertCircle className="w-5 h-5 flex-shrink-0 text-amber-400" />}
-              {broadcastFeedback.type === 'error' && <AlertTriangle className="w-5 h-5 flex-shrink-0 text-rose-400" />}
+              {broadcastFeedback.type === 'success' && <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-600" />}
+              {broadcastFeedback.type === 'info' && <AlertCircle className="w-5 h-5 flex-shrink-0 text-amber-600" />}
+              {broadcastFeedback.type === 'error' && <AlertTriangle className="w-5 h-5 flex-shrink-0 text-rose-600" />}
               <span>{broadcastFeedback.text}</span>
             </motion.div>
           )}
@@ -966,53 +997,53 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
             <motion.div 
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
-              className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 border-2 ${
+              className={`p-4 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-2 border ${
                 broadcastSmsFeedback.type === 'success' 
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
                   : broadcastSmsFeedback.type === 'pending'
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                  : 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                  ? 'bg-amber-50 text-amber-800 border-amber-200'
+                  : 'bg-rose-50 text-rose-800 border-rose-200'
               }`}
             >
-              {broadcastSmsFeedback.type === 'success' && <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-400" />}
-              {broadcastSmsFeedback.type === 'pending' && <Clock className="w-5 h-5 flex-shrink-0 text-amber-400" />}
-              {broadcastSmsFeedback.type === 'error' && <AlertTriangle className="w-5 h-5 flex-shrink-0 text-rose-400" />}
+              {broadcastSmsFeedback.type === 'success' && <CheckCircle2 className="w-5 h-5 flex-shrink-0 text-emerald-600" />}
+              {broadcastSmsFeedback.type === 'pending' && <Clock className="w-5 h-5 flex-shrink-0 text-amber-600" />}
+              {broadcastSmsFeedback.type === 'error' && <AlertTriangle className="w-5 h-5 flex-shrink-0 text-rose-600" />}
               <span>{broadcastSmsFeedback.text}</span>
             </motion.div>
           )}
         </div>
 
         {/* Direct SMS Tool to ANY number */}
-        <div className="bg-[#141520] border-2 border-blue-500/30 p-5 sm:p-6 rounded-3xl mb-8 shadow-[0_0_30px_rgba(59,130,246,0.1)] flex flex-col gap-4">
+        <div className="bg-white border border-slate-200 p-5 sm:p-6 rounded-3xl mb-8 shadow-md flex flex-col gap-4">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-widest bg-blue-600 text-white px-2.5 py-1 rounded-md">
+            <span className="text-[10px] font-black uppercase tracking-widest bg-teal-600 text-white px-2.5 py-1 rounded-md">
               📱 DIRECT SMS
             </span>
-            <h3 className="text-white font-black text-lg mt-1.5 flex items-center gap-2">
+            <h3 className="text-slate-900 font-black text-lg mt-1.5 flex items-center gap-2">
               Tuma SMS ya Kawaida kwa Namba Yoyote Moja kwa Moja
             </h3>
-            <p className="text-slate-400 text-xs">Unaweza kuandika namba yoyote ya simu na kumtumia ujumbe wa kawaida wenye jina la ORDERVERIFY.</p>
+            <p className="text-slate-500 text-xs">Unaweza kuandika namba yoyote ya simu na kumtumia ujumbe wa kawaida wenye jina la ORDERVERIFY.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-1">
-              <label className="text-[11px] font-bold text-slate-300 mb-1 block">Namba ya Simu:</label>
+              <label className="text-[11px] font-bold text-slate-600 mb-1 block">Namba ya Simu:</label>
               <input
                 type="text"
                 value={directPhone}
                 onChange={(e) => setDirectPhone(e.target.value)}
                 placeholder="07XXXXXXXX au 2557..."
-                className="w-full bg-[#0A0B10] border-2 border-slate-800 rounded-2xl p-3.5 text-sm text-white focus:border-blue-500 outline-none"
+                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-sm text-slate-900 focus:border-[#1D4ED8] outline-none"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="text-[11px] font-bold text-slate-300 mb-1 block">Ujumbe Utakaotumwa:</label>
+              <label className="text-[11px] font-bold text-slate-600 mb-1 block">Ujumbe Utakaotumwa:</label>
               <textarea
                 value={directMsg}
                 onChange={(e) => setDirectMsg(e.target.value)}
                 rows={2}
                 placeholder="Andika ujumbe wako hapa..."
-                className="w-full bg-[#0A0B10] border-2 border-slate-800 rounded-2xl p-3.5 text-sm text-white focus:border-blue-500 outline-none resize-none"
+                className="w-full bg-slate-50 border border-slate-300 rounded-2xl p-3.5 text-sm text-slate-900 focus:border-[#1D4ED8] outline-none resize-none"
               />
             </div>
           </div>
@@ -1020,7 +1051,7 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
           <button
             onClick={handleSendDirectSms}
             disabled={sendingDirectSms}
-            className="w-full bg-blue-600 hover:bg-blue-500 active:scale-98 text-white font-black text-xs sm:text-sm py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/30 cursor-pointer disabled:opacity-50"
+            className="w-full bg-[#1D4ED8] hover:bg-[#1E40AF] active:scale-98 text-white font-black text-xs sm:text-sm py-3.5 px-6 rounded-2xl flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 cursor-pointer disabled:opacity-50"
           >
             {sendingDirectSms ? (
               <>
@@ -1038,10 +1069,10 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
           {directSmsFeedback && (
             <div className={`p-3.5 rounded-2xl text-xs font-bold ${
               directSmsFeedback.type === 'success' 
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' 
                 : directSmsFeedback.type === 'pending'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
-                : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                : 'bg-rose-50 text-rose-800 border border-rose-200'
             }`}>
               {directSmsFeedback.text}
             </div>
@@ -1050,8 +1081,8 @@ function AdminPanel({ withdrawals, onClose, onUpdateStatus }: { withdrawals: any
         
         <div className="grid gap-5">
           {withdrawals.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-slate-600 gap-4">
-              <Activity className="w-16 h-16 opacity-20 animate-pulse" />
+            <div className="flex flex-col items-center justify-center py-20 text-slate-500 gap-4">
+              <Activity className="w-16 h-16 opacity-30 animate-pulse" />
               <p className="font-bold text-sm tracking-wide">HAKUNA REKODI ZA MALIPO BADO</p>
             </div>
           ) : (
@@ -1168,8 +1199,8 @@ function Dashboard() {
         return Number(b);
       }
     } catch (e) {}
-    // Karibu Bonus ya TZS 20,000 kwa mtumiaji mpya
-    return 20000;
+    // Salio la awali ni sifuri (TZS 0)
+    return 0;
   });
 
   const [netProfit, setNetProfit] = useState<number>(() => {
@@ -1515,7 +1546,7 @@ function Dashboard() {
 
   const openRegisterModal = () => {
     setShowTopNotification(false);
-    alert("Tafadhali Wasiliana na alie kujuza fursa hii ili akupe link ya kufungua akaunt yako leo");
+    alert("Tafadhali Wasiliana na alie kujuza fursa hii ili akupe promo code au link ya kufungua akaunt yako leo");
   };
   const [selectedNetwork, setSelectedNetwork] = useState<string | null>(null);
   const [withdrawPhone, setWithdrawPhone] = useState('');
@@ -1682,13 +1713,7 @@ function Dashboard() {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
 
-  const [currentPage, setCurrentPage] = useState(1);
-  const ordersPerPage = 12;
-  const totalPages = 3;
-  const indexOfLastOrder = currentPage * ordersPerPage;
-  const indexOfFirstOrder = indexOfLastOrder - ordersPerPage;
   const [orders, setOrders] = useState(() => orderData);
-  const currentOrders = orders.slice(indexOfFirstOrder, indexOfLastOrder);
 
   useEffect(() => {
     setOrders(orderData);
@@ -1776,7 +1801,7 @@ function Dashboard() {
     setTimeout(() => {
       setCallStatus('idle');
       setActiveVerification(null);
-      setInfoModalMessage("Tafadhali wasiliana na alie kujuza fursa hii ili uweze kufungua akaunti kwanza");
+      setInfoModalMessage("Tafadhali wasiliana na alie kujuza fursa hii ili akupe promo code au link uweze kufungua akaunti kwanza");
     }, 5000);
   };
 
@@ -1786,7 +1811,7 @@ function Dashboard() {
 
 
   return (
-    <div className="min-h-screen bg-[#0B0C10] text-white font-sans pb-32 relative">
+    <div className="min-h-screen bg-[#EEF2F6] text-slate-900 font-sans pb-32 relative">
       {/* Top Floating Notification */}
       <AnimatePresence>
         {showTopNotification && (
@@ -1799,14 +1824,14 @@ function Dashboard() {
             <div 
               onPointerDown={() => setShowTopNotification(false)}
               onClick={() => setShowTopNotification(false)}
-              className="bg-gradient-to-r from-slate-900 to-[#1C1D24] border-2 border-[#00E676] rounded-2xl p-4 shadow-[0_10px_25px_rgba(0,230,118,0.2)] flex items-start gap-4 cursor-pointer select-none"
+              className="bg-white border-2 border-[#1D4ED8] rounded-2xl p-4 shadow-[0_14px_34px_rgba(15,23,42,0.18)] flex items-start gap-4 cursor-pointer select-none"
             >
-              <div className="bg-[#00E676]/20 p-2 rounded-full mt-1">
-                <AlertCircle className="w-6 h-6 text-[#00E676] animate-pulse" />
+              <div className="bg-blue-50 p-2 rounded-full mt-1 border border-blue-200">
+                <AlertCircle className="w-6 h-6 text-[#1D4ED8] animate-pulse" />
               </div>
               <div className="flex-1">
-                <h4 className="text-white font-black text-sm uppercase mb-1">Taarifa Muhimu</h4>
-                <p className="text-slate-300 text-xs font-medium leading-relaxed">{topNotification}</p>
+                <h4 className="text-slate-900 font-black text-sm uppercase mb-1">Taarifa Muhimu</h4>
+                <p className="text-slate-700 text-xs font-semibold leading-relaxed">{topNotification}</p>
               </div>
               <button 
                 onPointerDown={(e) => {
@@ -1817,7 +1842,7 @@ function Dashboard() {
                   e.stopPropagation();
                   setShowTopNotification(false);
                 }} 
-                className="text-slate-500 hover:text-white mt-1 p-1 rounded-full hover:bg-white/10 transition-colors"
+                className="text-slate-400 hover:text-slate-900 mt-1 p-1 rounded-full hover:bg-slate-100 transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1833,27 +1858,27 @@ function Dashboard() {
       {customerAlertMessage && !showCustomerAlertModal && (
         <div 
           onClick={() => setShowCustomerAlertModal(true)}
-          className="bg-gradient-to-r from-amber-600 via-amber-500 to-amber-600 text-black py-2.5 px-4 text-xs font-black flex items-center justify-between cursor-pointer sticky top-0 z-50 shadow-lg animate-pulse"
+          className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white py-2.5 px-4 text-xs font-black flex items-center justify-between cursor-pointer sticky top-0 z-50 shadow-lg animate-pulse"
         >
           <div className="flex items-center gap-2 overflow-hidden truncate">
-            <AlertTriangle className="w-4 h-4 shrink-0 text-black" />
+            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-300" />
             <span className="truncate"><strong>TAARIFA YA MALIPO:</strong> {customerAlertMessage}</span>
           </div>
-          <span className="bg-black text-white text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 ml-2 font-black">
+          <span className="bg-white text-[#1D4ED8] text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 ml-2 font-black">
             BONYEZA KUSOMA 🔔
           </span>
         </div>
       )}
 
       {/* Top Navigation */}
-      <header className="bg-[#12141F]/95 backdrop-blur-md p-4 flex justify-between items-center rounded-b-3xl shadow-xl border-b border-emerald-500/20 sticky top-0 z-40">
+      <header className="bg-white/95 backdrop-blur-md p-4 flex justify-between items-center rounded-b-3xl shadow-sm border-b border-slate-200 sticky top-0 z-40">
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#00E676] to-[#00B259] flex items-center justify-center font-black text-[9px] text-black shadow-md shadow-[#00E676]/20 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1E3A8A] to-[#2563EB] flex items-center justify-center font-black text-[10px] text-white shadow-md shadow-blue-600/25 shrink-0">
             OV
           </div>
           <div>
-            <h2 className="font-black text-base sm:text-lg leading-none tracking-tight text-white">ORDER<span className="text-[#00E676]">VERIFY</span></h2>
-            <p className="text-[10px] text-slate-400 font-medium mt-0.5">Thibitisha order</p>
+            <h2 className="font-black text-base sm:text-lg leading-none tracking-tight text-slate-900">ORDER<span className="text-[#1D4ED8]">VERIFY</span></h2>
+            <p className="text-[10px] text-slate-500 font-semibold mt-0.5">Thibitisha order</p>
           </div>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2">
@@ -1861,7 +1886,7 @@ function Dashboard() {
           <button 
             type="button"
             onClick={() => setInfoModalMessage("Wasiliana na aliyekujuza fursa hii ili akupe maelekezo zaidi kuhusu namna ya kudownload application yetu.")}
-            className="bg-[#00A859] hover:bg-[#00924c] text-white font-bold text-[8.5px] sm:text-[9.5px] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-full shadow-sm flex items-center gap-1 transition-all active:scale-95 cursor-pointer uppercase tracking-tight whitespace-nowrap"
+            className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-[8.5px] sm:text-[9.5px] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-full shadow-sm flex items-center gap-1 transition-all active:scale-95 cursor-pointer uppercase tracking-tight whitespace-nowrap"
           >
             <Smartphone className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-white shrink-0" />
             <span>Install App</span>
@@ -1870,7 +1895,7 @@ function Dashboard() {
           {/* Kitufe cha Jisajili Hapa - Kimepunguzwa ukubwa kidogo */}
           <motion.button 
             type="button"
-            onClick={() => setInfoModalMessage("Tafadhali wasiliana na aliyekujuza fursa hii ili akupe link ya kufungua akaunti yako leo.")}
+            onClick={() => setInfoModalMessage("Tafadhali wasiliana na aliyekujuza fursa hii ili akupe promo code au link ya kufungua akaunti yako leo.")}
             onPointerDown={() => setShowTopNotification(false)}
             animate={{ 
               scale: [1, 1.02, 1],
@@ -1880,7 +1905,7 @@ function Dashboard() {
               duration: 2.2, 
               ease: "easeInOut" 
             }}
-            className="bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white font-black px-3 sm:px-3.5 py-1.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs shadow-[0_0_12px_rgba(239,68,68,0.6)] hover:brightness-110 active:scale-95 transition-all uppercase tracking-wide whitespace-nowrap cursor-pointer border border-red-300/40 inline-flex items-center justify-center text-center no-underline"
+            className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 text-white font-black px-3 sm:px-3.5 py-1.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs shadow-md shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-all uppercase tracking-wide whitespace-nowrap cursor-pointer border border-rose-500 inline-flex items-center justify-center text-center no-underline"
           >
             Jisajili Hapa
           </motion.button>
@@ -1895,30 +1920,30 @@ function Dashboard() {
           <button 
             onPointerDown={() => setShowTopNotification(false)}
             onClick={handleToaPesaClick}
-            className="bg-gradient-to-br from-[#00E676] via-[#00C853] to-[#00963F] rounded-xl p-2 flex flex-col items-center justify-center text-black font-black shadow-md active:scale-95 border border-[#00E676]"
+            className="bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] rounded-xl p-2 flex flex-col items-center justify-center text-white font-black shadow-md shadow-blue-600/25 active:scale-95 border border-blue-600 cursor-pointer"
           >
             <Wallet className="w-5 h-5 mb-0.5 opacity-95" />
             <span className="text-[10px] uppercase">Toa Pesa</span>
           </button>
           
-          <div className="bg-[#141624] border border-emerald-500/30 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-lg relative group">
+          <div className="bg-white border border-emerald-200 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm relative group">
             <div className="flex items-center justify-center gap-1 mb-1">
-              <span className="font-bold text-[9px] text-slate-400 uppercase tracking-tight">Balance</span>
+              <span className="font-bold text-[9px] text-slate-600 uppercase tracking-tight">Balance</span>
               <button 
                 onClick={() => setShowBalance(!showBalance)}
-                className="text-slate-500 hover:text-[#00E676] transition-colors"
+                className="text-slate-400 hover:text-emerald-700 transition-colors"
               >
                 {showBalance ? <Eye className="w-2.5 h-2.5" /> : <EyeOff className="w-2.5 h-2.5" />}
               </button>
             </div>
-            <span className="bg-[#0B0C12] border border-emerald-500/20 text-[#00E676] text-[10px] font-black px-1 py-0.5 rounded-full w-full shadow-inner">
+            <span className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black px-1 py-0.5 rounded-full w-full">
               {showBalance ? `TZS ${balance.toLocaleString()}` : 'TZS ******'}
             </span>
           </div>
           
-          <div className="bg-[#141624] border border-amber-500/30 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-lg">
-            <span className="font-bold text-[9px] text-slate-400 mb-1 uppercase tracking-tight">Profit</span>
-            <span className="bg-[#0B0C12] border border-amber-500/20 text-[#FFB800] text-[10px] font-black px-1 py-0.5 rounded-full w-full shadow-inner">
+          <div className="bg-white border border-amber-200 rounded-xl p-2 flex flex-col items-center justify-center text-center shadow-sm">
+            <span className="font-bold text-[9px] text-slate-600 mb-1 uppercase tracking-tight">Profit</span>
+            <span className="bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-black px-1 py-0.5 rounded-full w-full">
               TZS {netProfit.toLocaleString()}
             </span>
           </div>
@@ -1940,28 +1965,28 @@ function Dashboard() {
 
         {/* Orders Header - Reduced top margin to bring products up */}
         <div className="text-center mt-2">
-          <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 px-3 py-1 rounded-full text-red-500 text-[9px] font-black uppercase tracking-widest mb-1.5">
-            <div className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></div> LIVE
+          <div className="inline-flex items-center gap-2 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full text-rose-600 text-[9px] font-black uppercase tracking-widest mb-1.5">
+            <div className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></div> LIVE
           </div>
-          <h3 className="font-black flex items-center justify-center gap-2 text-lg mb-1 text-white uppercase tracking-tight">
-            <Activity className="w-5 h-5 text-[#00E676]" /> ODA ZINAZO SUBIRI KUTHIBITISHWA
+          <h3 className="font-black flex items-center justify-center gap-2 text-lg mb-1 text-slate-900 uppercase tracking-tight">
+            <Activity className="w-5 h-5 text-[#1D4ED8]" /> ODA ZINAZO SUBIRI KUTHIBITISHWA
           </h3>
-          <div className="max-w-xl mx-auto bg-[#141622] border border-emerald-500/20 rounded-xl py-2 px-4 mb-3 text-center shadow-md">
-            <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed font-bold">
-              Chagua ODA za kuthibitisha na ulipwe kwa kubonyeza neno <span className="text-[#00E676]">THIBITISHA ODA</span>
+          <div className="max-w-xl mx-auto bg-white border border-blue-200 rounded-xl py-2 px-4 mb-3 text-center shadow-sm">
+            <p className="text-[11px] sm:text-xs text-slate-700 leading-relaxed font-bold">
+              Chagua ODA za kuthibitisha na ulipwe kwa kubonyeza neno <span className="text-[#1D4ED8]">THIBITISHA ODA</span>
             </p>
           </div>
         </div>
 
-        {/* Order Grid - Adjusted spacing for better image prominence and word density */}
+        {/* Order Grid - All orders rendered on one single page */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
-          {currentOrders.map((order) => {
+          {orders.map((order) => {
             const isVerified = isOrderVerified(order);
             
             return (
-              <div key={order.id} className={`bg-[#141624] text-white rounded-2xl overflow-hidden flex flex-col shadow-xl border ${isVerified ? 'border-slate-800/80 opacity-60' : 'border-slate-800 hover:border-emerald-500/50 hover:shadow-[0_8px_25px_rgba(0,230,118,0.12)] transition-all duration-200'}`}>
+              <div key={order.id} className={`bg-white text-slate-900 rounded-2xl overflow-hidden flex flex-col shadow-sm border ${isVerified ? 'border-slate-200 opacity-75' : 'border-slate-200 hover:border-blue-400 hover:shadow-lg transition-all duration-200'}`}>
                 {/* Product Image Top - Height increased for better visibility as requested */}
-                <div className="h-48 sm:h-56 bg-slate-900 relative">
+                <div className="h-48 sm:h-56 bg-slate-100 relative">
                   <img 
                     src={order.productImage} 
                     alt={order.product} 
@@ -1971,8 +1996,8 @@ function Dashboard() {
                     onError={(e) => { e.currentTarget.src = "/orderverify_landscape_thumb.jpg"; e.currentTarget.onerror = null; }}
                   />
                   {isVerified && (
-                    <div className="absolute inset-0 bg-black/75 flex flex-col items-center justify-center backdrop-blur-[1px]">
-                      <div className="bg-slate-900 border border-[#00E676] text-[#00E676] text-[10px] font-black px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,230,118,0.35)]">
+                    <div className="absolute inset-0 bg-slate-900/60 flex flex-col items-center justify-center backdrop-blur-[1px]">
+                      <div className="bg-white border border-emerald-500 text-emerald-700 text-[10px] font-black px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
                         <CheckCircle2 className="w-3.5 h-3.5" /> VERIFIED & SECURED
                       </div>
                     </div>
@@ -1983,35 +2008,35 @@ function Dashboard() {
                   
                   {/* User Profile - Tightened spacing */}
                   <div className="flex items-center gap-1.5 mb-1">
-                    <div className="bg-black/85 text-white text-[8px] font-bold px-1.5 py-0.5 rounded border border-slate-700/80 shadow-md shrink-0">
+                    <div className="bg-slate-100 text-slate-800 text-[8px] font-bold px-1.5 py-0.5 rounded border border-slate-200 shrink-0">
                       {order.flag} {order.country}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-[10px] truncate text-slate-200">{order.name}</h4>
+                      <h4 className="font-bold text-[10px] truncate text-slate-700">{order.name}</h4>
                     </div>
                   </div>
                   
                   {/* Product Details - Tightened spacing to give room to images */}
                   <div className="mb-0.5 space-y-0">
-                    <p className="font-bold text-[10px] text-white leading-tight line-clamp-2 min-h-[24px]">{order.product}</p>
-                    <div className="flex justify-between items-center text-[8px] pt-0.5 border-t border-slate-800/80">
-                      <span className="text-slate-400 font-medium">Thamani:</span>
-                      <span className="font-bold text-emerald-400">{formatLocalCurrency(order.productValue, order.country)}</span>
+                    <p className="font-bold text-[10px] text-slate-900 leading-tight line-clamp-2 min-h-[24px]">{order.product}</p>
+                    <div className="flex justify-between items-center text-[8px] pt-0.5 border-t border-slate-100">
+                      <span className="text-slate-500 font-medium">Thamani:</span>
+                      <span className="font-bold text-[#1D4ED8]">{formatLocalCurrency(order.productValue, order.country)}</span>
                     </div>
                   </div>
                   
                   {/* Stats & Payout - Combined line to save space */}
-                  <div className="bg-[#0B0C12] rounded-lg p-1 mb-1 border border-emerald-500/30 flex items-center justify-between shadow-inner">
-                    <span className="text-[7px] font-bold text-slate-400 uppercase tracking-tight">MALIPO YAKO(5%)</span>
-                    <span className="text-[#00E676] font-black text-[10px]">TZS {order.payout.toLocaleString()}</span>
+                  <div className="bg-emerald-50 rounded-lg p-1 mb-1 border border-emerald-200 flex items-center justify-between">
+                    <span className="text-[7px] font-bold text-emerald-800 uppercase tracking-tight">MALIPO YAKO</span>
+                    <span className="text-emerald-700 font-black text-[10px]">TZS {order.payout.toLocaleString()}</span>
                   </div>
 
                   {/* Action Button / Success Status */}
                   <div className="mt-auto relative space-y-2">
                     {isVerified ? (
-                      <div className="bg-[#10121A] text-[#00E676] text-[10px] sm:text-[11px] font-bold py-2 rounded-xl text-center shadow-inner border border-emerald-500/30 z-10 flex flex-col items-center justify-center gap-0.5">
+                      <div className="bg-emerald-50 text-emerald-700 text-[10px] sm:text-[11px] font-bold py-2 rounded-xl text-center border border-emerald-200 z-10 flex flex-col items-center justify-center gap-0.5">
                         <span className="flex items-center gap-1 opacity-95"><CheckCircle2 className="w-3 h-3" /> PAID</span>
-                        <span className="text-white font-black">+TZS {order.payout.toLocaleString()}</span>
+                        <span className="text-emerald-900 font-black">+TZS {order.payout.toLocaleString()}</span>
                       </div>
                     ) : (
                       <motion.button
@@ -2030,7 +2055,7 @@ function Dashboard() {
                           duration: 2.2, 
                           ease: "easeInOut" 
                         }}
-                        className="w-full py-2.5 rounded-xl font-black text-[11px] uppercase flex items-center justify-center gap-1 transition-all bg-gradient-to-r from-[#00E676] to-[#00C853] text-black hover:brightness-105 active:scale-95 shadow-md shadow-[#00E676]/25 cursor-pointer"
+                        className="w-full py-2.5 rounded-xl font-black text-[11px] uppercase flex items-center justify-center gap-1 transition-all bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white hover:brightness-110 active:scale-95 shadow-md shadow-blue-600/20 cursor-pointer"
                       >
                         THIBITISHA ORDER
                       </motion.button>
@@ -2042,43 +2067,20 @@ function Dashboard() {
           })}
         </div>
 
-        {/* Pagination & Next Button */}
-        <div className="mt-8 flex justify-center gap-3">
-          {currentPage > 1 && (
-            <button
-              onClick={() => setCurrentPage(prev => prev - 1)}
-              className="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold py-4 px-6 rounded-2xl flex items-center gap-2 transition-colors shadow-xl"
-            >
-              <ChevronLeft className="w-5 h-5" /> Rudi Nyuma
-            </button>
-          )}
-          
-          {currentPage < totalPages && (
-            <button
-              onClick={() => setCurrentPage(prev => prev + 1)}
-              className="bg-[#00E676] hover:bg-[#00C260] text-black font-bold py-4 px-6 rounded-2xl flex items-center gap-2 transition-colors shadow-[0_4px_15px_rgba(0,230,118,0.3)]"
-            >
-              Ukurasa Unaofuata <ChevronRight className="w-5 h-5" />
-            </button>
-          )}
-        </div>
-
-
-
         {/* Comments Section */}
-        <div className="mt-6 bg-[#181A26] border border-slate-800 rounded-3xl p-4 sm:p-5 shadow-xl">
+        <div className="mt-6 bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-md">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold flex items-center gap-2 text-base sm:text-lg text-white">
-              <Users className="w-5 h-5 text-[#00E676]" />
+            <h3 className="font-bold flex items-center gap-2 text-base sm:text-lg text-slate-900">
+              <Users className="w-5 h-5 text-[#1D4ED8]" />
               Maoni ya Wateja Wetu
             </h3>
 
             {/* Subtle Controls to browse comments without displaying numbers */}
-            <div className="flex items-center gap-1.5 bg-[#0D0E16] border border-slate-700/80 rounded-xl p-1">
+            <div className="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl p-1">
               <button 
                 type="button"
                 onClick={() => setCurrentCommentIndex(prev => (prev - 1 + allComments.length) % allComments.length)}
-                className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-white hover:bg-blue-50 flex items-center justify-center text-slate-700 hover:text-[#1D4ED8] border border-slate-200 transition-colors cursor-pointer"
                 title="Maoni yaliyopita"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -2086,7 +2088,7 @@ function Dashboard() {
               <button 
                 type="button"
                 onClick={() => setCurrentCommentIndex(prev => (prev + 1) % allComments.length)}
-                className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-white hover:bg-blue-50 flex items-center justify-center text-slate-700 hover:text-[#1D4ED8] border border-slate-200 transition-colors cursor-pointer"
                 title="Maoni yanayofuata"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -2104,42 +2106,42 @@ function Dashboard() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -15, scale: 0.98 }}
                   transition={{ duration: 0.4 }}
-                  className="flex flex-col gap-3 bg-[#0D0E16] p-4 sm:p-5 rounded-2xl border border-slate-800/90 shadow-xl w-full"
+                  className="flex flex-col gap-3 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 w-full"
                 >
                   <div className="flex gap-3 items-start">
                     <div 
                       aria-label={currentLiveComment.name}
-                      className="w-10 h-10 rounded-full bg-[#1C1F30] border-2 border-[#00E676]/60 text-[#00E676] font-black text-sm flex items-center justify-center shrink-0 mt-0.5 shadow-md select-none uppercase tracking-wider"
+                      className="w-10 h-10 rounded-full bg-blue-100 border-2 border-blue-300 text-[#1D4ED8] font-black text-sm flex items-center justify-center shrink-0 mt-0.5 select-none uppercase tracking-wider"
                     >
                       {getInitials(currentLiveComment.name)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
-                        <h4 className="font-bold text-sm text-white">{currentLiveComment.name}</h4>
+                        <h4 className="font-bold text-sm text-slate-900">{currentLiveComment.name}</h4>
                       </div>
-                      <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed mt-1">{currentLiveComment.text}</p>
+                      <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed mt-1">{currentLiveComment.text}</p>
                     </div>
                   </div>
 
                   {/* Nested Agent/Admin Replies */}
                   {currentLiveComment.replies && currentLiveComment.replies.length > 0 && (
-                    <div className="ml-4 sm:ml-8 mt-1 space-y-2 border-l-2 border-[#00E676]/40 pl-3 py-1.5 bg-[#141624] rounded-r-xl pr-3">
+                    <div className="ml-4 sm:ml-8 mt-1 space-y-2 border-l-2 border-[#1D4ED8] pl-3 py-2 bg-white rounded-r-xl pr-3 border border-slate-200">
                       {currentLiveComment.replies.map((reply: any) => (
                         <div key={reply.id} className="flex gap-2.5 items-start">
                           <div 
                             aria-label={reply.name}
-                            className="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-[#00E676] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5 select-none uppercase tracking-wider"
+                            className="w-7 h-7 rounded-full bg-blue-100 border border-blue-300 text-[#1D4ED8] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5 select-none uppercase tracking-wider"
                           >
                             {getInitials(reply.name)}
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 mb-0.5">
-                              <h5 className="font-black text-xs text-[#00E676]">{reply.name}</h5>
-                              <span className="text-[9px] bg-emerald-500/20 text-[#00E676] font-bold px-1.5 py-0.5 rounded border border-emerald-500/35">
+                              <h5 className="font-black text-xs text-[#1D4ED8]">{reply.name}</h5>
+                              <span className="text-[9px] bg-blue-50 text-[#1D4ED8] font-bold px-1.5 py-0.5 rounded border border-blue-200">
                                 Afisa wa Huduma
                               </span>
                             </div>
-                            <p className="text-xs text-slate-200 mt-0.5 leading-relaxed">{reply.text}</p>
+                            <p className="text-xs text-slate-700 mt-0.5 leading-relaxed">{reply.text}</p>
                           </div>
                         </div>
                       ))}
@@ -2156,11 +2158,11 @@ function Dashboard() {
               value={newCommentText}
               onChange={(e) => setNewCommentText(e.target.value)}
               placeholder="Andika maoni yako hapa..." 
-              className="flex-1 bg-[#0D0E16] border border-slate-700/80 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-[#00E676]"
+              className="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#1D4ED8]"
             />
             <button 
               type="submit"
-              className="bg-[#00E676] text-black font-bold px-5 py-3 rounded-xl text-xs sm:text-sm hover:bg-[#00C260] transition-colors shrink-0 cursor-pointer"
+              className="bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] text-white font-black px-5 py-3 rounded-xl text-xs sm:text-sm hover:brightness-110 transition-all shrink-0 cursor-pointer shadow-sm"
             >
               Tuma
             </button>
@@ -2168,14 +2170,14 @@ function Dashboard() {
         </div>
 
         {/* Footer Section */}
-        <div className="mt-8 mb-4 border-t border-slate-800 pt-6 pb-4 text-center">
-          <h2 className="text-xl font-black mb-4 tracking-tight uppercase text-white">ORDERVERIFY</h2>
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-slate-400 mb-6">
-            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#00E676] transition-colors">About Us</button>
-            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#00E676] transition-colors">Contact Support</button>
-            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#00E676] transition-colors">Privacy Policy</button>
-            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#00E676] transition-colors">Terms of Service</button>
-            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#00E676] transition-colors">FAQ</button>
+        <div className="mt-8 mb-4 border-t border-slate-200 pt-6 pb-4 text-center">
+          <h2 className="text-xl font-black mb-4 tracking-tight uppercase text-slate-900">ORDER<span className="text-[#1D4ED8]">VERIFY</span></h2>
+          <div className="flex flex-wrap justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-slate-600 mb-6">
+            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#1D4ED8] transition-colors">About Us</button>
+            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#1D4ED8] transition-colors">Contact Support</button>
+            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#1D4ED8] transition-colors">Privacy Policy</button>
+            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#1D4ED8] transition-colors">Terms of Service</button>
+            <button onClick={() => runWithLoader(() => {})} className="hover:text-[#1D4ED8] transition-colors">FAQ</button>
           </div>
           <p className="text-xs text-slate-500 font-medium">
             &copy; {new Date().getFullYear()} OrderVerify Inc. All rights reserved. <br className="sm:hidden" />
@@ -2195,10 +2197,12 @@ function Dashboard() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0C10]/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-900/50 backdrop-blur-sm"
           >
-            <Loader2 className="w-12 h-12 text-[#00E676] animate-spin mb-4" />
-            <p className="text-white font-bold text-sm animate-pulse">Loading...</p>
+            <div className="bg-white px-8 py-6 rounded-2xl shadow-2xl border border-slate-200 flex flex-col items-center">
+              <Loader2 className="w-10 h-10 text-[#1D4ED8] animate-spin mb-3" />
+              <p className="text-slate-900 font-bold text-sm animate-pulse">Loading...</p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -2208,36 +2212,36 @@ function Dashboard() {
         {showCustomerAlertModal && customerAlertMessage && (
           <div 
             onClick={() => setShowCustomerAlertModal(false)}
-            className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+            className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="bg-[#141520] border-2 border-amber-500 rounded-3xl p-6 max-w-md w-full shadow-[0_0_60px_rgba(245,158,11,0.35)] text-left relative"
+              className="bg-white border-2 border-[#1D4ED8] rounded-3xl p-6 max-w-md w-full shadow-2xl text-left relative"
             >
               <button 
                 onClick={() => setShowCustomerAlertModal(false)}
-                className="absolute top-5 right-5 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-full p-1.5 transition-colors cursor-pointer"
+                className="absolute top-5 right-5 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
-                  <AlertTriangle className="w-7 h-7 text-amber-400 animate-bounce" />
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="w-7 h-7 text-[#1D4ED8] animate-bounce" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-black tracking-widest uppercase bg-amber-500 text-black px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] font-black tracking-widest uppercase bg-[#1D4ED8] text-white px-2 py-0.5 rounded-md">
                     TAARIFA RASMI YA MALIPO
                   </span>
-                  <h3 className="text-white font-black text-lg mt-1">Ujumbe Kutoka OrderVerify</h3>
+                  <h3 className="text-slate-900 font-black text-lg mt-1">Ujumbe Kutoka OrderVerify</h3>
                 </div>
               </div>
               
-              <div className="bg-[#0A0B10] p-4 rounded-2xl border border-slate-800 mb-5 shadow-inner">
-                <p className="text-sm text-slate-200 font-bold leading-relaxed whitespace-pre-wrap">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-5">
+                <p className="text-sm text-slate-800 font-bold leading-relaxed whitespace-pre-wrap">
                   {customerAlertMessage}
                 </p>
               </div>
@@ -2248,7 +2252,7 @@ function Dashboard() {
                     setShowCustomerAlertModal(false);
                     setShowPaymentGuide(true);
                   }}
-                  className="w-full bg-gradient-to-r from-[#00E676] via-[#00D069] to-[#00B259] text-black font-black py-4 rounded-2xl text-sm uppercase tracking-wider shadow-xl shadow-[#00E676]/30 active:scale-95 flex items-center justify-center gap-2 cursor-pointer hover:brightness-110"
+                  className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white font-black py-4 rounded-2xl text-sm uppercase tracking-wider shadow-lg shadow-blue-600/25 active:scale-95 flex items-center justify-center gap-2 cursor-pointer hover:brightness-110"
                 >
                   <CreditCard className="w-5 h-5" /> KAMILISHA ACTIVATION (14,500/=)
                 </button>
@@ -2257,10 +2261,10 @@ function Dashboard() {
                     setShowCustomerAlertModal(false);
                     setShowContactModal(true);
                   }}
-                  className="w-full bg-gradient-to-r from-emerald-500 via-green-400 to-emerald-500 hover:brightness-110 text-black font-bold py-2.5 rounded-2xl text-xs cursor-pointer transition-all active:scale-95 border border-emerald-300/80 shadow-lg shadow-emerald-950/40 flex flex-col items-center justify-center leading-tight"
+                  className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white font-bold py-2.5 rounded-2xl text-xs cursor-pointer transition-all active:scale-95 shadow-md flex flex-col items-center justify-center leading-tight"
                 >
-                  <span className="text-[10px] font-black uppercase tracking-wider text-black">GUSA HAPA</span>
-                  <span className="text-[11px] font-bold text-black">Kuwasiliana na Wakala</span>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-white">GUSA HAPA</span>
+                  <span className="text-[11px] font-bold text-white/95">Kuwasiliana na Wakala</span>
                 </button>
               </div>
             </motion.div>
@@ -2276,14 +2280,14 @@ function Dashboard() {
               setShowTopNotification(false);
               setShowWithdrawModal(false);
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0C10]/95 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#1C1D24] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative border border-slate-700"
+              className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl relative border border-slate-200"
             >
               <button 
                 onPointerDown={() => setShowTopNotification(false)}
@@ -2291,14 +2295,14 @@ function Dashboard() {
                   setShowTopNotification(false);
                   setShowWithdrawModal(false);
                 }}
-                className="absolute top-5 right-5 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-full p-1.5 transition-colors cursor-pointer"
+                className="absolute top-5 right-5 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <h3 className="text-white font-black text-lg mb-3 flex items-center justify-between">
+              <h3 className="text-slate-900 font-black text-lg mb-3 flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <CreditCard className="w-5 h-5 text-[#00E676]" /> KUTOA PESA
+                  <CreditCard className="w-5 h-5 text-[#1D4ED8]" /> KUTOA PESA
                 </span>
               </h3>
 
@@ -2311,17 +2315,17 @@ function Dashboard() {
                   setShowWithdrawModal(false);
                   setShowHistoryModal(true);
                 }}
-                className="w-full mb-4 bg-[#0B0C12] hover:bg-[#141624] border border-slate-700/80 hover:border-[#00E676]/60 p-3 rounded-2xl text-xs font-bold text-slate-200 transition-all flex items-center justify-between cursor-pointer shadow-inner group"
+                className="w-full mb-4 bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-3 rounded-2xl text-xs font-bold text-slate-700 transition-all flex items-center justify-between cursor-pointer group"
               >
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-lg bg-[#00E676]/15 flex items-center justify-center text-[#00E676] group-hover:scale-110 transition-transform">
+                  <div className="w-6 h-6 rounded-lg bg-blue-100 flex items-center justify-center text-[#1D4ED8] group-hover:scale-110 transition-transform">
                     <History className="w-3.5 h-3.5" />
                   </div>
-                  <span className="group-hover:text-white">Kumbukumbu ya Miamala</span>
+                  <span className="group-hover:text-slate-900">Kumbukumbu ya Miamala</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   {withdrawTransactions.length > 0 ? (
-                    <span className="bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black px-2 py-0.5 rounded-full">
+                    <span className="bg-blue-100 text-[#1D4ED8] border border-blue-200 text-[10px] font-black px-2 py-0.5 rounded-full">
                       {withdrawTransactions.length} {withdrawTransactions.length === 1 ? 'Muamala' : 'Miamala'}
                     </span>
                   ) : (
@@ -2332,7 +2336,7 @@ function Dashboard() {
               </button>
               
               <div className="mb-4 text-left">
-                <label className="text-xs text-slate-400 font-bold mb-2 block uppercase">1. Chagua Mtandao</label>
+                <label className="text-xs text-slate-600 font-bold mb-2 block uppercase">1. Chagua Mtandao</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button 
                     type="button"
@@ -2342,7 +2346,7 @@ function Dashboard() {
                       setWithdrawError('');
                       setSelectedNetwork('mpesa');
                     }}
-                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'mpesa' ? 'bg-[#E3000F] text-white border-[#E3000F] shadow-[0_0_15px_rgba(227,0,15,0.4)] scale-105' : 'bg-[#E3000F]/10 border-[#E3000F]/30 text-[#E3000F] hover:border-[#E3000F]'}`}
+                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'mpesa' ? 'bg-[#E3000F] text-white border-[#E3000F] shadow-md scale-105' : 'bg-[#E3000F]/10 border-[#E3000F]/30 text-[#C4000D] hover:border-[#E3000F]'}`}
                   >
                     M-Pesa
                   </button>
@@ -2354,7 +2358,7 @@ function Dashboard() {
                       setWithdrawError('');
                       setSelectedNetwork('tigo');
                     }}
-                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'tigo' ? 'bg-[#003B71] text-white border-[#003B71] shadow-[0_0_15px_rgba(0,59,113,0.4)] scale-105' : 'bg-[#003B71]/10 border-[#003B71]/30 text-[#4A90E2] hover:border-[#003B71]'}`}
+                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'tigo' ? 'bg-[#003B71] text-white border-[#003B71] shadow-md scale-105' : 'bg-[#003B71]/10 border-[#003B71]/30 text-[#003B71] hover:border-[#003B71]'}`}
                   >
                     Tigo Pesa
                   </button>
@@ -2366,7 +2370,7 @@ function Dashboard() {
                       setWithdrawError('');
                       setSelectedNetwork('airtel');
                     }}
-                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'airtel' ? 'bg-[#FF0000] text-white border-[#FF0000] shadow-[0_0_15px_rgba(255,0,0,0.4)] scale-105' : 'bg-[#FF0000]/10 border-[#FF0000]/30 text-[#FF4D4D] hover:border-[#FF0000]'}`}
+                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'airtel' ? 'bg-[#E60000] text-white border-[#E60000] shadow-md scale-105' : 'bg-[#FF0000]/10 border-[#FF0000]/30 text-[#CC0000] hover:border-[#FF0000]'}`}
                   >
                     Airtel Money
                   </button>
@@ -2378,7 +2382,7 @@ function Dashboard() {
                       setWithdrawError('');
                       setSelectedNetwork('halopesa');
                     }}
-                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'halopesa' ? 'bg-[#F8981D] text-white border-[#F8981D] shadow-[0_0_15px_rgba(248,152,29,0.4)] scale-105' : 'bg-[#F8981D]/10 border-[#F8981D]/30 text-[#F8981D] hover:border-[#F8981D]'}`}
+                    className={`border text-xs font-black py-2.5 rounded-xl transition-all cursor-pointer ${selectedNetwork === 'halopesa' ? 'bg-[#F8981D] text-white border-[#F8981D] shadow-md scale-105' : 'bg-[#F8981D]/10 border-[#F8981D]/30 text-[#C26E00] hover:border-[#F8981D]'}`}
                   >
                     HaloPesa
                   </button>
@@ -2386,7 +2390,7 @@ function Dashboard() {
               </div>
 
               <div className="mb-4 text-left">
-                <label className="text-xs text-slate-400 font-bold mb-2 block uppercase">2. Namba ya Simu</label>
+                <label className="text-xs text-slate-600 font-bold mb-2 block uppercase">2. Namba ya Simu</label>
                 <input 
                   type="tel" 
                   placeholder="Mfano: 07XX XXX XXX" 
@@ -2399,12 +2403,12 @@ function Dashboard() {
                     setWithdrawError('');
                     setShowTopNotification(false);
                   }}
-                  className={`w-full bg-[#0B0C10] border rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none transition-colors ${withdrawError && (!withdrawPhone || withdrawPhone.trim().length < 9) ? 'border-red-500' : 'border-slate-700 focus:border-[#00E676]'}`}
+                  className={`w-full bg-slate-50 border rounded-xl px-4 py-3.5 text-slate-900 placeholder:text-slate-400 text-sm focus:outline-none transition-colors ${withdrawError && (!withdrawPhone || withdrawPhone.trim().length < 9) ? 'border-red-500' : 'border-slate-300 focus:border-[#1D4ED8]'}`}
                 />
               </div>
 
               <div className="mb-4 text-left">
-                <label className="text-xs text-slate-400 font-bold mb-2 block uppercase">3. Kiasi (TZS)</label>
+                <label className="text-xs text-slate-600 font-bold mb-2 block uppercase">3. Kiasi (TZS)</label>
                 <input 
                   type="number" 
                   placeholder="Kuanzia 1,000 TZS" 
@@ -2417,15 +2421,15 @@ function Dashboard() {
                     setWithdrawError('');
                     setShowTopNotification(false);
                   }}
-                  className={`w-full bg-[#0B0C10] border rounded-xl px-4 py-3.5 text-white font-black text-lg focus:outline-none transition-colors ${withdrawError && (!withdrawAmount || Number(withdrawAmount) <= 0 || Number(withdrawAmount) > balance) ? 'border-red-500' : 'border-slate-700 focus:border-[#00E676]'}`}
+                  className={`w-full bg-slate-50 border rounded-xl px-4 py-3.5 text-slate-900 placeholder:text-slate-400 font-black text-lg focus:outline-none transition-colors ${withdrawError && (!withdrawAmount || Number(withdrawAmount) <= 0 || Number(withdrawAmount) > balance) ? 'border-red-500' : 'border-slate-300 focus:border-[#1D4ED8]'}`}
                 />
                 <p className="text-[10px] text-slate-500 mt-1">Kutoa pesa ni kuanzia elfu moja (1,000 TZS).</p>
               </div>
 
               {/* Ujumbe wa Hitilafu / Makosa ya Kujaza */}
               {withdrawError && (
-                <div className="mb-4 bg-red-950/70 border border-red-500/60 rounded-xl p-3 flex items-start gap-2.5 text-left text-xs text-red-200 font-bold shadow-md shadow-red-950/50">
-                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                <div className="mb-4 bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-start gap-2.5 text-left text-xs text-rose-700 font-bold">
+                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                   <span className="leading-snug">{withdrawError}</span>
                 </div>
               )}
@@ -2434,7 +2438,7 @@ function Dashboard() {
                 type="button"
                 onPointerDown={() => setShowTopNotification(false)}
                 onClick={handleWithdrawSubmit}
-                className="w-full bg-[#00E676] text-black font-black py-4 rounded-xl hover:bg-[#00C260] active:scale-95 transition-all uppercase tracking-wider text-sm shadow-lg shadow-[#00E676]/20 cursor-pointer"
+                className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white font-black py-4 rounded-xl hover:brightness-110 active:scale-95 transition-all uppercase tracking-wider text-sm shadow-lg shadow-blue-600/25 cursor-pointer"
               >
                 TUMA MAOMBI YA PESA
               </button>
@@ -2447,7 +2451,7 @@ function Dashboard() {
                   setShowWithdrawModal(false);
                   setWithdrawError('');
                 }}
-                className="w-full mt-3 text-slate-400 font-bold py-3 text-xs hover:text-white transition-colors cursor-pointer"
+                className="w-full mt-3 text-slate-500 font-bold py-3 text-xs hover:text-slate-900 transition-colors cursor-pointer"
               >
                 Funga
               </button>
@@ -2460,48 +2464,48 @@ function Dashboard() {
       <AnimatePresence>
         {isProcessingWithdraw && (
           <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B0C10]/95 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-md overflow-y-auto"
           >
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-[#141624] border-2 border-[#00E676]/60 rounded-3xl p-6 sm:p-7 max-w-sm sm:max-w-md w-full shadow-[0_0_40px_rgba(0,230,118,0.25)] relative text-center my-auto"
+              className="bg-white border-2 border-[#1D4ED8] rounded-3xl p-6 sm:p-7 max-w-sm sm:max-w-md w-full shadow-2xl relative text-center my-auto"
             >
               {/* Animated Spinner & Icon */}
               <div className="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-                <div className="absolute inset-0 rounded-full border-4 border-slate-700/60" />
-                <div className="absolute inset-0 rounded-full border-4 border-[#00E676] border-t-transparent animate-spin" />
-                <div className="w-12 h-12 rounded-full bg-[#00E676]/15 flex items-center justify-center text-[#00E676]">
-                  <Loader2 className="w-6 h-6 animate-spin text-[#00E676]" />
+                <div className="absolute inset-0 rounded-full border-4 border-slate-200" />
+                <div className="absolute inset-0 rounded-full border-4 border-[#1D4ED8] border-t-transparent animate-spin" />
+                <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-[#1D4ED8]">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#1D4ED8]" />
                 </div>
               </div>
 
-              <h3 className="text-white font-black text-lg sm:text-xl uppercase tracking-wide mb-1">
+              <h3 className="text-slate-900 font-black text-lg sm:text-xl uppercase tracking-wide mb-1">
                 Muamala Unafanyiwa Kazi...
               </h3>
-              <p className="text-xs text-slate-400 mb-4">
+              <p className="text-xs text-slate-600 mb-4">
                 Ombi lako la kutoa fedha limepokelewa na linashughulikiwa na mfumo mkuu wa malipo.
               </p>
 
               {/* Progress Bar & Percentage (Bila maneno yoyote ya ziada) */}
-              <div className="bg-[#0B0C12] border border-slate-800 rounded-2xl p-4 mb-4 shadow-inner space-y-2">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-4 space-y-2">
                 <div className="flex items-center justify-end text-xs font-bold">
-                  <span className="text-[#00E676] font-mono font-black text-sm">{Math.min(100, Math.round(((12 - processingSecondsLeft) / 12) * 100))}%</span>
+                  <span className="text-[#1D4ED8] font-mono font-black text-sm">{Math.min(100, Math.round(((12 - processingSecondsLeft) / 12) * 100))}%</span>
                 </div>
                 
                 {/* Progress Bar */}
-                <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
                   <div 
-                    className="bg-gradient-to-r from-[#00E676] to-[#00C853] h-full rounded-full transition-all duration-1000 ease-linear shadow-[0_0_12px_rgba(0,230,118,0.5)]"
+                    className="bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] h-full rounded-full transition-all duration-1000 ease-linear"
                     style={{ width: `${Math.min(100, Math.round(((12 - processingSecondsLeft) / 12) * 100))}%` }}
                   />
                 </div>
               </div>
 
               {/* Notice ya Tafadhali subiri pekee bila sekunde zilizobaki */}
-              <div className="flex items-center justify-center gap-2 text-xs text-slate-300 font-bold bg-slate-900/80 border border-slate-800 rounded-xl py-2.5 px-4 shadow-inner">
-                <Clock className="w-3.5 h-3.5 text-[#00E676] animate-pulse shrink-0" />
+              <div className="flex items-center justify-center gap-2 text-xs text-slate-700 font-bold bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-4">
+                <Clock className="w-3.5 h-3.5 text-[#1D4ED8] animate-pulse shrink-0" />
                 <span>Tafadhali subiri...</span>
               </div>
             </motion.div>
@@ -2555,7 +2559,7 @@ function Dashboard() {
         {showRegisterConfirmModal && (
           <div 
             onClick={() => setShowRegisterConfirmModal(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B0C10]/95 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-md overflow-y-auto"
           >
             {registerModalStep === 'confirm' ? (
               <motion.div 
@@ -2564,36 +2568,36 @@ function Dashboard() {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="bg-[#141624] border-2 border-[#00E676] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center my-auto"
+                className="bg-white border-2 border-[#1D4ED8] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center my-auto"
               >
                 {/* Close Button */}
                 <button 
                   type="button"
                   onClick={() => setShowRegisterConfirmModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-full p-1.5 transition-colors cursor-pointer"
+                  className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors cursor-pointer"
                   aria-label="Funga"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="w-14 h-14 rounded-2xl bg-[#00E676]/20 border border-[#00E676]/50 flex items-center justify-center mx-auto mb-3 text-[#00E676]">
+                <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center mx-auto mb-3 text-[#1D4ED8]">
                   <UserPlus className="w-7 h-7 stroke-[2.2]" />
                 </div>
 
-                <h3 className="text-white font-black text-lg mb-2 uppercase tracking-wide">
+                <h3 className="text-slate-900 font-black text-lg mb-2 uppercase tracking-wide">
                   Fungua Akaunti ya OrderVerify
                 </h3>
 
-                <div className="bg-[#0B0C12] border border-slate-700/80 rounded-2xl p-4 mb-5 text-left space-y-3 shadow-inner">
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 text-left space-y-3">
                   <div className="flex items-start gap-2.5">
                     <span className="text-2xl shrink-0">👉</span>
-                    <p className="text-xs sm:text-sm text-slate-100 font-bold leading-relaxed">
-                      Ili kufungua akaunti ya <span className="text-[#00E676] font-black">OrderVerify</span> unatakiwa kuwa na mtaji wa elfu kumi na nne na mia tano <span className="text-white bg-emerald-950 border border-emerald-500/50 px-2 py-0.5 rounded font-black">14,500 tu</span>.
+                    <p className="text-xs sm:text-sm text-slate-800 font-bold leading-relaxed">
+                      Ili kufungua akaunti ya <span className="text-[#1D4ED8] font-black">OrderVerify</span> unatakiwa kuwa na mtaji wa elfu kumi na nne na mia tano <span className="text-white bg-[#1D4ED8] px-2 py-0.5 rounded font-black">14,500 tu</span>.
                     </p>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-300 space-y-1.5">
+                  <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-600 space-y-1.5">
                     <div className="flex items-start gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#00E676] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                       <span>Kama una mtaji huu, bonyeza <strong>ENDELEA</strong> ili kusoma maelekezo ya jinsi ya kujisajili.</span>
                     </div>
                     <div className="flex items-start gap-1.5">
@@ -2608,7 +2612,7 @@ function Dashboard() {
                   <button 
                     type="button"
                     onClick={() => setRegisterModalStep('instructions')}
-                    className="w-full bg-gradient-to-r from-[#00E676] to-[#00C853] hover:brightness-110 active:scale-95 text-black font-black py-3.5 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#00E676]/30 cursor-pointer"
+                    className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-95 text-white font-black py-3.5 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 cursor-pointer"
                   >
                     <span>ENDELEA</span>
                     <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -2617,7 +2621,7 @@ function Dashboard() {
                   <button 
                     type="button"
                     onClick={() => setShowRegisterConfirmModal(false)}
-                    className="w-full bg-[#1C1D26] hover:bg-[#252733] text-slate-300 font-bold py-3 rounded-2xl transition-all text-xs uppercase tracking-wider border border-slate-700 cursor-pointer"
+                    className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition-all text-xs uppercase tracking-wider border border-slate-200 cursor-pointer"
                   >
                     FUNGA
                   </button>
@@ -2631,28 +2635,28 @@ function Dashboard() {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="bg-[#141624] border-2 border-[#00E676] rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl relative my-auto text-left"
+                className="bg-white border-2 border-[#1D4ED8] rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl relative my-auto text-left"
               >
                 {/* Close Button */}
                 <button 
                   type="button"
                   onClick={() => setShowRegisterConfirmModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-full p-1.5 transition-colors cursor-pointer z-10"
+                  className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors cursor-pointer z-10"
                   aria-label="Funga"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
                 {/* Modal Header */}
-                <div className="flex items-center gap-3 border-b border-slate-800 pb-3 mb-3 shrink-0 pr-8">
-                  <div className="w-10 h-10 rounded-xl bg-[#00E676]/20 border border-[#00E676]/50 flex items-center justify-center text-[#00E676] shrink-0">
+                <div className="flex items-center gap-3 border-b border-slate-200 pb-3 mb-3 shrink-0 pr-8">
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-[#1D4ED8] shrink-0">
                     <UserPlus className="w-5 h-5 stroke-[2.2]" />
                   </div>
                   <div>
-                    <h3 className="text-white font-black text-base sm:text-lg uppercase tracking-wide leading-tight">
+                    <h3 className="text-slate-900 font-black text-base sm:text-lg uppercase tracking-wide leading-tight">
                       JINSI YA KUJISAJILI
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-400">
+                    <p className="text-[11px] sm:text-xs text-slate-500">
                       Soma hatua hizi kwa makini kabla ya kuendelea
                     </p>
                   </div>
@@ -2667,11 +2671,11 @@ function Dashboard() {
                       onPause={resumeBackgroundAudio}
                     />
                     
-                    <div className="border-2 border-[#00E676] bg-gradient-to-r from-emerald-950/60 via-[#0E1511] to-emerald-950/60 p-4 rounded-2xl shadow-[0_0_20px_rgba(0,230,118,0.35)] animate-pulse space-y-2 text-xs sm:text-sm text-center">
-                      <p className="text-white font-bold">
+                    <div className="border-2 border-amber-400 bg-amber-50 p-4 rounded-2xl shadow-sm animate-pulse space-y-2 text-xs sm:text-sm text-center">
+                      <p className="text-slate-900 font-bold">
                         TAZAMA VIDEO HAPO JUU KWANZA ILI UJUE NAMNA YA KUJISAJILI
                       </p>
-                      <p className="text-[#00E676] font-black italic border-t border-[#00E676]/25 pt-2 leading-relaxed">
+                      <p className="text-rose-700 font-black italic border-t border-amber-300 pt-2 leading-relaxed">
                         Ukimaliza kutazama video, bofya kitufe cha nyekundu hapo chini kinachosema "ANZA KUJISAJILI HAPA"
                       </p>
                     </div>
@@ -2679,7 +2683,7 @@ function Dashboard() {
                 </div>
 
                 {/* Footer Buttons: Anza Kujisajili Hapa (opens link) + Rudi Nyuma & Funga */}
-                <div className="pt-3 border-t border-slate-800 space-y-2 shrink-0 mt-3">
+                <div className="pt-3 border-t border-slate-200 space-y-2 shrink-0 mt-3">
                   <motion.a 
                     href={REGISTRATION_URL}
                     target="_blank"
@@ -2696,7 +2700,7 @@ function Dashboard() {
                       duration: 2.2, 
                       ease: "easeInOut" 
                     }}
-                    className="w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 hover:brightness-110 active:scale-95 text-white font-black py-3.5 px-4 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(239,68,68,0.8)] border border-red-400/50 cursor-pointer no-underline"
+                    className="w-full bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 hover:brightness-110 active:scale-95 text-white font-black py-3.5 px-4 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-rose-600/35 border border-rose-500 cursor-pointer no-underline"
                   >
                     <UserPlus className="w-4 h-4 stroke-[2.5]" />
                     <span>ANZA KUJISAJILI HAPA</span>
@@ -2707,14 +2711,14 @@ function Dashboard() {
                     <button 
                       type="button"
                       onClick={() => setRegisterModalStep('confirm')}
-                      className="flex-1 bg-[#1C1D26] hover:bg-[#252733] text-slate-300 font-bold py-2.5 rounded-xl transition-all text-xs uppercase tracking-wider border border-slate-700 cursor-pointer text-center"
+                      className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs uppercase tracking-wider border border-slate-200 cursor-pointer text-center"
                     >
                       Rudi Nyuma
                     </button>
                     <button 
                       type="button"
                       onClick={() => setShowRegisterConfirmModal(false)}
-                      className="flex-1 bg-[#1C1D26] hover:bg-[#252733] text-slate-400 hover:text-white font-bold py-2.5 rounded-xl transition-all text-xs uppercase tracking-wider border border-slate-700 cursor-pointer text-center"
+                      className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 font-bold py-2.5 rounded-xl transition-all text-xs uppercase tracking-wider border border-slate-200 cursor-pointer text-center"
                     >
                       Funga
                     </button>
@@ -2731,42 +2735,42 @@ function Dashboard() {
         {showInstallAppModal && (
           <div 
             onClick={() => setShowInstallAppModal(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0C10]/95 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-[#141624] border-2 border-[#00E676] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center"
+              className="bg-white border-2 border-[#1D4ED8] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center"
             >
               {/* Close Button */}
               <button 
                 onClick={() => setShowInstallAppModal(false)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-full p-1.5 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-14 h-14 rounded-2xl bg-[#00E676]/20 border border-[#00E676]/50 flex items-center justify-center mx-auto mb-3 text-[#00E676]">
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center mx-auto mb-3 text-[#1D4ED8]">
                 <Smartphone className="w-7 h-7 stroke-[2.2]" />
               </div>
 
-              <h3 className="text-white font-black text-lg mb-2 uppercase tracking-wide">
+              <h3 className="text-slate-900 font-black text-lg mb-2 uppercase tracking-wide">
                 Pakua Application ya OrderVerify
               </h3>
 
-              <div className="bg-[#0B0C12] border border-slate-700/80 rounded-2xl p-4 mb-5 text-left space-y-3 shadow-inner">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 text-left space-y-3">
                 <div className="flex items-start gap-2.5">
                   <span className="text-2xl shrink-0">⚠️</span>
-                  <p className="text-xs sm:text-sm text-slate-100 font-bold leading-relaxed">
-                    Ili kudownload application mpaka ujisajili na kulipia mtaji wa <span className="text-[#00E676] font-black underline decoration-2">14,500 tu</span>.
+                  <p className="text-xs sm:text-sm text-slate-800 font-bold leading-relaxed">
+                    Ili kudownload application mpaka ujisajili na kulipia mtaji wa <span className="text-[#1D4ED8] font-black underline decoration-2">14,500 tu</span>.
                   </p>
                 </div>
-                <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-300 space-y-1.5">
+                <div className="pt-2 border-t border-slate-200 text-[11px] text-slate-600 space-y-1.5">
                   <div className="flex items-start gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00E676] shrink-0 mt-0.5" />
-                    <span>Bonyeza <strong>ENDELEA</strong> ili ufungue link ya kujisajili na kuanza.</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>Bonyeza <strong>ENDELEA</strong> ili ufungue link au utumie promo code kujisajili na kuanza.</span>
                   </div>
                   <div className="flex items-start gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
@@ -2784,7 +2788,7 @@ function Dashboard() {
                   onClick={() => {
                     setShowInstallAppModal(false);
                   }}
-                  className="w-full bg-gradient-to-r from-[#00E676] to-[#00C853] hover:brightness-110 active:scale-95 text-black font-black py-3.5 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#00E676]/30 cursor-pointer no-underline"
+                  className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-95 text-white font-black py-3.5 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 cursor-pointer no-underline"
                 >
                   <span>ENDELEA NA KUJISAJILI</span>
                   <ChevronRight className="w-4 h-4 stroke-[3]" />
@@ -2792,7 +2796,7 @@ function Dashboard() {
 
                 <button 
                   onClick={() => setShowInstallAppModal(false)}
-                  className="w-full bg-[#1C1D26] hover:bg-[#252733] text-slate-300 font-bold py-3 rounded-2xl transition-all text-xs uppercase tracking-wider border border-slate-700 cursor-pointer"
+                  className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl transition-all text-xs uppercase tracking-wider border border-slate-200 cursor-pointer"
                 >
                   FUNGA
                 </button>
@@ -2808,32 +2812,32 @@ function Dashboard() {
         {infoModalMessage && (
           <div 
             onClick={() => setInfoModalMessage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0C10]/95 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-[#141624] border-2 border-[#00E676] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center"
+              className="bg-white border-2 border-[#1D4ED8] rounded-3xl p-6 max-w-sm w-full shadow-2xl relative text-center"
             >
               <button 
                 onClick={() => setInfoModalMessage(null)}
-                className="absolute top-4 right-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded-full p-1.5 transition-colors cursor-pointer"
+                className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="w-14 h-14 rounded-2xl bg-[#00E676]/20 border border-[#00E676]/50 flex items-center justify-center mx-auto mb-3 text-[#00E676]">
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center mx-auto mb-3 text-[#1D4ED8]">
                 <AlertCircle className="w-7 h-7 stroke-[2.2]" />
               </div>
 
-              <h3 className="text-white font-black text-base sm:text-lg mb-3 uppercase tracking-wide">
+              <h3 className="text-slate-900 font-black text-base sm:text-lg mb-3 uppercase tracking-wide">
                 Taarifa Muhimu
               </h3>
 
-              <div className="bg-[#0B0C12] border border-slate-700/80 rounded-2xl p-4 mb-5 text-center shadow-inner">
-                <p className="text-xs sm:text-sm text-slate-100 font-bold leading-relaxed">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5 text-center">
+                <p className="text-xs sm:text-sm text-slate-800 font-bold leading-relaxed">
                   {infoModalMessage}
                 </p>
               </div>
@@ -2841,7 +2845,7 @@ function Dashboard() {
               <button 
                 type="button"
                 onClick={() => setInfoModalMessage(null)}
-                className="w-full bg-gradient-to-r from-[#00E676] to-[#00C853] hover:brightness-110 active:scale-95 text-black font-black py-3.5 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#00E676]/30 cursor-pointer"
+                className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-95 text-white font-black py-3.5 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-600/25 cursor-pointer"
               >
                 <span>Funga</span>
               </button>
@@ -2853,12 +2857,12 @@ function Dashboard() {
       {/* Verification Modal / Interactive Action */}
       <AnimatePresence>
         {activeVerification && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0C10]/95 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className={`rounded-3xl max-w-sm w-full shadow-2xl relative text-center overflow-hidden border-t-8 max-h-[92vh] overflow-y-auto ${callStatus === 'idle' ? 'bg-white border-[#00E676]' : 'bg-slate-900 border-transparent text-white'}`}
+              className={`rounded-3xl max-w-sm w-full shadow-2xl relative text-center overflow-hidden border-t-8 max-h-[92vh] overflow-y-auto ${callStatus === 'idle' ? 'bg-white border-[#1D4ED8]' : 'bg-slate-900 border-transparent text-white'}`}
             >
               {callStatus === 'idle' ? (
                 <div className="p-5 sm:p-6">
@@ -2868,14 +2872,14 @@ function Dashboard() {
                       setShowTopNotification(false);
                       setActiveVerification(null);
                     }}
-                    className="absolute top-4 right-4 text-slate-400 hover:text-black bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors z-20"
+                    className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-full p-1.5 transition-colors z-20"
                   >
                     <X className="w-5 h-5" />
                   </button>
 
                   {/* Picha ya Bidhaa */}
                   <div className="relative mb-3 pt-1">
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 mx-auto relative rounded-2xl overflow-hidden border-2 border-[#00E676] shadow-md bg-slate-100">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 mx-auto relative rounded-2xl overflow-hidden border-2 border-[#1D4ED8] shadow-md bg-slate-100">
                       <img 
                         src={activeVerification.productImage} 
                         alt={activeVerification.product}
@@ -2895,9 +2899,9 @@ function Dashboard() {
                     <p className="text-[10px] text-slate-500 mt-0.5">{activeVerification.flag} Mteja wa {activeVerification.city}, {activeVerification.country}</p>
                   </div>
                   
-                  <div className="bg-blue-50 border border-blue-100 rounded-2xl p-3.5 mb-4 text-left shadow-sm">
-                    <p className="text-xs font-black text-blue-900 mb-1.5 uppercase">Maelekezo ya Wakala:</p>
-                    <ul className="text-[11px] text-blue-800 list-disc pl-4 space-y-1.5 font-medium">
+                  <div className="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 mb-4 text-left shadow-sm">
+                    <p className="text-xs font-black text-blue-950 mb-1.5 uppercase">Maelekezo ya Wakala:</p>
+                    <ul className="text-[11px] text-blue-900 list-disc pl-4 space-y-1.5 font-medium">
                       <li>Kumbuka: Hakikisha unatoka nchi moja na <strong className="font-bold">mteja</strong> ndo uweze kumpigia simu. Vinginevyo bofya tu SEND ORDER.</li>
                       <li><span className="font-bold text-blue-950">Ukipiga sema:</span> <span className="italic">"Halo, mimi ni wakala kutoka OrderVerify. Nakupigia kukuelekeza kuwa ofisi zetu zipo {activeVerification.city} utaenda kuchukua order yako ya {activeVerification.product}."</span></li>
                     </ul>
@@ -2912,7 +2916,7 @@ function Dashboard() {
                       }} 
                       className="bg-white border border-slate-200 rounded-2xl py-3 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
                     >
-                      <Video className="w-5 h-5 mb-1 text-indigo-500" />
+                      <Video className="w-5 h-5 mb-1 text-[#1D4ED8]" />
                       <span className="text-[10px] font-black uppercase tracking-wide">Video Call</span>
                     </button>
                     <button 
@@ -2923,7 +2927,7 @@ function Dashboard() {
                       }} 
                       className="bg-white border border-slate-200 rounded-2xl py-3 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
                     >
-                      <Phone className="w-5 h-5 mb-1 text-emerald-500" />
+                      <Phone className="w-5 h-5 mb-1 text-emerald-600" />
                       <span className="text-[10px] font-black uppercase tracking-wide">Voice Call</span>
                     </button>
                   </div>
@@ -2938,35 +2942,35 @@ function Dashboard() {
                     }}
                     animate={{ rotate: [-1.5, 1.5, -1.5, 1.5, 0], scale: [1, 1.02, 1] }}
                     transition={{ repeat: Infinity, duration: 1.2 }}
-                    className="w-full bg-[#00E676] text-black font-black px-5 py-3.5 rounded-2xl hover:bg-[#00C260] shadow-[0_5px_15px_rgba(0,230,118,0.3)] flex items-center justify-center gap-2 text-sm uppercase tracking-wider cursor-pointer"
+                    className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white font-black px-5 py-3.5 rounded-2xl hover:brightness-110 shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 text-sm uppercase tracking-wider cursor-pointer"
                   >
                     <Send className="w-5 h-5" /> SEND ORDER
                   </motion.button>
                 </div>
               ) : (
                 <div className="p-8 py-10 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-b from-indigo-900/20 to-slate-900 pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-gradient-to-b from-blue-900/35 to-slate-950 pointer-events-none"></div>
                   <div className="relative z-10">
                     <div className="relative w-24 h-24 mx-auto mb-4">
                       <img 
                         src={activeVerification.avatar} 
                         alt={activeVerification.name}
-                        className="w-full h-full rounded-full border-4 border-[#00E676] object-cover relative z-10 bg-slate-800 shadow-xl" 
+                        className="w-full h-full rounded-full border-4 border-[#38BDF8] object-cover relative z-10 bg-slate-800 shadow-xl" 
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute inset-0 rounded-full border-4 border-[#00E676] animate-ping opacity-75"></div>
-                      <div className="absolute inset-[-8px] rounded-full border-2 border-[#00E676]/30 animate-ping opacity-50" style={{ animationDelay: '200ms' }}></div>
+                      <div className="absolute inset-0 rounded-full border-4 border-[#38BDF8] animate-ping opacity-75"></div>
+                      <div className="absolute inset-[-8px] rounded-full border-2 border-blue-400/30 animate-ping opacity-50" style={{ animationDelay: '200ms' }}></div>
                     </div>
                     
                     <h3 className="text-xl font-black text-white mb-0.5">{activeVerification.name}</h3>
-                    <p className="text-xs text-slate-400 mb-2">{activeVerification.flag} {activeVerification.city}, {activeVerification.country}</p>
+                    <p className="text-xs text-slate-300 mb-2">{activeVerification.flag} {activeVerification.city}, {activeVerification.country}</p>
                     
-                    <div className="inline-flex items-center gap-1.5 bg-slate-800/80 border border-slate-700 px-3 py-1 rounded-full mb-4">
+                    <div className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-3 py-1 rounded-full mb-4">
                       <span className="text-[10px] text-slate-400">Kuhusu Agizo:</span>
-                      <span className="text-[10px] font-bold text-emerald-400 truncate max-w-[200px]">{activeVerification.product}</span>
+                      <span className="text-[10px] font-bold text-sky-300 truncate max-w-[200px]">{activeVerification.product}</span>
                     </div>
 
-                    <p className="text-[#00E676] text-sm animate-pulse font-bold tracking-widest uppercase">
+                    <p className="text-emerald-400 text-sm animate-pulse font-bold tracking-widest uppercase">
                       {callStatus === 'calling-video' ? 'Inapiga Video...' : 'Inapiga Simu...'}
                     </p>
                     
@@ -2989,32 +2993,32 @@ function Dashboard() {
         {showPaymentGuide && (
           <div 
             onClick={() => setShowPaymentGuide(false)}
-            className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-[#0B0C10]/95 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-md overflow-y-auto"
           >
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#141624] w-full max-w-lg rounded-[32px] overflow-hidden shadow-2xl border border-emerald-500/30 relative flex flex-col max-h-[90vh]"
+              className="bg-white w-full max-w-lg rounded-[32px] overflow-hidden shadow-2xl border border-slate-200 relative flex flex-col max-h-[90vh]"
             >
-              <div className="bg-gradient-to-br from-emerald-600 to-[#00E676] p-6 text-center relative shrink-0">
+              <div className="bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] p-6 text-center relative shrink-0">
                 <button 
                   onClick={() => setShowPaymentGuide(false)}
-                  className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-black/20 hover:bg-black/40 text-white transition-colors"
+                  className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
-                <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                <div className="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
                   <CreditCard className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="font-black text-xl text-white uppercase tracking-wider">Muongozo wa Kulipia</h3>
               </div>
 
-              <div className="p-5 sm:p-6 text-slate-300 text-sm sm:text-base leading-relaxed overflow-y-auto custom-scrollbar">
+              <div className="p-5 sm:p-6 text-slate-700 text-sm sm:text-base leading-relaxed overflow-y-auto custom-scrollbar">
                 <div className="space-y-6">
                   <div>
-                    <h4 className="text-[#00E676] font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA AIRTEL MONEY</h4>
+                    <h4 className="text-red-600 font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA AIRTEL MONEY</h4>
                     <ul className="space-y-1 pl-4">
                       <li>1️⃣ Bonyeza *150*60#</li>
                       <li>2️⃣ Chagua LIPIA BILL</li>
@@ -3025,67 +3029,67 @@ function Dashboard() {
                       <li>7️⃣ Majina: MOSSES TECHNOLOGY HELP COMPANY LIMITED</li>
                       <li>8️⃣ Ingiza namba ya siri yako</li>
                     </ul>
-                    <p className="mt-2 text-white font-medium bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20">✅ Malipo yameandaliwa vizuri, fuata hatua hizi na utakuwa umefanikiwa.</p>
+                    <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Malipo yameandaliwa vizuri, fuata hatua hizi na utakuwa umefanikiwa.</p>
                   </div>
 
                   <div>
-                    <h4 className="text-blue-400 font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA TIGOPESA/YAS</h4>
+                    <h4 className="text-[#1D4ED8] font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA TIGOPESA/YAS</h4>
                     <ul className="space-y-1 pl-4">
                       <li>1️⃣ Bonyeza *150*01#</li>
                       <li>2️⃣ Chagua LIPA KWA SIMU</li>
                       <li>3️⃣ Chagua KWENDA MITANDAO MINGINE</li>
                       <li>4️⃣ Chagua M-PESA</li>
-                      <li>5️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-400">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
+                      <li>5️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-500">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
                       <li>6️⃣ Weka kiasi: 14,500 TZS</li>
                       <li>7️⃣ Ingiza namba yako ya siri</li>
                     </ul>
-                    <p className="mt-2 text-white font-medium bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20">✅ Malipo yako tayari! Fuata hatua hizi na account yako ita-activate haraka.</p>
+                    <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Malipo yako tayari! Fuata hatua hizi na account yako ita-activate haraka.</p>
                   </div>
 
                   <div>
-                    <h4 className="text-red-500 font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA VODACOM</h4>
+                    <h4 className="text-rose-600 font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA VODACOM</h4>
                     <ul className="space-y-1 pl-4">
                       <li>1️⃣ Bonyeza *150*00#</li>
                       <li>2️⃣ Chagua LIPA KWA M-PESA</li>
                       <li>3️⃣ Chagua LIPA KWA SIMU</li>
-                      <li>4️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-400">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
+                      <li>4️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-500">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
                       <li>5️⃣ Weka kiasi: 14,500 TZS</li>
                       <li>6️⃣ Ingiza namba yako ya siri</li>
                     </ul>
-                    <p className="mt-2 text-white font-medium bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20">✅ Malipo yako yameandaliwa vizuri, fuata hatua hizi na account yako ita-activate haraka.</p>
+                    <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Malipo yako yameandaliwa vizuri, fuata hatua hizi na account yako ita-activate haraka.</p>
                   </div>
 
                   <div>
-                    <h4 className="text-orange-500 font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA HALOPESA</h4>
+                    <h4 className="text-amber-600 font-bold text-lg flex items-center gap-2 mb-2"><span className="text-xl">📌</span> JINSI YA KULIPIA ORDERVERIFY KUTUMIA HALOPESA</h4>
                     <ul className="space-y-1 pl-4">
                       <li>1️⃣ Bonyeza *150*88#</li>
                       <li>2️⃣ Chagua LIPIA BIDHAA</li>
                       <li>3️⃣ Chagua MPESA LIPA HAPA</li>
-                      <li>4️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-400">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
+                      <li>4️⃣ Weka namba ya malipo: 51330974<br/><span className="pl-6 text-xs text-slate-500">(MOSSES TECHNOLOGY HELP COMPANY LIMITED)</span></li>
                       <li>5️⃣ Weka kiasi: 14,500 TZS</li>
                       <li>6️⃣ Ingiza namba yako ya siri</li>
                     </ul>
-                    <p className="mt-2 text-white font-medium bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/20">✅ Fuata hatua hizi na account yako ita-activate haraka.</p>
+                    <p className="mt-2 text-emerald-900 font-semibold bg-emerald-50 p-2.5 rounded-lg border border-emerald-200">✅ Fuata hatua hizi na account yako ita-activate haraka.</p>
                   </div>
 
-                  <div className="bg-[#1C1F30] p-4 rounded-xl border border-slate-700/80 text-center">
-                    <p className="font-bold text-slate-300 text-sm mb-1 tracking-widest">▬▬▬▬▬▬▬▬▬▬▬</p>
-                    <h4 className="text-[#00E676] font-black uppercase text-base sm:text-lg mb-1">*ORDERVERIFY MALIPO KAMA LIPA NAMBA IMEGOMA*</h4>
-                    <p className="font-bold text-slate-300 text-sm mb-3 tracking-widest">▬▬▬▬▬▬▬▬▬▬▬▬▬</p>
-                    <p className="text-white font-bold mb-3">TUMA PESA KWENDA NAMBA YA M-PESA NAMBA <span className="text-xl text-[#00E676] block mt-1">0757303605</span></p>
-                    <p className="text-slate-300 text-sm mb-4">MAJINA YATATOKEA <span className="font-bold text-white">*MUSA MOFUGA*</span> (ndiye CEO wa platform)</p>
-                    <p className="font-bold text-slate-300 text-sm mb-1 tracking-widest">▬▬▬▬▬▬✅▬▬▬▬▬▬</p>
-                    <p className="text-slate-400 text-xs">BY CEO</p>
-                    <p className="text-white font-bold">Jina MUSA WILLIAM MOFUGA</p>
-                    <p className="font-bold text-slate-300 text-sm mt-1 mb-1 tracking-widest">▬▬▬▬▬▬▬▬▬▬</p>
-                    <p className="text-[#00E676] font-bold text-xs uppercase tracking-wide">NDIO CEO WA PLATFORM</p>
-                    <p className="text-slate-400 text-xs mt-3">Info!</p>
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                    <p className="font-bold text-slate-400 text-sm mb-1 tracking-widest">▬▬▬▬▬▬▬▬▬▬▬</p>
+                    <h4 className="text-[#1D4ED8] font-black uppercase text-base sm:text-lg mb-1">*ORDERVERIFY MALIPO KAMA LIPA NAMBA IMEGOMA*</h4>
+                    <p className="font-bold text-slate-400 text-sm mb-3 tracking-widest">▬▬▬▬▬▬▬▬▬▬▬▬▬</p>
+                    <p className="text-slate-900 font-bold mb-3">TUMA PESA KWENDA NAMBA YA M-PESA NAMBA <span className="text-xl text-[#1D4ED8] font-black block mt-1">0757303605</span></p>
+                    <p className="text-slate-700 text-sm mb-4">MAJINA YATATOKEA <span className="font-bold text-slate-900">*MUSA MOFUGA*</span> (ndiye CEO wa platform)</p>
+                    <p className="font-bold text-slate-400 text-sm mb-1 tracking-widest">▬▬▬▬▬▬✅▬▬▬▬▬▬</p>
+                    <p className="text-slate-500 text-xs">BY CEO</p>
+                    <p className="text-slate-900 font-bold">Jina MUSA WILLIAM MOFUGA</p>
+                    <p className="font-bold text-slate-400 text-sm mt-1 mb-1 tracking-widest">▬▬▬▬▬▬▬▬▬▬</p>
+                    <p className="text-emerald-700 font-bold text-xs uppercase tracking-wide">NDIO CEO WA PLATFORM</p>
+                    <p className="text-slate-500 text-xs mt-3">Info!</p>
                   </div>
                 </div>
               </div>
               
-              <div className="p-4 sm:p-5 border-t border-slate-800 bg-[#0B0C12] shrink-0">
-                <p className="text-xs sm:text-sm text-center text-slate-300 mb-3">
+              <div className="p-4 sm:p-5 border-t border-slate-200 bg-slate-50 shrink-0">
+                <p className="text-xs sm:text-sm text-center text-slate-600 mb-3 font-medium">
                   Ukimaliza kulipia au ukishindwa kulipia wasiliana na wakala wetu kwa kubonyeza hapa👇
                 </p>
                 <motion.button
@@ -3094,18 +3098,18 @@ function Dashboard() {
                   animate={{
                     scale: [1, 1.02, 1],
                     boxShadow: [
-                      "0 0 15px rgba(0, 230, 118, 0.6)",
-                      "0 0 32px rgba(0, 255, 128, 0.95)",
-                      "0 0 15px rgba(0, 230, 118, 0.6)"
+                      "0 4px 14px rgba(29, 78, 216, 0.25)",
+                      "0 8px 24px rgba(37, 99, 235, 0.45)",
+                      "0 4px 14px rgba(29, 78, 216, 0.25)"
                     ]
                   }}
                   transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-500 via-green-400 to-emerald-500 hover:brightness-110 active:scale-95 text-black font-bold px-6 py-2.5 rounded-xl text-sm transition-all border border-emerald-300/80 shadow-[0_0_20px_rgba(0,230,118,0.5)] cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-95 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all cursor-pointer"
                 >
-                  <MessageSquare className="w-5 h-5 text-black stroke-[2.5] shrink-0" />
+                  <MessageSquare className="w-5 h-5 text-white stroke-[2.5] shrink-0" />
                   <div className="flex flex-col items-center leading-tight">
-                    <span className="text-[10.5px] font-black uppercase tracking-wider text-black">GUSA HAPA</span>
-                    <span className="text-xs font-bold text-black whitespace-nowrap">Kuwasiliana na Wakala</span>
+                    <span className="text-[10.5px] font-black uppercase tracking-wider text-white">GUSA HAPA</span>
+                    <span className="text-xs font-bold text-white/95 whitespace-nowrap">Kuwasiliana na Wakala</span>
                   </div>
                 </motion.button>
               </div>
@@ -3121,33 +3125,33 @@ function Dashboard() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0C10]/80 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
-              className="bg-[#1C1D24] border border-slate-800 rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl flex flex-col"
+              className="bg-white border border-slate-200 rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl flex flex-col"
             >
               <div className="p-6 relative flex flex-col items-center text-center">
                 <button
                   onClick={() => setShowContactModal(false)}
-                  className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors bg-slate-800/50 p-2 rounded-full"
+                  className="absolute top-4 right-4 text-slate-500 hover:text-slate-900 transition-colors bg-slate-100 hover:bg-slate-200 p-2 rounded-full"
                 >
                   <X className="w-5 h-5" />
                 </button>
-                <div className="w-16 h-16 bg-[#0B0C10] border-2 border-slate-800 rounded-full flex items-center justify-center mb-4 text-[#00E676] shadow-inner">
+                <div className="w-16 h-16 bg-blue-50 border-2 border-blue-200 rounded-full flex items-center justify-center mb-4 text-[#1D4ED8]">
                   <PhoneCall className="w-8 h-8" />
                 </div>
-                <h3 className="text-xl font-extrabold text-white mb-2">Chagua Njia ya Mawasiliano</h3>
-                <p className="text-slate-300 text-base font-bold mb-8">Wasiliana na wakala wetu kupitia WhatsApp au Tuma Meseji (SMS) kwa msaada zaidi.</p>
+                <h3 className="text-xl font-extrabold text-slate-900 mb-2">Chagua Njia ya Mawasiliano</h3>
+                <p className="text-slate-600 text-base font-bold mb-8">Wasiliana na wakala wetu kupitia WhatsApp au Tuma Meseji (SMS) kwa msaada zaidi.</p>
                 
                 <div className="flex flex-col gap-3 w-full">
                   <a
                     href="https://whatsapp.com/channel/0029Vb9DAjqLY6dFP4TXlE1x"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between bg-gradient-to-r from-[#25D366] to-[#1DA851] text-white font-black px-5 py-4 rounded-xl transition-all shadow-lg shadow-emerald-500/20"
+                    className="w-full flex items-center justify-between bg-gradient-to-r from-[#25D366] to-[#1DA851] text-white font-black px-5 py-4 rounded-xl transition-all shadow-md shadow-emerald-500/20"
                   >
                     <div className="flex items-center gap-3">
                       <Users className="w-6 h-6" />
@@ -3163,7 +3167,7 @@ function Dashboard() {
                     href="https://wa.me/255617309096?text=Habari%20Naomba%20kujiunga%20na%20OrderVerify"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-between bg-[#25D366]/10 hover:bg-[#25D366]/20 border border-[#25D366]/30 text-[#25D366] font-bold px-5 py-4 rounded-xl transition-all"
+                    className="w-full flex items-center justify-between bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold px-5 py-4 rounded-xl transition-all"
                   >
                     <div className="flex items-center gap-3">
                       <MessageCircle className="w-6 h-6" />
@@ -3177,7 +3181,7 @@ function Dashboard() {
 
                   <a
                     href="sms:0740463671?body=Habari%20Naomba%20kujiunga%20na%20OrderVerify"
-                    className="w-full flex items-center justify-between bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 font-bold px-5 py-4 rounded-xl transition-all"
+                    className="w-full flex items-center justify-between bg-blue-50 hover:bg-blue-100 border border-blue-200 text-[#1D4ED8] font-bold px-5 py-4 rounded-xl transition-all"
                   >
                     <div className="flex items-center gap-3">
                       <MessageSquare className="w-6 h-6" />
@@ -3212,220 +3216,22 @@ function Dashboard() {
           <div className="flex flex-col items-center gap-2">
             <button 
               onClick={() => setShowAdminPanel(true)}
-              className="bg-gradient-to-r from-[#00E676] via-[#00C853] to-[#00963F] text-black px-8 py-4 rounded-2xl text-xs sm:text-sm uppercase font-black tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-[0_0_25px_rgba(0,230,118,0.5)] cursor-pointer flex items-center gap-2 border-2 border-white/20"
+              className="bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white px-8 py-4 rounded-2xl text-xs sm:text-sm uppercase font-black tracking-widest hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-blue-600/25 cursor-pointer flex items-center gap-2"
             >
               <span>🔓 FUNGUA ADMIN PANEL (PANELI YA KUTUMA)</span>
             </button>
-            <p className="text-[11px] text-emerald-400 font-bold">Umeingia kama Admin: {currentUser.email}</p>
+            <p className="text-[11px] text-[#1D4ED8] font-bold">Umeingia kama Admin: {currentUser.email}</p>
           </div>
         )}
         <div 
           onClick={handleSecretTap}
-          className="flex flex-col items-center gap-1 opacity-40 cursor-default select-none active:opacity-100"
+          className="flex flex-col items-center gap-1 opacity-60 cursor-default select-none active:opacity-100"
         >
           <p className="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">© 2026 ORDERVERIFY OFFICIAL SITE</p>
-          <p className="text-[9px] text-slate-600 font-medium tracking-tight">Haki zote zimehifadhiwa.</p>
+          <p className="text-[9px] text-slate-500 font-medium tracking-tight">Haki zote zimehifadhiwa.</p>
         </div>
       </div>
 
-    </div>
-  );
-}
-
-// --- Global Audio Player Component ---
-function GlobalAudioPlayer() {
-  const audioRef = React.useRef<HTMLAudioElement>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [volume, setVolume] = useState(1);
-  const [showControls, setShowControls] = useState(false);
-  const [hasAttemptedAutoplay, setHasAttemptedAutoplay] = useState(false);
-
-  const autoplaySuccess = React.useRef(false);
-
-  useEffect(() => {
-    let isMounted = true;
-    
-    const tryPlay = () => {
-      // Kama kuna video inacheza, au ishafanikiwa ku-play, isijaribu tena
-      if ((window as any).__isMediaVideoPlaying) return;
-      if (!isMounted || !audioRef.current || autoplaySuccess.current) return;
-      
-      const playPromise = audioRef.current.play();
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          autoplaySuccess.current = true;
-          if (isMounted) setIsPlaying(true);
-          ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => document.removeEventListener(evt, tryPlay));
-        }).catch((error) => {
-          console.log("Autoplay prevented:", error);
-        });
-      }
-    };
-
-    // Try immediately on mount
-    tryPlay();
-
-    // If blocked, listen to user interaction
-    ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => 
-      document.addEventListener(evt, tryPlay, { passive: true, once: true })
-    );
-
-    return () => {
-      isMounted = false;
-      ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => document.removeEventListener(evt, tryPlay));
-    };
-  }, []); // Empty dependency array prevents re-running
-
-  // Separate effect for volume to prevent restarting audio
-  useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.volume = volume;
-    }
-  }, [volume]);
-
-  // Register Service Worker on Mount
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' })
-        .then(reg => {
-          console.log('SW Registered on Boot:', reg.scope);
-          // Check for messages from SW if needed
-        })
-        .catch(err => console.error('SW Boot Registration Failed:', err));
-    }
-  }, []);
-
-  useEffect(() => {
-    const handlePause = () => {
-      (window as any).__isMediaVideoPlaying = true;
-      if (audioRef.current) {
-        audioRef.current.pause();
-        setIsPlaying(false);
-      }
-    };
-    const handleResume = () => {
-      (window as any).__isMediaVideoPlaying = false;
-      if (audioRef.current && !isPlaying) {
-        audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-      }
-    };
-
-    window.addEventListener('ov-pause-audio', handlePause);
-    window.addEventListener('ov-resume-audio', handleResume);
-    return () => {
-      window.removeEventListener('ov-pause-audio', handlePause);
-      window.removeEventListener('ov-resume-audio', handleResume);
-    };
-  }, [isPlaying]);
-
-  const togglePlay = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      audioRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
-    }
-  };
-
-  const toggleMute = () => {
-    if (!audioRef.current) return;
-    audioRef.current.muted = !isMuted;
-    setIsMuted(!isMuted);
-  };
-
-  const handleVolume = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseFloat(e.target.value);
-    setVolume(val);
-    if (audioRef.current) {
-      audioRef.current.volume = val;
-    }
-  };
-
-  return (
-    <div className="fixed bottom-24 sm:bottom-20 right-3 z-[150] flex flex-col items-end gap-1.5 pointer-events-none">
-      <audio 
-        ref={audioRef} 
-        src="/sauti.mp3"
-        playsInline
-        preload="none" 
-        onEnded={() => setIsPlaying(false)} 
-        onPause={() => setIsPlaying(false)}
-        onPlay={() => setIsPlaying(true)}
-      />
-      
-      <AnimatePresence>
-        {showControls && (
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8, y: 10, originX: 1, originY: 1 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 10 }}
-            className="bg-[#1C1D24] border border-slate-700 p-3 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex flex-col gap-2.5 w-48 pointer-events-auto backdrop-blur-md"
-          >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-              <div className="flex items-center gap-1.5">
-                <div className={`w-1.5 h-1.5 rounded-full ${isPlaying ? 'bg-[#00E676] animate-pulse' : 'bg-slate-500'}`}></div>
-                <span className="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Sauti ya Mwongozo</span>
-              </div>
-              <button onClick={() => setShowControls(false)} className="text-slate-400 hover:text-white bg-slate-800 rounded-full p-1 transition-colors">
-                <X className="w-3 h-3" />
-              </button>
-            </div>
-            
-            <div className="flex items-center justify-center gap-4 py-0.5">
-              <button onClick={toggleMute} className="text-white p-2 bg-slate-800 rounded-full hover:bg-slate-700 transition-colors">
-                {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 text-slate-300" />}
-              </button>
-              <button onClick={togglePlay} className="bg-[#00E676] text-black p-2.5 rounded-full hover:scale-105 transition-transform shadow-[0_0_15px_rgba(0,230,118,0.3)]">
-                {isPlaying ? <Pause className="w-4 h-4 fill-black" /> : <Play className="w-4 h-4 ml-0.5 fill-black" />}
-              </button>
-            </div>
-            
-            <div className="flex items-center gap-2 pt-0.5">
-              <VolumeX className="w-3 h-3 text-slate-500" />
-              <input 
-                type="range" 
-                min="0" max="1" step="0.01" 
-                value={volume} 
-                onChange={handleVolume}
-                className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#00E676]"
-              />
-              <Volume2 className="w-3 h-3 text-slate-500" />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      
-      {!showControls && (
-        <button 
-          onClick={() => {
-            if (!isPlaying) togglePlay();
-            setShowControls(true);
-          }}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full shadow-lg border transition-all pointer-events-auto ${
-            isPlaying 
-              ? 'bg-[#1C1D24] border-[#00E676]/40 text-[#00E676] animate-pulse' 
-              : 'bg-[#00E676] border-[#00E676] text-black hover:bg-[#00C260] hover:scale-105'
-          }`}
-        >
-          {isPlaying ? (
-            <>
-              <div className="flex items-center gap-0.5 mr-0.5">
-                <motion.div animate={{ height: [3, 10, 3] }} transition={{ repeat: Infinity, duration: 0.8 }} className="w-0.5 bg-[#00E676] rounded-full"></motion.div>
-                <motion.div animate={{ height: [3, 13, 3] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.2 }} className="w-0.5 bg-[#00E676] rounded-full"></motion.div>
-                <motion.div animate={{ height: [3, 8, 3] }} transition={{ repeat: Infinity, duration: 0.8, delay: 0.4 }} className="w-0.5 bg-[#00E676] rounded-full"></motion.div>
-              </div>
-              <span className="text-[10px] font-bold uppercase tracking-tight">Inacheza...</span>
-            </>
-          ) : (
-            <>
-              <Volume2 className="w-3.5 h-3.5 shrink-0" />
-              <span className="text-[10px] font-black uppercase tracking-tight">BONYEZA KUSIKILIZA</span>
-            </>
-          )}
-        </button>
-      )}
     </div>
   );
 }
@@ -3460,10 +3266,5 @@ export default function App() {
     return <AgeVerification onVerify={() => setIsAgeVerified(true)} />;
   }
 
-  return (
-    <>
-      <Dashboard />
-      <GlobalAudioPlayer />
-    </>
-  );
+  return <Dashboard />;
 }

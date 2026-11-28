@@ -51,7 +51,7 @@ export function RegistrationVideoSection({
   return (
     <div className="w-full">
       <div className="mb-3 text-center">
-        <p className="text-[#00E676] font-extrabold text-xs sm:text-sm uppercase tracking-wide">
+        <p className="text-[#1D4ED8] font-extrabold text-xs sm:text-sm uppercase tracking-wide">
           TAZAMA VIDEO HII KUJUA NAMNA YA KUJISAJILI
         </p>
       </div>
@@ -59,18 +59,18 @@ export function RegistrationVideoSection({
       {/* Thumbnail / Play Button Banner (Bila kupakia video ya pili chini kwa chini ili kuzuia kuganda) */}
       <div 
         onClick={handleOpenFullscreen}
-        className="relative w-full aspect-video rounded-2xl overflow-hidden group shadow-xl border border-slate-800 cursor-pointer bg-gradient-to-br from-[#121420] via-[#0B0C12] to-[#181B2C]"
+        className="relative w-full aspect-video rounded-2xl overflow-hidden group shadow-lg border border-blue-200 cursor-pointer bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#0F172A]"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00E676]/10 via-transparent to-black/60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-400/20 via-transparent to-black/50" />
 
         <div className="absolute inset-0 flex flex-col items-center justify-center z-10 p-4 text-center">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#00E676] to-[#00B259] text-black flex items-center justify-center shadow-[0_0_25px_rgba(0,230,118,0.7)] group-hover:scale-110 active:scale-95 transition-all">
+          <div className="w-16 h-16 rounded-full bg-white text-[#1D4ED8] flex items-center justify-center shadow-[0_0_25px_rgba(255,255,255,0.5)] group-hover:scale-110 active:scale-95 transition-all">
             <Play className="w-8 h-8 fill-current ml-1" />
           </div>
           <p className="text-white text-xs sm:text-sm font-black mt-3 uppercase tracking-wider drop-shadow-md">
             GUSA HAPA ILI KUCHEZA VIDEO
           </p>
-          <span className="text-[10px] text-slate-400 font-bold mt-1 bg-slate-900/80 px-2.5 py-0.5 rounded-full border border-slate-700">
+          <span className="text-[10px] text-blue-100 font-bold mt-1 bg-black/30 px-2.5 py-0.5 rounded-full border border-white/20">
             Muongozo Rasmi wa Hatua kwa Hatua
           </span>
         </div>
@@ -85,7 +85,7 @@ export function RegistrationVideoSection({
         {/* Header bar */}
         <div className="w-full z-20 flex justify-between items-center py-2 px-1 max-w-2xl mx-auto">
           <div className="flex items-center gap-2 text-white">
-            <Video className="w-5 h-5 text-[#00E676]" />
+            <Video className="w-5 h-5 text-blue-400" />
             <span className="text-xs sm:text-sm font-black uppercase tracking-wider">MUONGOZO WA KUJISAJILI</span>
           </div>
           <button 
@@ -123,7 +123,7 @@ export function RegistrationVideoSection({
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleCloseFullscreen}
-            className="w-full sm:w-auto px-8 py-3 bg-[#00E676] hover:bg-[#00c853] text-black font-black rounded-2xl shadow-xl active:scale-95 transition-all uppercase text-xs tracking-wider cursor-pointer text-center no-underline inline-block"
+            className="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] hover:brightness-110 text-white font-black rounded-2xl shadow-xl active:scale-95 transition-all uppercase text-xs tracking-wider cursor-pointer text-center no-underline inline-block"
           >
             Funga Video & Anza Kujisajili
           </a>

@@ -1,25 +1,25 @@
 // ============================================================================
-// ORDERVERIFY DATA ENGINE (VERSION 154 - WATER & OIL WELL CONSTRUCTION PAGE 3)
+// ORDERVERIFY DATA ENGINE (VERSION 156 - SURVEY, BUILDING & ELEVATOR/FASHION)
 // ============================================================================
-// Page 1: Vifaa vya Ujenzi wa Barabara na Madaraja (Road & Bridge Construction Equipment)
+// Page 1: Vifaa vya Upimaji wa Madini, Maji na Ardhi (Mineral, Water & Land Surveying Equipment)
 // Page 2: Vifaa vya Ujenzi wa Nyumba na Maghorofa (Building & High-Rise Construction Equipment)
-// Page 3: Vifaa vya Ujenzi wa Visima vya Maji na Mafuta (Water & Oil Well Construction Equipment)
-// Malipo: 5% (Math.round(productValue * 0.05))
+// Page 3: Vifaa vya Lift za Hotel Kubwa na Bidhaa za Mtoko kwa Wadada (Hotel Elevator Parts & Ladies Outing Fashion)
+// Malipo: Kuanzia TZS 3,000 hadi TZS 7,000 kwa kila bidhaa
 // Zero duplicate names across Orders, Live Notifications, and Comments.
 // ============================================================================
 
-import imgJawRockCrusher from "./assets/images/jaw_rock_crusher_1790256407898.jpg";
-import imgSlurryDewateringPump from "./assets/images/mining_slurry_pump_1790256438122.jpg";
-import imgBridgeCraneScale from "./assets/images/crane_freight_scale_1790258316741.jpg";
-import imgBridgeCableWinch from "./assets/images/electric_cargo_winch_1790258223028.jpg";
-import imgGirderRollerSkates from "./assets/images/machinery_moving_skates_1790258303733.jpg";
-import imgHydraulicMaterialJack from "./assets/images/hydraulic_pallet_truck_1790258207851.jpg";
-import imgTunnelVentilationBlower from "./assets/images/mining_ventilation_blower_1790256502211.jpg";
-import imgHighwaySolarStreetLight from "./assets/images/solar_street_light_1789537172548.jpg";
-import imgBridgeBoltingToolChest from "./assets/images/mechanic_toolbox_1789046768121.jpg";
-import imgAsphaltLaserThermometer from "./assets/images/laser_temp_gun_1789046752653.jpg";
-import imgBridgeRatchetStraps from "./assets/images/cargo_ratchet_straps_1790258261372.jpg";
-import imgRoadCuringTarpaulin from "./assets/images/truck_cargo_tarpaulin_1790258286863.jpg";
+import imgTotalStationSurvey from "./assets/images/p1_total_station_survey.jpg";
+import imgMineralMetalDetector from "./assets/images/p1_mineral_metal_detector.jpg";
+import imgXrfMineralAnalyzer from "./assets/images/p1_xrf_mineral_analyzer.jpg";
+import imgRtkGnssGpsReceiver from "./assets/images/p1_rtk_gnss_gps_receiver.jpg";
+import imgGroundResistivityFinder from "./assets/images/p1_ground_resistivity_finder.jpg";
+import imgOpticalAutoLevel from "./assets/images/p1_optical_auto_level.jpg";
+import imgBoreholeWaterDepthMeter from "./assets/images/p1_borehole_water_depth_meter.jpg";
+import imgWaterPhTdsMeter from "./assets/images/p1_water_ph_tds_meter.jpg";
+import imgWaterTurbidityMeter from "./assets/images/p1_water_turbidity_meter.jpg";
+import imgSoilNpkMoistureTester from "./assets/images/p1_soil_npk_moisture_tester.jpg";
+import imgGeologicalBruntonCompass from "./assets/images/p1_geological_brunton_compass.jpg";
+import imgLaserLandRangefinder from "./assets/images/p1_laser_land_rangefinder.jpg";
 
 import imgConcreteMixerMachine from "./assets/images/concrete_mixer_machine_1790064880449.jpg";
 import imgDiamondCoreDrill from "./assets/images/diamond_core_drill_1790256465596.jpg";
@@ -34,18 +34,18 @@ import imgTelescopicLadder from "./assets/images/telescopic_ladder_1790064923864
 import imgAirCompressorTank from "./assets/images/air_compressor_tank_1789028891849.jpg";
 import imgStairCargoTrolley from "./assets/images/stair_cargo_trolley_1790258245929.jpg";
 
-import imgBoreholeSubmersiblePump from "./assets/images/submersible_solar_pump_1789537226900.jpg";
-import imgDieselDrillingMudPump from "./assets/images/irrigation_water_pump_1789537012954.jpg";
-import imgWellFlushingTestPump from "./assets/images/petrol_water_pump_1789028875127.jpg";
-import imgOilWellExtractionPump from "./assets/images/car_fuel_pump_mod_1790462831255.jpg";
-import imgWellheadFlowValve from "./assets/images/car_throttle_body_1790462808489.jpg";
-import imgBoreholeCasingWinch from "./assets/images/boat_trailer_winch_1791342187336.jpg";
-import imgOilWellheadCompressor from "./assets/images/car_ac_compressor_1790462843485.jpg";
-import imgDrillingRigStarterMotor from "./assets/images/car_starter_motor_1790462890861.jpg";
-import imgWellPumpVoltageStabilizer from "./assets/images/automatic_voltage_stabilizer_avr_5000va_1790728096362.jpg";
-import imgSolarBoreholeMpptController from "./assets/images/mppt_charge_controller_1789537205902.jpg";
-import imgCrudeOilWaterDistiller from "./assets/images/lab_distillation_set_1790463451879.jpg";
-import imgBoreholePumpMultimeter from "./assets/images/multimeter_1789046685788.jpg";
+import imgElevatorTractionMotor from "./assets/images/p3_elevator_traction_motor.jpg";
+import imgLadiesEveningClutchBag from "./assets/images/p3_ladies_evening_clutch_bag.jpg";
+import imgElevatorOperatingPanel from "./assets/images/p3_elevator_operating_panel.jpg";
+import imgLadiesGoldStilettoHeels from "./assets/images/p3_ladies_gold_stiletto_heels.jpg";
+import imgElevatorOverspeedGovernor from "./assets/images/p3_elevator_overspeed_governor.jpg";
+import imgLadiesSatinCocktailDress from "./assets/images/p3_ladies_satin_cocktail_dress.jpg";
+import imgElevatorDoorOperator from "./assets/images/p3_elevator_door_operator.jpg";
+import imgLadiesCrystalJewelrySet from "./assets/images/p3_ladies_crystal_jewelry_set.jpg";
+import imgElevatorVvvfInverter from "./assets/images/p3_elevator_vvvf_inverter.jpg";
+import imgLadiesLuxuryPerfume from "./assets/images/p3_ladies_luxury_perfume.jpg";
+import imgElevatorLightCurtain from "./assets/images/p3_elevator_light_curtain.jpg";
+import imgLadiesCateyeSunglasses from "./assets/images/p3_ladies_cateye_sunglasses.jpg";
 
 export interface Order {
   id: number;
@@ -129,7 +129,7 @@ export function normalizeProductKey(productName: string): string {
 }
 
 // STORAGE VERSION TAG - Bumped to clear all client memory & cached orders
-export const STORAGE_VERSION_TAG = "ov_v155_fresh_comments_and_live_notifications";
+export const STORAGE_VERSION_TAG = "ov_v158_fixed_payout_3000_7000";
 const STORAGE_KEY_VERSION = "orderverify_app_version";
 const STORAGE_KEY_ACTIVE_ORDERS = "orderverify_active_orders";
 const STORAGE_KEY_ACTIVE_PAYOUTS = "orderverify_active_payouts";
@@ -170,483 +170,483 @@ function storageRemove(key: string): void {
 
 export const MASTER_EXACT_ORDERS: Order[] = [
   // --------------------------------------------------------------------------
-  // UKURASA WA 1: Vifaa vya Ujenzi wa Barabara na Madaraja (Road & Bridge Construction Equipment - Picha Halisi za Bidhaa Zenyewe) - 100k - 800k TZS
+  // UKURASA WA 1: Vifaa vya Upimaji wa Madini, Maji na Ardhi (Mineral, Water & Land Surveying Equipment) - 100k - 600k TZS
   // --------------------------------------------------------------------------
   {
     id: 1,
-    name: "Omary Mwakasege",
+    name: "Baraka Mwakalinga",
     gender: "male",
     country: "Tanzania",
     flag: "🇹🇿",
     city: "Dar es Salaam",
-    product: "Road Aggregate Jaw Crusher Machine",
-    productValue: 785000,
-    payout: 39250,
+    product: "Electronic Total Station Land Surveyor",
+    productValue: 590000,
+    payout: 7000,
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80",
-    productImage: imgJawRockCrusher
+    productImage: imgTotalStationSurvey
   },
   {
     id: 2,
-    name: "Kelvin Omondi",
+    name: "Wycliffe Otieno",
     gender: "male",
     country: "Kenya",
     flag: "🇰🇪",
     city: "Nairobi",
-    product: "Bridge Foundation Slurry Dewatering Pump",
-    productValue: 690000,
-    payout: 34500,
+    product: "Deep Underground Mineral Metal Detector",
+    productValue: 520000,
+    payout: 6400,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
-    productImage: imgSlurryDewateringPump
+    productImage: imgMineralMetalDetector
   },
   {
     id: 3,
-    name: "Salma Mwakalukwa",
+    name: "Zuhura Mwalimu",
     gender: "female",
     country: "Tanzania",
     flag: "🇹🇿",
-    city: "Dodoma",
-    product: "30-Ton Bridge Crane Hanging Scale",
-    productValue: 740000,
-    payout: 37000,
+    city: "Geita",
+    product: "Handheld XRF Precious Mineral Analyzer",
+    productValue: 580000,
+    payout: 6900,
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
-    productImage: imgBridgeCraneScale
+    productImage: imgXrfMineralAnalyzer
   },
   {
     id: 4,
-    name: "Denis Ssekandi",
+    name: "Patrick Ssemogerere",
     gender: "male",
     country: "Uganda",
     flag: "🇺🇬",
     city: "Kampala",
-    product: "13000Lbs Heavy-Duty Bridge Cable Winch",
-    productValue: 640000,
-    payout: 32000,
+    product: "RTK GNSS Dual-Frequency GPS Land Rover",
+    productValue: 540000,
+    payout: 6500,
     avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&q=80",
-    productImage: imgBridgeCableWinch
+    productImage: imgRtkGnssGpsReceiver
   },
   {
     id: 5,
-    name: "Athumani Mzava",
-    gender: "male",
+    name: "Amina Mwakibinga",
+    gender: "female",
     country: "Tanzania",
     flag: "🇹🇿",
-    city: "Tanga",
-    product: "Heavy-Duty Bridge Girder Roller Skates",
-    productValue: 530000,
-    payout: 26500,
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
-    productImage: imgGirderRollerSkates
+    city: "Mwanza",
+    product: "Geophysical Groundwater Resistivity Finder",
+    productValue: 490000,
+    payout: 6100,
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
+    productImage: imgGroundResistivityFinder
   },
   {
     id: 6,
-    name: "Olivier Habimana",
+    name: "Thabo Mokoena",
+    gender: "male",
+    country: "South Africa",
+    flag: "🇿🇦",
+    city: "Johannesburg",
+    product: "Optical Auto Level Land Survey Instrument",
+    productValue: 380000,
+    payout: 5200,
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
+    productImage: imgOpticalAutoLevel
+  },
+  {
+    id: 7,
+    name: "Emmanuel Nkurunziza",
     gender: "male",
     country: "Rwanda",
     flag: "🇷🇼",
     city: "Kigali",
-    product: "3-Ton Hydraulic Curbstone & Material Jack",
-    productValue: 590000,
-    payout: 29500,
+    product: "300m Borehole Water Level Depth Meter Reel",
+    productValue: 320000,
+    payout: 4700,
     avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
-    productImage: imgHydraulicMaterialJack
-  },
-  {
-    id: 7,
-    name: "Wanjiku Kamau",
-    gender: "female",
-    country: "Kenya",
-    flag: "🇰🇪",
-    city: "Nakuru",
-    product: "Axial Tunnel & Bridge Culvert Blower Fan",
-    productValue: 460000,
-    payout: 23000,
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
-    productImage: imgTunnelVentilationBlower
+    productImage: imgBoreholeWaterDepthMeter
   },
   {
     id: 8,
-    name: "Suleiman Mapunda",
-    gender: "male",
+    name: "Rehema Mwakisu",
+    gender: "female",
     country: "Tanzania",
     flag: "🇹🇿",
-    city: "Mwanza",
-    product: "Highway & Bridge Solar LED Street Light",
-    productValue: 380000,
-    payout: 19000,
-    avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&q=80",
-    productImage: imgHighwaySolarStreetLight
+    city: "Dodoma",
+    product: "Digital Water Quality pH & TDS Analyzer",
+    productValue: 175000,
+    payout: 3400,
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80",
+    productImage: imgWaterPhTdsMeter
   },
   {
     id: 9,
-    name: "Sipho Ndlovu",
+    name: "Chukwudi Eze",
     gender: "male",
-    country: "South Africa",
-    flag: "🇿🇦",
-    city: "Pretoria",
-    product: "Heavy-Duty Bridge Bolting Socket Tool Chest",
-    productValue: 320000,
-    payout: 16000,
+    country: "Nigeria",
+    flag: "🇳🇬",
+    city: "Abuja",
+    product: "Portable Water Turbidity Clarity Meter",
+    productValue: 260000,
+    payout: 4200,
     avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&q=80",
-    productImage: imgBridgeBoltingToolChest
+    productImage: imgWaterTurbidityMeter
   },
   {
     id: 10,
-    name: "Tresor Tshibangu",
+    name: "Beatrice Mwangi",
+    gender: "female",
+    country: "Kenya",
+    flag: "🇰🇪",
+    city: "Kisumu",
+    product: "Digital Soil Moisture & NPK Nutrient Tester",
+    productValue: 145000,
+    payout: 3200,
+    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&q=80",
+    productImage: imgSoilNpkMoistureTester
+  },
+  {
+    id: 11,
+    name: "Dieudonne Kasongo",
     gender: "male",
     country: "Congo (DRC)",
     flag: "🇨🇩",
     city: "Lubumbashi",
-    product: "Infrared Asphalt Paving Thermometer",
-    productValue: 185000,
-    payout: 9250,
-    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&q=80",
-    productImage: imgAsphaltLaserThermometer
-  },
-  {
-    id: 11,
-    name: "Halima Mwandambo",
-    gender: "female",
-    country: "Tanzania",
-    flag: "🇹🇿",
-    city: "Arusha",
-    product: "Bridge Beam Tension Ratchet Straps Set",
-    productValue: 145000,
-    payout: 7250,
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80",
-    productImage: imgBridgeRatchetStraps
+    product: "Geological Pocket Transit Compass Clinometer",
+    productValue: 215000,
+    payout: 3800,
+    avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&q=80",
+    productImage: imgGeologicalBruntonCompass
   },
   {
     id: 12,
-    name: "Mutale Bwalya",
+    name: "Mwape Phiri",
     gender: "male",
     country: "Zambia",
     flag: "🇿🇲",
-    city: "Ndola",
-    product: "Waterproof Road Concrete Curing Tarpaulin",
-    productValue: 230000,
-    payout: 11500,
+    city: "Kitwe",
+    product: "Laser Land Distance & Elevation Rangefinder",
+    productValue: 190000,
+    payout: 3600,
     avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&q=80",
-    productImage: imgRoadCuringTarpaulin
+    productImage: imgLaserLandRangefinder
   },
 
   // --------------------------------------------------------------------------
-  // UKURASA WA 2: Vifaa vya Ujenzi wa Nyumba na Maghorofa (Building & High-Rise Construction Equipment - Picha Halisi za Bidhaa Zenyewe) - 100k - 600k TZS
+  // UKURASA WA 2: Vifaa vya Ujenzi wa Nyumba na Maghorofa (Building & High-Rise Construction Equipment) - 100k - 600k TZS
   // --------------------------------------------------------------------------
   {
     id: 13,
-    name: "Selemani Mkude",
+    name: "Hamisi Mwakibete",
     gender: "male",
     country: "Tanzania",
     flag: "🇹🇿",
     city: "Dar es Salaam",
     product: "Electric Concrete Mixer Machine",
-    productValue: 590000,
-    payout: 29500,
+    productValue: 595000,
+    payout: 7000,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
     productImage: imgConcreteMixerMachine
   },
   {
     id: 14,
-    name: "Geoffrey Kiprop",
+    name: "Brian Kipchoge",
     gender: "male",
     country: "Kenya",
     flag: "🇰🇪",
     city: "Nairobi",
     product: "Diamond Concrete Core Drilling Rig",
-    productValue: 560000,
-    payout: 28000,
+    productValue: 550000,
+    payout: 6600,
     avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80",
     productImage: imgDiamondCoreDrill
   },
   {
     id: 15,
-    name: "Subira Mwakipesile",
+    name: "Neema Mwakabungu",
     gender: "female",
     country: "Tanzania",
     flag: "🇹🇿",
-    city: "Mbeya",
+    city: "Arusha",
     product: "3D Green Beam Construction Laser Level",
-    productValue: 240000,
-    payout: 12000,
+    productValue: 245000,
+    payout: 4100,
     avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
     productImage: imgGreenLaserLevel
   },
   {
     id: 16,
-    name: "Ronald Tumusiime",
+    name: "Samuel Okello",
     gender: "male",
     country: "Uganda",
     flag: "🇺🇬",
-    city: "Kampala",
+    city: "Entebbe",
     product: "Pneumatic Concrete Breaker Jackhammer",
-    productValue: 510000,
-    payout: 25500,
+    productValue: 515000,
+    payout: 6300,
     avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
     productImage: imgPneumaticJackhammer
   },
   {
     id: 17,
-    name: "Jean-Claude Mugabo",
+    name: "Innocent Uwimana",
     gender: "male",
     country: "Rwanda",
     flag: "🇷🇼",
     city: "Kigali",
     product: "Electric Concrete Vibrator Poker",
-    productValue: 280000,
-    payout: 14000,
+    productValue: 285000,
+    payout: 4400,
     avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&q=80",
     productImage: imgConcreteVibratorPoker
   },
   {
     id: 18,
-    name: "Lucas Masanja",
+    name: "Rashidi Mwakasungula",
     gender: "male",
     country: "Tanzania",
     flag: "🇹🇿",
     city: "Mwanza",
     product: "Industrial Rebar & Steel Cut-Off Saw",
-    productValue: 340000,
-    payout: 17000,
+    productValue: 345000,
+    payout: 4900,
     avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
     productImage: imgMetalCutSaw
   },
   {
     id: 19,
-    name: "Kagiso Molefe",
+    name: "Bongani Khumalo",
     gender: "male",
     country: "South Africa",
     flag: "🇿🇦",
-    city: "Johannesburg",
+    city: "Durban",
     product: "Cordless Rotary Hammer Drill Kit",
-    productValue: 390000,
-    payout: 19500,
+    productValue: 395000,
+    payout: 5300,
     avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&q=80",
     productImage: imgCordlessHammerDrill
   },
   {
     id: 20,
-    name: "Hawa Mazengo",
+    name: "Asha Mwakilasa",
     gender: "female",
     country: "Tanzania",
     flag: "🇹🇿",
     city: "Dodoma",
     product: "Heavy-Duty Manual Ceramic Tile Cutter",
-    productValue: 165000,
-    payout: 8250,
+    productValue: 160000,
+    payout: 3300,
     avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80",
     productImage: imgCeramicTileCutter
   },
   {
     id: 21,
-    name: "Derrick Lungu",
+    name: "Chanda Mulenga",
     gender: "male",
     country: "Zambia",
     flag: "🇿🇲",
     city: "Lusaka",
     product: "Digital Inverter Arc Welding Machine",
-    productValue: 310000,
-    payout: 15500,
+    productValue: 315000,
+    payout: 4600,
     avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&q=80",
     productImage: imgWeldingMachine
   },
   {
     id: 22,
-    name: "Faith Mutua",
+    name: "Esther Wambui",
     gender: "female",
     country: "Kenya",
     flag: "🇰🇪",
     city: "Mombasa",
     product: "Multi-Purpose Aluminum Extension Ladder",
-    productValue: 220000,
-    payout: 11000,
+    productValue: 225000,
+    payout: 3900,
     avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&q=80",
     productImage: imgTelescopicLadder
   },
   {
     id: 23,
-    name: "Adebayo Ogunleye",
+    name: "Oluwaseun Adeyemi",
     gender: "male",
     country: "Nigeria",
     flag: "🇳🇬",
     city: "Lagos",
     product: "Heavy-Duty Building Air Compressor",
-    productValue: 450000,
-    payout: 22500,
+    productValue: 455000,
+    payout: 5800,
     avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&q=80",
     productImage: imgAirCompressorTank
   },
   {
     id: 24,
-    name: "Mateus Mabunda",
+    name: "Joaquim Chissano",
     gender: "male",
     country: "Mozambique",
     flag: "🇲🇿",
     city: "Maputo",
     product: "Stair-Climbing Building Material Trolley",
-    productValue: 140000,
-    payout: 7000,
+    productValue: 135000,
+    payout: 3100,
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
     productImage: imgStairCargoTrolley
   },
 
   // --------------------------------------------------------------------------
-  // UKURASA WA 3: Vifaa vya Ujenzi wa Visima vya Maji na Mafuta (Water & Oil Well Construction Equipment - Picha Halisi za Bidhaa Zenyewe) - 100k - 600k TZS
+  // UKURASA WA 3: Vifaa vya Lift za Hotel Kubwa & Bidhaa za Mtoko kwa Wadada (Hotel Elevator Parts & Ladies Outing Fashion) - 100k - 600k TZS
   // --------------------------------------------------------------------------
   {
     id: 25,
-    name: "Ramadhani Mwakalebela",
+    name: "Bakari Mwakafwila",
     gender: "male",
     country: "Tanzania",
     flag: "🇹🇿",
     city: "Dar es Salaam",
-    product: "Deep Borehole Stainless Submersible Pump",
+    product: "Hotel Elevator Gearless Traction Hoist Motor",
     productValue: 590000,
-    payout: 29500,
+    payout: 7000,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
-    productImage: imgBoreholeSubmersiblePump
+    productImage: imgElevatorTractionMotor
   },
   {
     id: 26,
-    name: "Nakato Namuganza",
+    name: "Zainabu Mwakipesa",
     gender: "female",
-    country: "Uganda",
-    flag: "🇺🇬",
-    city: "Kampala",
-    product: "Diesel Borehole Drilling Mud & Water Pump",
-    productValue: 550000,
-    payout: 27500,
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Zanzibar",
+    product: "Quilted Leather Evening Clutch Handbag",
+    productValue: 280000,
+    payout: 4300,
     avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80",
-    productImage: imgDieselDrillingMudPump
+    productImage: imgLadiesEveningClutchBag
   },
   {
     id: 27,
-    name: "Mwangi Njoroge",
-    gender: "male",
-    country: "Kenya",
-    flag: "🇰🇪",
-    city: "Nairobi",
-    product: "High-Flow Well Flushing & Test Pump 7HP",
-    productValue: 480000,
-    payout: 24000,
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80",
-    productImage: imgWellFlushingTestPump
-  },
-  {
-    id: 28,
-    name: "Latifa Mwakinyo",
-    gender: "female",
-    country: "Tanzania",
-    flag: "🇹🇿",
-    city: "Tanga",
-    product: "Submersible Oil Well Extraction Pump Unit",
-    productValue: 430000,
-    payout: 21500,
-    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
-    productImage: imgOilWellExtractionPump
-  },
-  {
-    id: 29,
-    name: "Patrice Mutombo",
-    gender: "male",
-    country: "Congo (DRC)",
-    flag: "🇨🇩",
-    city: "Kinshasa",
-    product: "Motorized Wellhead Pipeline Flow Valve",
-    productValue: 340000,
-    payout: 17000,
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
-    productImage: imgWellheadFlowValve
-  },
-  {
-    id: 30,
-    name: "Jafari Mwakalindile",
-    gender: "male",
-    country: "Tanzania",
-    flag: "🇹🇿",
-    city: "Mbeya",
-    product: "2-Ton Borehole Casing & Pump Hoist Winch",
-    productValue: 260000,
-    payout: 13000,
-    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&q=80",
-    productImage: imgBoreholeCasingWinch
-  },
-  {
-    id: 31,
-    name: "Zena Mwakapugi",
-    gender: "female",
-    country: "Tanzania",
-    flag: "🇹🇿",
-    city: "Dodoma",
-    product: "Rotary Oil Wellhead Pressure Compressor",
-    productValue: 460000,
-    payout: 23000,
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
-    productImage: imgOilWellheadCompressor
-  },
-  {
-    id: 32,
-    name: "Kofi Mensah",
+    name: "Kwame Boateng",
     gender: "male",
     country: "Ghana",
     flag: "🇬🇭",
     city: "Accra",
-    product: "Drilling Rig Diesel Engine Starter Motor",
-    productValue: 285000,
-    payout: 14250,
-    avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
-    productImage: imgDrillingRigStarterMotor
+    product: "Stainless Hotel Elevator Operating Panel",
+    productValue: 470000,
+    payout: 5900,
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80",
+    productImage: imgElevatorOperatingPanel
   },
   {
-    id: 33,
-    name: "Nasra Mwakipesa",
-    gender: "female",
-    country: "Tanzania",
-    flag: "🇹🇿",
-    city: "Morogoro",
-    product: "5KVA Deep Well Pump Voltage Stabilizer",
-    productValue: 310000,
-    payout: 15500,
-    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&q=80",
-    productImage: imgWellPumpVoltageStabilizer
-  },
-  {
-    id: 34,
-    name: "Lunga Dlamini",
-    gender: "male",
-    country: "South Africa",
-    flag: "🇿🇦",
-    city: "Johannesburg",
-    product: "Solar Borehole Water Pump MPPT Controller",
-    productValue: 195000,
-    payout: 9750,
-    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&q=80",
-    productImage: imgSolarBoreholeMpptController
-  },
-  {
-    id: 35,
-    name: "Chinedu Okafor",
-    gender: "male",
-    country: "Nigeria",
-    flag: "🇳🇬",
-    city: "Port Harcourt",
-    product: "Crude Oil & Well Water Distillation Tester",
-    productValue: 240000,
-    payout: 12000,
-    avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
-    productImage: imgCrudeOilWaterDistiller
-  },
-  {
-    id: 36,
-    name: "Mercy Chepkirui",
+    id: 28,
+    name: "Linet Muthoni",
     gender: "female",
     country: "Kenya",
     flag: "🇰🇪",
-    city: "Eldoret",
-    product: "Borehole Pump Electrical Diagnostic Multimeter",
-    productValue: 160000,
-    payout: 8000,
+    city: "Nairobi",
+    product: "Metallic Gold Stiletto Evening Heel Sandals",
+    productValue: 195000,
+    payout: 3600,
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
+    productImage: imgLadiesGoldStilettoHeels
+  },
+  {
+    id: 29,
+    name: "Fabrice Niyonkuru",
+    gender: "male",
+    country: "Burundi",
+    flag: "🇧🇮",
+    city: "Bujumbura",
+    product: "Hotel Elevator Overspeed Governor Pulley",
+    productValue: 530000,
+    payout: 6400,
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
+    productImage: imgElevatorOverspeedGovernor
+  },
+  {
+    id: 30,
+    name: "Naledi Dlamini",
+    gender: "female",
+    country: "South Africa",
+    flag: "🇿🇦",
+    city: "Cape Town",
+    product: "Emerald Silk Satin Evening Cocktail Gown",
+    productValue: 360000,
+    payout: 5000,
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
+    productImage: imgLadiesSatinCocktailDress
+  },
+  {
+    id: 31,
+    name: "Musa Mwakibasi",
+    gender: "male",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Arusha",
+    product: "Automatic Elevator Sliding Door Operator",
+    productValue: 560000,
+    payout: 6700,
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&q=80",
+    productImage: imgElevatorDoorOperator
+  },
+  {
+    id: 32,
+    name: "Chioma Nwosu",
+    gender: "female",
+    country: "Nigeria",
+    flag: "🇳🇬",
+    city: "Lagos",
+    product: "Gold Crystal Necklace & Earrings Evening Set",
+    productValue: 240000,
+    payout: 4000,
+    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&q=80",
+    productImage: imgLadiesCrystalJewelrySet
+  },
+  {
+    id: 33,
+    name: "Robert Kiggundu",
+    gender: "male",
+    country: "Uganda",
+    flag: "🇺🇬",
+    city: "Kampala",
+    product: "Elevator VVVF Frequency Inverter Controller",
+    productValue: 510000,
+    payout: 6200,
+    avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
+    productImage: imgElevatorVvvfInverter
+  },
+  {
+    id: 34,
+    name: "Mwanajuma Mwakijungu",
+    gender: "female",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Tanga",
+    product: "Luxury Crystal Eau de Parfum Women's Perfume",
+    productValue: 185000,
+    payout: 3500,
+    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&q=80",
+    productImage: imgLadiesLuxuryPerfume
+  },
+  {
+    id: 35,
+    name: "Serge Mbuyi",
+    gender: "male",
+    country: "Congo (DRC)",
+    flag: "🇨🇩",
+    city: "Kinshasa",
+    product: "Elevator Infrared Light Curtain Safety Sensor",
+    productValue: 330000,
+    payout: 4800,
+    avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&q=80",
+    productImage: imgElevatorLightCurtain
+  },
+  {
+    id: 36,
+    name: "Clarisse Uwase",
+    gender: "female",
+    country: "Rwanda",
+    flag: "🇷🇼",
+    city: "Kigali",
+    product: "Designer Black & Gold Cat-Eye Sunglasses",
+    productValue: 130000,
+    payout: 3000,
     avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&q=80",
-    productImage: imgBoreholePumpMultimeter
+    productImage: imgLadiesCateyeSunglasses
   }
 ];
 
@@ -1063,6 +1063,9 @@ export function initOrLoadSystemData() {
       if (typeof window !== "undefined" && window.localStorage) {
         window.localStorage.removeItem("orderverify_active_orders");
         window.localStorage.removeItem("orderverify_verified_orders");
+        window.localStorage.removeItem("orderverify_user_balance");
+        window.localStorage.removeItem("orderverify_net_profit");
+        window.localStorage.removeItem("orderverify_has_pending_withdrawal");
         window.localStorage.setItem("orderverify_orders_catalog_version", STORAGE_VERSION_TAG);
       }
     } catch (e) {}

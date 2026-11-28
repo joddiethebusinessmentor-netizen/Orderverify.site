@@ -103,7 +103,7 @@ export function TutorialVideoSection({
     <div className="w-full flex flex-col items-center px-2 py-1">
       {/* Heading above the small preview */}
       <div className="mb-2 text-center max-w-md px-2">
-        <p className="text-[#00E676] font-black text-[12px] sm:text-sm uppercase tracking-tight leading-snug">
+        <p className="text-[#1D4ED8] font-black text-[12px] sm:text-sm uppercase tracking-tight leading-snug">
           BONYEZA HAPA ILI UJIFUNZE NAMNA YA KUTUMIA WEBSITE YETU NA NAMNA YA KUTOA PESA HAPA ORDERVERIFY
         </p>
       </div>
