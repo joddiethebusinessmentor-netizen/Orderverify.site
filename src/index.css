@@ -3,9 +3,18 @@
 @tailwind utilities;
 
 /* Custom scrollbar and fallback styling */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
 body {
   background-color: #EEF2F6;
   color: #0F172A;
+  text-rendering: optimizeSpeed;
+}
+.order-card-perf {
+  content-visibility: auto;
+  contain-intrinsic-size: 290px 310px;
+  contain: layout style paint;
 }
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;

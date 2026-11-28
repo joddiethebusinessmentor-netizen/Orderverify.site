@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserCheck, CheckCircle2, Volume2, VolumeX, Play, Pause, AlertCircle, Wallet, 
   UserPlus, MessageCircle, Send, Globe, MessageSquare, X, Loader2,
@@ -77,9 +77,8 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
 
   return (
     <div className="min-h-screen bg-[#EEF2F6] flex flex-col items-center justify-center p-4 sm:p-6 text-center relative overflow-hidden">
-      {/* Ambient soft daylight accents */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Lightweight daylight background accent */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(29,78,216,0.08),_transparent_55%)] pointer-events-none" />
 
       <motion.div 
         initial={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -112,7 +111,7 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
               </div>
 
               {/* ✨ WELCOME TO ORDERVERIFY SITE ✨ */}
-              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1D4ED8]/85 backdrop-blur-sm border border-blue-300/60 text-white text-[10px] font-black tracking-wider uppercase mb-1">
+              <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#1D4ED8]/95 border border-blue-300/60 text-white text-[10px] font-black tracking-wider uppercase mb-1">
                 <span>✨</span> WELCOME TO ORDERVERIFY SITE <span>✨</span>
               </div>
 
@@ -123,7 +122,7 @@ function AgeVerification({ onVerify }: { onVerify: () => void }) {
             </div>
 
             {/* Sehemu ya Chini Ndani ya Picha: Uzinduzi rasmi na makabidhiano */}
-            <div className="flex items-center justify-center gap-2 bg-slate-950/75 backdrop-blur-md py-1 px-2.5 rounded-xl border border-white/20 mx-auto max-w-full">
+            <div className="flex items-center justify-center gap-2 bg-slate-950/85 py-1 px-2.5 rounded-xl border border-white/20 mx-auto max-w-full">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
               <p className="text-[9px] sm:text-[11px] font-bold text-white truncate">
                 Uzinduzi rasmi na makabidhiano ya mradi wa OrderVerify nchini Tanzania 🇹🇿
@@ -229,7 +228,7 @@ function playPayoutChimeSound() {
   } catch (e) {}
 }
 
-function TopPopupTicker() {
+const TopPopupTicker = React.memo(function TopPopupTicker() {
   const [currentMemberIndex, setCurrentMemberIndex] = useState(() => Math.floor(Math.random() * livePayouts.length));
   const [displayCount, setDisplayCount] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
@@ -273,13 +272,13 @@ function TopPopupTicker() {
         {isVisible && (
           <motion.div
             key={displayCount}
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.35 }}
-            className="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl sm:rounded-full py-2.5 px-4 sm:px-6 shadow-md flex items-center justify-center gap-2.5 text-xs sm:text-sm text-slate-800 max-w-xl w-auto text-center pointer-events-auto"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25 }}
+            className="bg-white border border-slate-200 rounded-2xl sm:rounded-full py-2.5 px-4 sm:px-6 shadow-md flex items-center justify-center gap-2.5 text-xs sm:text-sm text-slate-800 max-w-xl w-auto text-center pointer-events-auto"
           >
-            <div className="w-2.5 h-2.5 rounded-full shrink-0 animate-pulse bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]" />
+            <div className="w-2.5 h-2.5 rounded-full shrink-0 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]" />
             <p className="leading-snug text-slate-700 text-center font-medium">
               🎉 Hongera <strong className="font-black text-slate-900">{cleanName}</strong> kwa kutoa <span className="font-black text-emerald-700">{currentPayout.amountStr}</span>💸
             </p>
@@ -288,10 +287,10 @@ function TopPopupTicker() {
       </AnimatePresence>
     </div>
   );
-}
+});
 
 
-function LiveClock() {
+const LiveClock = React.memo(function LiveClock() {
   const [time, setTime] = React.useState(new Date());
 
   React.useEffect(() => {
@@ -316,7 +315,82 @@ function LiveClock() {
       </div>
     </div>
   );
-}
+});
+
+const OrderCard = React.memo(function OrderCard({
+  order,
+  index,
+  isVerified,
+  onSelect,
+}: {
+  order: any;
+  index: number;
+  isVerified: boolean;
+  onSelect: (order: any) => void;
+}) {
+  return (
+    <div className={`order-card-perf bg-white text-slate-900 rounded-2xl overflow-hidden flex flex-col shadow-sm border ${isVerified ? 'border-slate-200 opacity-75' : 'border-slate-200 hover:border-blue-400 transition-colors duration-150'}`}>
+      <div className="h-48 sm:h-56 bg-slate-100 relative">
+        <img
+          src={order.productImage}
+          alt={order.product}
+          loading={index < 6 ? "eager" : "lazy"}
+          decoding="async"
+          className={`w-full h-full object-cover ${isVerified ? 'grayscale' : ''}`}
+          onError={(e) => { e.currentTarget.src = "/orderverify_landscape_thumb.jpg"; e.currentTarget.onerror = null; }}
+        />
+        {isVerified && (
+          <div className="absolute inset-0 bg-slate-900/60 flex flex-col items-center justify-center">
+            <div className="bg-white border border-emerald-500 text-emerald-700 text-[10px] font-black px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
+              <CheckCircle2 className="w-3.5 h-3.5" /> VERIFIED & SECURED
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="p-2 flex-1 flex flex-col">
+        <div className="flex items-center gap-1.5 mb-1">
+          <div className="bg-slate-100 text-slate-800 text-[8px] font-bold px-1.5 py-0.5 rounded border border-slate-200 shrink-0">
+            {order.flag} {order.country}
+          </div>
+          <div className="flex-1 min-w-0">
+            <h4 className="font-bold text-[10px] truncate text-slate-700">{order.name}</h4>
+          </div>
+        </div>
+
+        <div className="mb-0.5 space-y-0">
+          <p className="font-bold text-[10px] text-slate-900 leading-tight line-clamp-2 min-h-[24px]">{order.product}</p>
+          <div className="flex justify-between items-center text-[8px] pt-0.5 border-t border-slate-100">
+            <span className="text-slate-500 font-medium">Thamani:</span>
+            <span className="font-bold text-[#1D4ED8]">{formatLocalCurrency(order.productValue, order.country)}</span>
+          </div>
+        </div>
+
+        <div className="bg-emerald-50 rounded-lg p-1 mb-1 border border-emerald-200 flex items-center justify-between">
+          <span className="text-[7px] font-bold text-emerald-800 uppercase tracking-tight">MALIPO YAKO</span>
+          <span className="text-emerald-700 font-black text-[10px]">TZS {order.payout.toLocaleString()}</span>
+        </div>
+
+        <div className="mt-auto relative space-y-2">
+          {isVerified ? (
+            <div className="bg-emerald-50 text-emerald-700 text-[10px] sm:text-[11px] font-bold py-2 rounded-xl text-center border border-emerald-200 z-10 flex flex-col items-center justify-center gap-0.5">
+              <span className="flex items-center gap-1 opacity-95"><CheckCircle2 className="w-3 h-3" /> PAID</span>
+              <span className="text-emerald-900 font-black">+TZS {order.payout.toLocaleString()}</span>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onSelect(order)}
+              className="w-full py-2.5 rounded-xl font-black text-[11px] uppercase flex items-center justify-center gap-1 transition-transform duration-150 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white hover:brightness-110 active:scale-95 shadow-md shadow-blue-600/20 cursor-pointer"
+            >
+              THIBITISHA ORDER
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+});
 
 // --- Web Push Protocol (Google FCM Support) ---
 const VAPID_PUBLIC_KEY = 'BJG0Zv0mii8Cd7AX7Ob0p30z8xiqm3VY5sLqN67WD0iVSXJZGIAC9G8hZ68U59bC7XJ1d2BggMGgnz5mvlZX8vA';
@@ -1128,22 +1202,29 @@ function Dashboard() {
     }
   };
 
-  const pauseBackgroundAudio = () => {
+  const pauseBackgroundAudio = useCallback(() => {
     window.dispatchEvent(new CustomEvent('ov-pause-audio'));
-  };
+  }, []);
 
-  const resumeBackgroundAudio = () => {
+  const resumeBackgroundAudio = useCallback(() => {
     window.dispatchEvent(new CustomEvent('ov-resume-audio'));
-  };
+  }, []);
   
-  const runWithLoader = (action: () => void) => {
+  const runWithLoader = useCallback((action: () => void) => {
     setShowTopNotification(false);
     setGlobalLoading(true);
     setTimeout(() => {
       setGlobalLoading(false);
       action();
-    }, 2000); // 2 seconds loading simulation
-  };
+    }, 250);
+  }, []);
+
+  const handleOpenOrder = useCallback((order: any) => {
+    setShowTopNotification(false);
+    setActiveVerification(order);
+    setCallStatus('idle');
+    setVerificationText("SEND");
+  }, []);
 
   const [userStatus, setUserStatus] = useState<"visitor" | "registered" | "activated">(() => {
     const saved = localStorage.getItem('orderverify_status');
@@ -1246,34 +1327,14 @@ function Dashboard() {
     } catch (e) {}
   }, [showBalance]);
 
-  // Persistent Verified Orders (Tied to the active order catalog & product signatures)
+  // Verified Orders for the active visit only: when the user returns later,
+  // verified orders appear fresh again and in a different position.
   const [verifiedOrders, setVerifiedOrders] = useState<string[]>(() => {
     try {
-      const savedVersion = localStorage.getItem('orderverify_orders_catalog_version');
-      // When the admin updates the order catalog to a new version, the user sees the new fresh orders to verify!
-      if (savedVersion && savedVersion !== STORAGE_VERSION_TAG) {
-        return [];
-      }
-      if (!savedVersion) {
-        localStorage.setItem('orderverify_orders_catalog_version', STORAGE_VERSION_TAG);
-      }
-      const saved = localStorage.getItem('orderverify_verified_orders');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          return parsed.map(String);
-        }
-      }
+      localStorage.removeItem('orderverify_verified_orders');
     } catch (e) {}
     return [];
   });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('orderverify_verified_orders', JSON.stringify(verifiedOrders));
-      localStorage.setItem('orderverify_orders_catalog_version', STORAGE_VERSION_TAG);
-    } catch (e) {}
-  }, [verifiedOrders]);
 
   const isOrderVerified = (order: { id: number; product: string }) => {
     const sig = `${order.id}:${order.product}`;
@@ -1325,12 +1386,10 @@ function Dashboard() {
   const [adminWithdrawals, setAdminWithdrawals] = useState<any[]>([]);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
 
-  // Fungua moja kwa moja ukurasa wa kutoa pesa bila kuomba notifications za Chrome
+  // Fungua moja kwa moja ukurasa wa kutoa pesa haraka bila kuganda
   const handleToaPesaClick = () => {
     setShowTopNotification(false);
-    runWithLoader(() => {
-      setShowWithdrawModal(true);
-    });
+    setShowWithdrawModal(true);
   };
 
   useEffect(() => {
@@ -1713,10 +1772,136 @@ function Dashboard() {
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
 
-  const [orders, setOrders] = useState(() => orderData);
+  const ORDER_SEQUENCE_KEY = 'orderverify_order_sequence';
+  const PENDING_REPOSITION_KEY = 'orderverify_pending_reposition_ids';
 
+  const shuffleOrdersDistinct = (
+    sourceOrders: typeof orderData,
+    previousIds: number[] = [],
+    avoidIndices?: Map<number, number>
+  ) => {
+    const list = [...sourceOrders];
+    if (list.length <= 1) return list;
+
+    // Fisher-Yates random shuffle
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = list[i];
+      list[i] = list[j];
+      list[j] = tmp;
+    }
+
+    // Guarantee the top slots differ from the previous visit's arrangement
+    if (previousIds.length > 0) {
+      const topCheckCount = Math.min(6, list.length, previousIds.length);
+      for (let i = 0; i < topCheckCount; i++) {
+        if (list[i].id === previousIds[i]) {
+          const swapIdx = topCheckCount + Math.floor(Math.random() * Math.max(1, list.length - topCheckCount));
+          const tmp = list[i];
+          list[i] = list[swapIdx];
+          list[swapIdx] = tmp;
+        }
+      }
+    }
+
+    // Also guarantee any previously verified order is never in its old position
+    if (avoidIndices && avoidIndices.size > 0) {
+      for (const [id, prevIndex] of avoidIndices.entries()) {
+        const finalIdx = list.findIndex(o => o.id === id);
+        if (finalIdx === prevIndex && list.length > 1) {
+          const swapIdx = (finalIdx + Math.floor(list.length / 2)) % list.length;
+          const tmp = list[finalIdx];
+          list[finalIdx] = list[swapIdx];
+          list[swapIdx] = tmp;
+        }
+      }
+    }
+
+    return list;
+  };
+
+  const loadInitialOrders = () => {
+    let prevIds: number[] = [];
+    const avoidIndices = new Map<number, number>();
+    try {
+      const savedSeqRaw = localStorage.getItem(ORDER_SEQUENCE_KEY);
+      if (savedSeqRaw) {
+        const parsed = JSON.parse(savedSeqRaw);
+        if (Array.isArray(parsed)) {
+          prevIds = parsed.map(Number);
+        }
+      }
+      const pendingRaw = localStorage.getItem(PENDING_REPOSITION_KEY);
+      if (pendingRaw) {
+        const pendingEntries = JSON.parse(pendingRaw);
+        if (Array.isArray(pendingEntries)) {
+          for (const entry of pendingEntries) {
+            if (entry && typeof entry.id === 'number' && typeof entry.prevIndex === 'number') {
+              avoidIndices.set(entry.id, entry.prevIndex);
+            }
+          }
+        }
+        localStorage.removeItem(PENDING_REPOSITION_KEY);
+      }
+    } catch (e) {}
+
+    const freshlyShuffled = shuffleOrdersDistinct(orderData, prevIds, avoidIndices);
+    try {
+      localStorage.setItem(ORDER_SEQUENCE_KEY, JSON.stringify(freshlyShuffled.map(o => o.id)));
+    } catch (e) {}
+    return freshlyShuffled;
+  };
+
+  const [orders, setOrders] = useState(() => loadInitialOrders());
+  const pendingRepositionRef = useRef<{ id: number; prevIndex: number }[]>([]);
+  const lastHiddenAtRef = useRef<number | null>(null);
+
+  // Every time the user leaves the website/tab and returns, shuffle all orders randomly
+  // into a fresh new arrangement and restore verified orders back to new
   useEffect(() => {
-    setOrders(orderData);
+    const reshuffleOnReturn = () => {
+      const avoidIndices = new Map<number, number>();
+      for (const entry of pendingRepositionRef.current) {
+        avoidIndices.set(entry.id, entry.prevIndex);
+      }
+      pendingRepositionRef.current = [];
+
+      setOrders(prev => {
+        const prevIds = prev.map(o => o.id);
+        const shuffled = shuffleOrdersDistinct(prev, prevIds, avoidIndices);
+        try {
+          localStorage.setItem(ORDER_SEQUENCE_KEY, JSON.stringify(shuffled.map(o => o.id)));
+          localStorage.removeItem(PENDING_REPOSITION_KEY);
+        } catch (e) {}
+        return shuffled;
+      });
+      setVerifiedOrders([]);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        lastHiddenAtRef.current = Date.now();
+      } else if (document.visibilityState === 'visible') {
+        const awayMs = lastHiddenAtRef.current ? Date.now() - lastHiddenAtRef.current : 0;
+        lastHiddenAtRef.current = null;
+        if (awayMs >= 1000) {
+          reshuffleOnReturn();
+        }
+      }
+    };
+
+    const handlePageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        reshuffleOnReturn();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pageshow', handlePageShow);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pageshow', handlePageShow);
+    };
   }, []);
 
   // Comments State - Generated dynamically from 16-hour epoch pool (45+ items)
@@ -1766,15 +1951,24 @@ function Dashboard() {
   };
 
   const handleConfirmAction = (orderId: number, payout: number) => {
-    const targetOrder = orders.find(o => o.id === orderId);
+    const orderIndex = orders.findIndex(o => o.id === orderId);
+    const targetOrder = orderIndex !== -1 ? orders[orderIndex] : null;
     if (!targetOrder) return;
 
     const signature = `${orderId}:${targetOrder.product}`;
 
     const updatedVerified = Array.from(new Set([...verifiedOrders, signature, String(orderId)]));
     setVerifiedOrders(updatedVerified);
+
+    // Queue this order to be relocated to a different position & restored as fresh on return
+    const nextPending = [
+      ...pendingRepositionRef.current.filter(item => item.id !== orderId),
+      { id: orderId, prevIndex: orderIndex }
+    ];
+    pendingRepositionRef.current = nextPending;
     try {
-      localStorage.setItem('orderverify_verified_orders', JSON.stringify(updatedVerified));
+      localStorage.setItem(PENDING_REPOSITION_KEY, JSON.stringify(nextPending));
+      localStorage.setItem(ORDER_SEQUENCE_KEY, JSON.stringify(orders.map(o => o.id)));
       localStorage.setItem('orderverify_orders_catalog_version', STORAGE_VERSION_TAG);
     } catch (e) {}
 
@@ -1871,7 +2065,7 @@ function Dashboard() {
       )}
 
       {/* Top Navigation */}
-      <header className="bg-white/95 backdrop-blur-md p-4 flex justify-between items-center rounded-b-3xl shadow-sm border-b border-slate-200 sticky top-0 z-40">
+      <header className="bg-white p-4 flex justify-between items-center rounded-b-3xl shadow-sm border-b border-slate-200 sticky top-0 z-40">
         <div className="flex items-center gap-2.5 sm:gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1E3A8A] to-[#2563EB] flex items-center justify-center font-black text-[10px] text-white shadow-md shadow-blue-600/25 shrink-0">
             OV
@@ -1886,29 +2080,23 @@ function Dashboard() {
           <button 
             type="button"
             onClick={() => setInfoModalMessage("Wasiliana na aliyekujuza fursa hii ili akupe maelekezo zaidi kuhusu namna ya kudownload application yetu.")}
-            className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-[8.5px] sm:text-[9.5px] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-full shadow-sm flex items-center gap-1 transition-all active:scale-95 cursor-pointer uppercase tracking-tight whitespace-nowrap"
+            className="bg-teal-600 hover:bg-teal-700 text-white font-bold text-[8.5px] sm:text-[9.5px] py-0.5 sm:py-1 px-1.5 sm:px-2 rounded-full shadow-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer uppercase tracking-tight whitespace-nowrap"
           >
             <Smartphone className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-white shrink-0" />
             <span>Install App</span>
           </button>
 
           {/* Kitufe cha Jisajili Hapa - Kimepunguzwa ukubwa kidogo */}
-          <motion.button 
+          <button 
             type="button"
-            onClick={() => setInfoModalMessage("Tafadhali wasiliana na aliyekujuza fursa hii ili akupe promo code au link ya kufungua akaunti yako leo.")}
-            onPointerDown={() => setShowTopNotification(false)}
-            animate={{ 
-              scale: [1, 1.02, 1],
+            onClick={() => {
+              setShowTopNotification(false);
+              setInfoModalMessage("Tafadhali wasiliana na aliyekujuza fursa hii ili akupe promo code au link ya kufungua akaunti yako leo.");
             }}
-            transition={{ 
-              repeat: Infinity, 
-              duration: 2.2, 
-              ease: "easeInOut" 
-            }}
-            className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 text-white font-black px-3 sm:px-3.5 py-1.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs shadow-md shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-all uppercase tracking-wide whitespace-nowrap cursor-pointer border border-rose-500 inline-flex items-center justify-center text-center no-underline"
+            className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 text-white font-black px-3 sm:px-3.5 py-1.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs shadow-md shadow-rose-600/30 hover:brightness-110 active:scale-95 transition-transform uppercase tracking-wide whitespace-nowrap cursor-pointer border border-rose-500 inline-flex items-center justify-center text-center no-underline"
           >
             Jisajili Hapa
-          </motion.button>
+          </button>
         </div>
 
       </header>
@@ -1978,93 +2166,17 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Order Grid - All orders rendered on one single page */}
+        {/* Order Grid - All orders rendered on one single page with memoized cards & CSS containment */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
-          {orders.map((order) => {
-            const isVerified = isOrderVerified(order);
-            
-            return (
-              <div key={order.id} className={`bg-white text-slate-900 rounded-2xl overflow-hidden flex flex-col shadow-sm border ${isVerified ? 'border-slate-200 opacity-75' : 'border-slate-200 hover:border-blue-400 hover:shadow-lg transition-all duration-200'}`}>
-                {/* Product Image Top - Height increased for better visibility as requested */}
-                <div className="h-48 sm:h-56 bg-slate-100 relative">
-                  <img 
-                    src={order.productImage} 
-                    alt={order.product} 
-                    loading="eager"
-                    decoding="async"
-                    className={`w-full h-full object-cover ${isVerified ? 'grayscale' : ''}`} 
-                    onError={(e) => { e.currentTarget.src = "/orderverify_landscape_thumb.jpg"; e.currentTarget.onerror = null; }}
-                  />
-                  {isVerified && (
-                    <div className="absolute inset-0 bg-slate-900/60 flex flex-col items-center justify-center backdrop-blur-[1px]">
-                      <div className="bg-white border border-emerald-500 text-emerald-700 text-[10px] font-black px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-md">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> VERIFIED & SECURED
-                      </div>
-                    </div>
-                  )}
-                </div>
-                
-                <div className="p-2 flex-1 flex flex-col">
-                  
-                  {/* User Profile - Tightened spacing */}
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <div className="bg-slate-100 text-slate-800 text-[8px] font-bold px-1.5 py-0.5 rounded border border-slate-200 shrink-0">
-                      {order.flag} {order.country}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-[10px] truncate text-slate-700">{order.name}</h4>
-                    </div>
-                  </div>
-                  
-                  {/* Product Details - Tightened spacing to give room to images */}
-                  <div className="mb-0.5 space-y-0">
-                    <p className="font-bold text-[10px] text-slate-900 leading-tight line-clamp-2 min-h-[24px]">{order.product}</p>
-                    <div className="flex justify-between items-center text-[8px] pt-0.5 border-t border-slate-100">
-                      <span className="text-slate-500 font-medium">Thamani:</span>
-                      <span className="font-bold text-[#1D4ED8]">{formatLocalCurrency(order.productValue, order.country)}</span>
-                    </div>
-                  </div>
-                  
-                  {/* Stats & Payout - Combined line to save space */}
-                  <div className="bg-emerald-50 rounded-lg p-1 mb-1 border border-emerald-200 flex items-center justify-between">
-                    <span className="text-[7px] font-bold text-emerald-800 uppercase tracking-tight">MALIPO YAKO</span>
-                    <span className="text-emerald-700 font-black text-[10px]">TZS {order.payout.toLocaleString()}</span>
-                  </div>
-
-                  {/* Action Button / Success Status */}
-                  <div className="mt-auto relative space-y-2">
-                    {isVerified ? (
-                      <div className="bg-emerald-50 text-emerald-700 text-[10px] sm:text-[11px] font-bold py-2 rounded-xl text-center border border-emerald-200 z-10 flex flex-col items-center justify-center gap-0.5">
-                        <span className="flex items-center gap-1 opacity-95"><CheckCircle2 className="w-3 h-3" /> PAID</span>
-                        <span className="text-emerald-900 font-black">+TZS {order.payout.toLocaleString()}</span>
-                      </div>
-                    ) : (
-                      <motion.button
-                        onPointerDown={() => setShowTopNotification(false)}
-                        onClick={() => runWithLoader(() => {
-                          setActiveVerification(order);
-                          setCallStatus('idle');
-                          setVerificationText("SEND");
-                        })}
-                        animate={{ 
-                          scale: [1, 1.025, 1, 0.985, 1],
-                          y: [0, -1.5, 0, 1, 0]
-                        }}
-                        transition={{ 
-                          repeat: Infinity, 
-                          duration: 2.2, 
-                          ease: "easeInOut" 
-                        }}
-                        className="w-full py-2.5 rounded-xl font-black text-[11px] uppercase flex items-center justify-center gap-1 transition-all bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white hover:brightness-110 active:scale-95 shadow-md shadow-blue-600/20 cursor-pointer"
-                      >
-                        THIBITISHA ORDER
-                      </motion.button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {orders.map((order, index) => (
+            <OrderCard
+              key={order.id}
+              order={order}
+              index={index}
+              isVerified={isOrderVerified(order)}
+              onSelect={handleOpenOrder}
+            />
+          ))}
         </div>
 
         {/* Comments Section */}
@@ -2097,15 +2209,14 @@ function Dashboard() {
           </div>
           
           <div className="relative min-h-[140px]">
-            <AnimatePresence mode="popLayout">
+            <AnimatePresence mode="wait">
               {currentLiveComment && (
                 <motion.div 
-                  layout
                   key={currentLiveComment.id || currentCommentIndex}
-                  initial={{ opacity: 0, y: 15, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -15, scale: 0.98 }}
-                  transition={{ duration: 0.4 }}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
                   className="flex flex-col gap-3 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 w-full"
                 >
                   <div className="flex gap-3 items-start">
@@ -2197,7 +2308,7 @@ function Dashboard() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-900/50 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-900/60"
           >
             <div className="bg-white px-8 py-6 rounded-2xl shadow-2xl border border-slate-200 flex flex-col items-center">
               <Loader2 className="w-10 h-10 text-[#1D4ED8] animate-spin mb-3" />
@@ -2212,7 +2323,7 @@ function Dashboard() {
         {showCustomerAlertModal && customerAlertMessage && (
           <div 
             onClick={() => setShowCustomerAlertModal(false)}
-            className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm"
+            className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-slate-900/70"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
@@ -2280,7 +2391,7 @@ function Dashboard() {
               setShowTopNotification(false);
               setShowWithdrawModal(false);
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
@@ -2464,7 +2575,7 @@ function Dashboard() {
       <AnimatePresence>
         {isProcessingWithdraw && (
           <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 overflow-y-auto"
           >
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -2559,7 +2670,7 @@ function Dashboard() {
         {showRegisterConfirmModal && (
           <div 
             onClick={() => setShowRegisterConfirmModal(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 overflow-y-auto"
           >
             {registerModalStep === 'confirm' ? (
               <motion.div 
@@ -2684,28 +2795,19 @@ function Dashboard() {
 
                 {/* Footer Buttons: Anza Kujisajili Hapa (opens link) + Rudi Nyuma & Funga */}
                 <div className="pt-3 border-t border-slate-200 space-y-2 shrink-0 mt-3">
-                  <motion.a 
+                  <a 
                     href={REGISTRATION_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => {
                       setShowRegisterConfirmModal(false);
                     }}
-                    animate={{ 
-                      scale: [1, 1.035, 1, 0.985, 1],
-                      y: [0, -2, 0, 1.5, 0]
-                    }}
-                    transition={{ 
-                      repeat: Infinity, 
-                      duration: 2.2, 
-                      ease: "easeInOut" 
-                    }}
-                    className="w-full bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 hover:brightness-110 active:scale-95 text-white font-black py-3.5 px-4 rounded-2xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-rose-600/35 border border-rose-500 cursor-pointer no-underline"
+                    className="w-full bg-gradient-to-r from-rose-600 via-red-600 to-rose-600 hover:brightness-110 active:scale-95 text-white font-black py-3.5 px-4 rounded-2xl transition-transform text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-rose-600/35 border border-rose-500 cursor-pointer no-underline"
                   >
                     <UserPlus className="w-4 h-4 stroke-[2.5]" />
                     <span>ANZA KUJISAJILI HAPA</span>
                     <ChevronRight className="w-4 h-4 stroke-[3]" />
-                  </motion.a>
+                  </a>
 
                   <div className="flex items-center gap-2">
                     <button 
@@ -2735,7 +2837,7 @@ function Dashboard() {
         {showInstallAppModal && (
           <div 
             onClick={() => setShowInstallAppModal(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
@@ -2812,7 +2914,7 @@ function Dashboard() {
         {infoModalMessage && (
           <div 
             onClick={() => setInfoModalMessage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70"
           >
             <motion.div 
               onClick={(e) => e.stopPropagation()}
@@ -2857,11 +2959,12 @@ function Dashboard() {
       {/* Verification Modal / Interactive Action */}
       <AnimatePresence>
         {activeVerification && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70">
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.16 }}
               className={`rounded-3xl max-w-sm w-full shadow-2xl relative text-center overflow-hidden border-t-8 max-h-[92vh] overflow-y-auto ${callStatus === 'idle' ? 'bg-white border-[#1D4ED8]' : 'bg-slate-900 border-transparent text-white'}`}
             >
               {callStatus === 'idle' ? (
@@ -2883,6 +2986,7 @@ function Dashboard() {
                       <img 
                         src={activeVerification.productImage} 
                         alt={activeVerification.product}
+                        decoding="async"
                         className="w-full h-full object-cover" 
                         referrerPolicy="no-referrer"
                         onError={(e) => {
@@ -2909,43 +3013,39 @@ function Dashboard() {
                   
                   <div className="grid grid-cols-2 gap-2.5 mb-4">
                     <button 
-                      onPointerDown={() => setShowTopNotification(false)}
+                      type="button"
                       onClick={() => {
                         setShowTopNotification(false);
-                        runWithLoader(() => simulateCall('calling-video'));
+                        simulateCall('calling-video');
                       }} 
-                      className="bg-white border border-slate-200 rounded-2xl py-3 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
+                      className="bg-white border border-slate-200 rounded-2xl py-3 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-50 active:scale-95 transition-transform shadow-sm cursor-pointer"
                     >
                       <Video className="w-5 h-5 mb-1 text-[#1D4ED8]" />
                       <span className="text-[10px] font-black uppercase tracking-wide">Video Call</span>
                     </button>
                     <button 
-                      onPointerDown={() => setShowTopNotification(false)}
+                      type="button"
                       onClick={() => {
                         setShowTopNotification(false);
-                        runWithLoader(() => simulateCall('calling-voice'));
+                        simulateCall('calling-voice');
                       }} 
-                      className="bg-white border border-slate-200 rounded-2xl py-3 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors shadow-sm"
+                      className="bg-white border border-slate-200 rounded-2xl py-3 flex flex-col items-center justify-center text-slate-700 hover:bg-slate-50 active:scale-95 transition-transform shadow-sm cursor-pointer"
                     >
                       <Phone className="w-5 h-5 mb-1 text-emerald-600" />
                       <span className="text-[10px] font-black uppercase tracking-wide">Voice Call</span>
                     </button>
                   </div>
                   
-                  <motion.button 
-                    onPointerDown={() => setShowTopNotification(false)}
+                  <button 
+                    type="button"
                     onClick={() => {
                       setShowTopNotification(false);
-                      runWithLoader(() => {
-                        handleConfirmAction(activeVerification.id, activeVerification.payout);
-                      });
+                      handleConfirmAction(activeVerification.id, activeVerification.payout);
                     }}
-                    animate={{ rotate: [-1.5, 1.5, -1.5, 1.5, 0], scale: [1, 1.02, 1] }}
-                    transition={{ repeat: Infinity, duration: 1.2 }}
-                    className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white font-black px-5 py-3.5 rounded-2xl hover:brightness-110 shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 text-sm uppercase tracking-wider cursor-pointer"
+                    className="w-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] text-white font-black px-5 py-3.5 rounded-2xl hover:brightness-110 active:scale-95 transition-transform shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 text-sm uppercase tracking-wider cursor-pointer"
                   >
                     <Send className="w-5 h-5" /> SEND ORDER
-                  </motion.button>
+                  </button>
                 </div>
               ) : (
                 <div className="p-8 py-10 relative overflow-hidden">
@@ -2993,12 +3093,13 @@ function Dashboard() {
         {showPaymentGuide && (
           <div 
             onClick={() => setShowPaymentGuide(false)}
-            className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-md overflow-y-auto"
+            className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 overflow-y-auto"
           >
             <motion.div 
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
               className="bg-white w-full max-w-lg rounded-[32px] overflow-hidden shadow-2xl border border-slate-200 relative flex flex-col max-h-[90vh]"
             >
@@ -3009,7 +3110,7 @@ function Dashboard() {
                 >
                   <X className="w-5 h-5" />
                 </button>
-                <div className="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                <div className="w-16 h-16 rounded-full bg-white/15 flex items-center justify-center mx-auto mb-3">
                   <CreditCard className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="font-black text-xl text-white uppercase tracking-wider">Muongozo wa Kulipia</h3>
@@ -3092,26 +3193,17 @@ function Dashboard() {
                 <p className="text-xs sm:text-sm text-center text-slate-600 mb-3 font-medium">
                   Ukimaliza kulipia au ukishindwa kulipia wasiliana na wakala wetu kwa kubonyeza hapa👇
                 </p>
-                <motion.button
+                <button
                   type="button"
                   onClick={() => setShowContactModal(true)}
-                  animate={{
-                    scale: [1, 1.02, 1],
-                    boxShadow: [
-                      "0 4px 14px rgba(29, 78, 216, 0.25)",
-                      "0 8px 24px rgba(37, 99, 235, 0.45)",
-                      "0 4px 14px rgba(29, 78, 216, 0.25)"
-                    ]
-                  }}
-                  transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-95 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#1E40AF] hover:brightness-110 active:scale-95 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-transform shadow-md shadow-blue-600/25 cursor-pointer"
                 >
                   <MessageSquare className="w-5 h-5 text-white stroke-[2.5] shrink-0" />
                   <div className="flex flex-col items-center leading-tight">
                     <span className="text-[10.5px] font-black uppercase tracking-wider text-white">GUSA HAPA</span>
                     <span className="text-xs font-bold text-white/95 whitespace-nowrap">Kuwasiliana na Wakala</span>
                   </div>
-                </motion.button>
+                </button>
               </div>
             </motion.div>
           </div>
@@ -3125,7 +3217,7 @@ function Dashboard() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-900/65 backdrop-blur-sm p-4"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-900/70 p-4"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0, y: 20 }}

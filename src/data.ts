@@ -47,6 +47,27 @@ import imgLadiesLuxuryPerfume from "./assets/images/p3_ladies_luxury_perfume.jpg
 import imgElevatorLightCurtain from "./assets/images/p3_elevator_light_curtain.jpg";
 import imgLadiesCateyeSunglasses from "./assets/images/p3_ladies_cateye_sunglasses.jpg";
 
+import imgAmoledSmartwatch from "./assets/images/p4_amoled_smartwatch.jpg";
+import imgWirelessEarbudsPro from "./assets/images/p4_wireless_earbuds_pro.jpg";
+import imgBluetoothPartySpeaker from "./assets/images/p4_bluetooth_party_speaker.jpg";
+import imgFastChargePowerbank from "./assets/images/p4_fast_charge_powerbank.jpg";
+import imgDigitalAirFryer from "./assets/images/p4_digital_air_fryer.jpg";
+import imgHighSpeedBlender from "./assets/images/p4_high_speed_blender.jpg";
+import imgEspressoCoffeeMaker from "./assets/images/p4_espresso_coffee_maker.jpg";
+import imgCordlessStickVacuum from "./assets/images/p4_cordless_stick_vacuum.jpg";
+import imgMini4kProjector from "./assets/images/p4_mini_4k_projector.jpg";
+import imgSmartphoneGimbal from "./assets/images/p4_smartphone_gimbal.jpg";
+import imgGpsMiniDrone from "./assets/images/p4_gps_mini_drone.jpg";
+import imgWirelessGameController from "./assets/images/p4_wireless_game_controller.jpg";
+import imgRunningSneakers from "./assets/images/p4_running_sneakers.jpg";
+import imgHardshellSuitcase from "./assets/images/p4_hardshell_suitcase.jpg";
+import imgWaterproofLaptopBackpack from "./assets/images/p4_waterproof_laptop_backpack.jpg";
+import imgChronographWristwatch from "./assets/images/p4_chronograph_wristwatch.jpg";
+import imgInsulatedTumblerCup from "./assets/images/p4_insulated_tumbler_cup.jpg";
+import imgPercussionMassageGun from "./assets/images/p4_percussion_massage_gun.jpg";
+import imgIonicHairDryer from "./assets/images/p4_ionic_hair_dryer.jpg";
+import imgLedRingLightKit from "./assets/images/p4_led_ring_light_kit.jpg";
+
 export interface Order {
   id: number;
   name: string;
@@ -129,7 +150,7 @@ export function normalizeProductKey(productName: string): string {
 }
 
 // STORAGE VERSION TAG - Bumped to clear all client memory & cached orders
-export const STORAGE_VERSION_TAG = "ov_v158_fixed_payout_3000_7000";
+export const STORAGE_VERSION_TAG = "ov_v159_56_orders_random_shuffle";
 const STORAGE_KEY_VERSION = "orderverify_app_version";
 const STORAGE_KEY_ACTIVE_ORDERS = "orderverify_active_orders";
 const STORAGE_KEY_ACTIVE_PAYOUTS = "orderverify_active_payouts";
@@ -647,6 +668,270 @@ export const MASTER_EXACT_ORDERS: Order[] = [
     payout: 3000,
     avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&q=80",
     productImage: imgLadiesCateyeSunglasses
+  },
+
+  // --------------------------------------------------------------------------
+  // BIDHAA 20 ZINAZOPENDWA SANA NA WATU WENGI KWA SASA (Trending Popular Products) - 100k - 600k TZS
+  // --------------------------------------------------------------------------
+  {
+    id: 37,
+    name: "Juma Mwakalindile",
+    gender: "male",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Dar es Salaam",
+    product: "Smart Fitness AMOLED Watch Pro",
+    productValue: 265000,
+    payout: 4300,
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
+    productImage: imgAmoledSmartwatch
+  },
+  {
+    id: 38,
+    name: "Mercy Wanjiku",
+    gender: "female",
+    country: "Kenya",
+    flag: "🇰🇪",
+    city: "Nairobi",
+    product: "Wireless Noise-Canceling Earbuds Pro",
+    productValue: 185000,
+    payout: 3600,
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
+    productImage: imgWirelessEarbudsPro
+  },
+  {
+    id: 39,
+    name: "Kagiso Motsepe",
+    gender: "male",
+    country: "South Africa",
+    flag: "🇿🇦",
+    city: "Pretoria",
+    product: "Portable Waterproof Bluetooth Party Speaker",
+    productValue: 230000,
+    payout: 4000,
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80",
+    productImage: imgBluetoothPartySpeaker
+  },
+  {
+    id: 40,
+    name: "Salma Mwakililo",
+    gender: "female",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Dodoma",
+    product: "Fast-Charge 30000mAh Digital Power Bank",
+    productValue: 125000,
+    payout: 3100,
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80",
+    productImage: imgFastChargePowerbank
+  },
+  {
+    id: 41,
+    name: "Tunde Balogun",
+    gender: "male",
+    country: "Nigeria",
+    flag: "🇳🇬",
+    city: "Lagos",
+    product: "Digital Touch 6L Stainless Air Fryer",
+    productValue: 340000,
+    payout: 4900,
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
+    productImage: imgDigitalAirFryer
+  },
+  {
+    id: 42,
+    name: "Brenda Namukasa",
+    gender: "female",
+    country: "Uganda",
+    flag: "🇺🇬",
+    city: "Kampala",
+    product: "Heavy-Duty High-Speed Kitchen Blender",
+    productValue: 210000,
+    payout: 3800,
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
+    productImage: imgHighSpeedBlender
+  },
+  {
+    id: 43,
+    name: "Abena Mensah",
+    gender: "female",
+    country: "Ghana",
+    flag: "🇬🇭",
+    city: "Kumasi",
+    product: "Automatic Espresso & Cappuccino Coffee Maker",
+    productValue: 545000,
+    payout: 6600,
+    avatar: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&q=80",
+    productImage: imgEspressoCoffeeMaker
+  },
+  {
+    id: 44,
+    name: "Kelvin Mwakifuna",
+    gender: "male",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Arusha",
+    product: "Cordless Cyclonic Stick Vacuum Cleaner",
+    productValue: 460000,
+    payout: 5800,
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&q=80",
+    productImage: imgCordlessStickVacuum
+  },
+  {
+    id: 45,
+    name: "Jean-Paul Habimana",
+    gender: "male",
+    country: "Rwanda",
+    flag: "🇷🇼",
+    city: "Kigali",
+    product: "Mini 4K Portable Smart Cinema Projector",
+    productValue: 485000,
+    payout: 6100,
+    avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
+    productImage: imgMini4kProjector
+  },
+  {
+    id: 46,
+    name: "Mutale Banda",
+    gender: "male",
+    country: "Zambia",
+    flag: "🇿🇲",
+    city: "Ndola",
+    product: "3-Axis Smartphone Camera Gimbal Stabilizer",
+    productValue: 310000,
+    payout: 4600,
+    avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150&q=80",
+    productImage: imgSmartphoneGimbal
+  },
+  {
+    id: 47,
+    name: "Cedric Kalala",
+    gender: "male",
+    country: "Congo (DRC)",
+    flag: "🇨🇩",
+    city: "Kinshasa",
+    product: "Foldable HD Dual-Camera GPS Mini Drone",
+    productValue: 570000,
+    payout: 6800,
+    avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&q=80",
+    productImage: imgGpsMiniDrone
+  },
+  {
+    id: 48,
+    name: "Dennis Mutua",
+    gender: "male",
+    country: "Kenya",
+    flag: "🇰🇪",
+    city: "Nakuru",
+    product: "Pro Gaming Wireless Console Controller",
+    productValue: 195000,
+    payout: 3700,
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
+    productImage: imgWirelessGameController
+  },
+  {
+    id: 49,
+    name: "Sipho Ndlovu",
+    gender: "male",
+    country: "South Africa",
+    flag: "🇿🇦",
+    city: "Cape Town",
+    product: "Limited Edition Cushioned Running Sneakers",
+    productValue: 290000,
+    payout: 4500,
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&q=80",
+    productImage: imgRunningSneakers
+  },
+  {
+    id: 50,
+    name: "Halima Mwakajila",
+    gender: "female",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Mwanza",
+    product: "Hardshell Spinner Carry-On Travel Suitcase",
+    productValue: 375000,
+    payout: 5200,
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80",
+    productImage: imgHardshellSuitcase
+  },
+  {
+    id: 51,
+    name: "Mateus Mondlane",
+    gender: "male",
+    country: "Mozambique",
+    flag: "🇲🇿",
+    city: "Beira",
+    product: "Anti-Theft USB Waterproof Laptop Backpack",
+    productValue: 155000,
+    payout: 3300,
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&q=80",
+    productImage: imgWaterproofLaptopBackpack
+  },
+  {
+    id: 52,
+    name: "Ngozi Okonkwo",
+    gender: "female",
+    country: "Nigeria",
+    flag: "🇳🇬",
+    city: "Abuja",
+    product: "Classic Stainless Steel Chronograph Wristwatch",
+    productValue: 420000,
+    payout: 5500,
+    avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150&q=80",
+    productImage: imgChronographWristwatch
+  },
+  {
+    id: 53,
+    name: "Chantal Ndayishimiye",
+    gender: "female",
+    country: "Burundi",
+    flag: "🇧🇮",
+    city: "Gitega",
+    product: "Insulated Stainless Steel Tumbler Cup 40oz",
+    productValue: 110000,
+    payout: 3000,
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&q=80",
+    productImage: imgInsulatedTumblerCup
+  },
+  {
+    id: 54,
+    name: "Derrick Lubega",
+    gender: "male",
+    country: "Uganda",
+    flag: "🇺🇬",
+    city: "Jinja",
+    product: "Deep Tissue Percussion Massage Gun Pro",
+    productValue: 250000,
+    payout: 4200,
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&q=80",
+    productImage: imgPercussionMassageGun
+  },
+  {
+    id: 55,
+    name: "Latifa Mwakasege",
+    gender: "female",
+    country: "Tanzania",
+    flag: "🇹🇿",
+    city: "Zanzibar",
+    product: "High-Speed Ionic Supersonic Hair Dryer",
+    productValue: 390000,
+    payout: 5300,
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
+    productImage: imgIonicHairDryer
+  },
+  {
+    id: 56,
+    name: "Yaw Osei",
+    gender: "male",
+    country: "Ghana",
+    flag: "🇬🇭",
+    city: "Accra",
+    product: "Studio LED Ring Light & Tripod Kit",
+    productValue: 165000,
+    payout: 3400,
+    avatar: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&q=80",
+    productImage: imgLedRingLightKit
   }
 ];
 

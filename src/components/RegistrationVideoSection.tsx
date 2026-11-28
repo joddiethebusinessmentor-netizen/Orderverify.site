@@ -76,59 +76,58 @@ export function RegistrationVideoSection({
         </div>
       </div>
 
-      {/* Fullscreen Video Overlay */}
-      <div 
-        className={`fixed inset-0 z-[10000] bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-5 transition-all duration-300 ${
-          isFullscreen ? 'opacity-100 pointer-events-auto visible' : 'opacity-0 pointer-events-none invisible'
-        }`}
-      >
-        {/* Header bar */}
-        <div className="w-full z-20 flex justify-between items-center py-2 px-1 max-w-2xl mx-auto">
-          <div className="flex items-center gap-2 text-white">
-            <Video className="w-5 h-5 text-blue-400" />
-            <span className="text-xs sm:text-sm font-black uppercase tracking-wider">MUONGOZO WA KUJISAJILI</span>
+      {/* Fullscreen Video Overlay - Mounts only on click to keep page light */}
+      {isFullscreen && (
+        <div className="fixed inset-0 z-[10000] bg-black/95 flex flex-col items-center justify-between p-3 sm:p-5">
+          {/* Header bar */}
+          <div className="w-full z-20 flex justify-between items-center py-2 px-1 max-w-2xl mx-auto">
+            <div className="flex items-center gap-2 text-white">
+              <Video className="w-5 h-5 text-blue-400" />
+              <span className="text-xs sm:text-sm font-black uppercase tracking-wider">MUONGOZO WA KUJISAJILI</span>
+            </div>
+            <button 
+              type="button"
+              onClick={handleCloseFullscreen}
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white transition-colors flex items-center gap-1.5 cursor-pointer"
+              aria-label="Funga video"
+            >
+              <X className="w-6 h-6" />
+              <span className="text-xs font-bold pr-1">Funga</span>
+            </button>
           </div>
-          <button 
-            type="button"
-            onClick={handleCloseFullscreen}
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 active:bg-white/30 text-white transition-all flex items-center gap-1.5 cursor-pointer"
-            aria-label="Funga video"
-          >
-            <X className="w-6 h-6" />
-            <span className="text-xs font-bold pr-1">Funga</span>
-          </button>
-        </div>
 
-        {/* Video Player Container */}
-        <div className="w-full flex-1 flex items-center justify-center my-auto min-h-0">
-          <video
-            ref={videoRef}
-            src={isFullscreen ? videoSrc : undefined}
-            controls
-            playsInline
-            preload="metadata"
-            controlsList="nodownload noplaybackrate"
-            className="max-h-[72vh] sm:max-h-[78vh] w-auto max-w-[95vw] sm:max-w-[420px] object-contain rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.9)] border border-slate-800 bg-black transform-gpu"
-            onEnded={handleCloseFullscreen}
-          >
-            {isFullscreen && <source src={videoSrc} type="video/mp4" />}
-            Samahani, kivinjari chako hakikubali kucheza video hii.
-          </video>
-        </div>
+          {/* Video Player Container */}
+          <div className="w-full flex-1 flex items-center justify-center my-auto min-h-0">
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              controlsList="nodownload noplaybackrate"
+              className="max-h-[72vh] sm:max-h-[78vh] w-auto max-w-[95vw] sm:max-w-[420px] object-contain rounded-2xl shadow-2xl border border-slate-800 bg-black"
+              onEnded={handleCloseFullscreen}
+            >
+              <source src={videoSrc} type="video/mp4" />
+              Samahani, kivinjari chako hakikubali kucheza video hii.
+            </video>
+          </div>
 
-        {/* Bottom CTA Button */}
-        <div className="w-full max-w-md mx-auto pt-3 pb-2 flex justify-center">
-          <a 
-            href="https://adsblog.app/page/reg.php?reg=Joddie"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={handleCloseFullscreen}
-            className="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] hover:brightness-110 text-white font-black rounded-2xl shadow-xl active:scale-95 transition-all uppercase text-xs tracking-wider cursor-pointer text-center no-underline inline-block"
-          >
-            Funga Video & Anza Kujisajili
-          </a>
+          {/* Bottom CTA Button */}
+          <div className="w-full max-w-md mx-auto pt-3 pb-2 flex justify-center">
+            <a 
+              href="https://adsblog.app/page/reg.php?reg=Joddie"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleCloseFullscreen}
+              className="w-full sm:w-auto px-8 py-3 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] hover:brightness-110 text-white font-black rounded-2xl shadow-xl active:scale-95 transition-transform uppercase text-xs tracking-wider cursor-pointer text-center no-underline inline-block"
+            >
+              Funga Video & Anza Kujisajili
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

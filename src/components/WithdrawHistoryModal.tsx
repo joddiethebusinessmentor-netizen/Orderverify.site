@@ -44,7 +44,7 @@ export function WithdrawHistoryModal({
     <AnimatePresence>
       <div 
         onClick={onClose}
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-md overflow-y-auto"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/75 overflow-y-auto"
       >
         <motion.div 
           onClick={(e) => e.stopPropagation()}
